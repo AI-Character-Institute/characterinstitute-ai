@@ -9,6 +9,7 @@ import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/charts.css";
 import "./styles/institute.css";
+import "./styles/plates.css";
 
 const baskervville = Baskervville({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-baskervville", display: "swap" });
 const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans", display: "swap" });

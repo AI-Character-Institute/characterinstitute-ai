@@ -19,14 +19,15 @@ npm run start      # serves out/ locally
 | Path | What it holds |
 | --- | --- |
 | `lib/content.ts` | Editable copy: navigation, the standard descriptions of the Institute, the approach and path to impact, team, prior work, contact email |
-| `lib/values.ts` | The values library: label, group and summary for each constitution |
+| `lib/values.ts` | The values library: label, group, summary and tile colorway for each constitution |
+| `lib/glyphs.ts` | The glyph drawn on each constitution's tile, and the colorways tiles are printed in |
 | `lib/results.ts` | Typed access to the results snapshot and the views derived from it (panels, lab reports) |
 | `data/results.json` | The results snapshot every chart and table is built from |
 | `data/constitutions.json` | The criteria of each constitution |
 | `data/portraits.json` | The traced silhouette of each team portrait, used for its keyline |
 | `app/styles/tokens.css` | Design tokens: color, type, space |
-| `app/styles/*.css` | Base styles, components, charts, and `institute.css` for page furniture and the results explorer |
-| `components/` | Mark, portraits, figures and the server-rendered charts |
+| `app/styles/*.css` | Base styles, components, charts, `institute.css` for page furniture and the results explorer, and `plates.css` for tiles, the case and portraits |
+| `components/` | Mark, tiles and the case, portraits, figures and the server-rendered charts |
 | `components/explorer/` | The interactive results views: leaderboard, kindness over time, model profiles |
 | `BRAND.md` | Brand language and the design system in prose |
 

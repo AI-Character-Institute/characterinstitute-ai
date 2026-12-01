@@ -29,6 +29,20 @@
   --bronze: #a8611a;
   --bronze-tint: #efe2cb;
 
+  /* Pigments. Used only in pictures: the tiles for the constitutions and the
+     grounds behind the portraits. Five full pigments and five tints, mixed to
+     sit on limestone paper beside the warm black ink. */
+  --p-lapis: #2946b4;
+  --p-cinnabar: #cd482d;
+  --p-ochre: #d89a20;
+  --p-malachite: #1f6f57;
+  --p-madder: #a93a5e;
+  --p-sky: #c1cfee;
+  --p-celadon: #c3d9c8;
+  --p-shell: #f0c7b7;
+  --p-straw: #efdc9e;
+  --p-blush: #eac2cc;
+
   /* Earlier names, kept so existing rules keep working. */
   --lapis: var(--accent);
   --lapis-deep: var(--accent-deep);

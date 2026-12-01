@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function Results() {
-  const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary }]));
+  const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way }]));
   const ranked = [...HISTORY.rows].sort((a, b) => b.score - a.score);
   return (
     <main>

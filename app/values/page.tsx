@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ValueTile } from "@/components/value-tile";
 import { boardsFor } from "@/lib/results";
 import { GROUPS, VALUES } from "@/lib/values";
 
@@ -41,6 +42,7 @@ export default function Values() {
               const boards = boardsFor(v.id);
               return (
                 <li key={v.id} id={v.id} className="value">
+                  <ValueTile id={v.id} size={72} />
                   <div className="value-body">
                     <h3>{v.label}</h3>
                     <p>{v.summary}</p>

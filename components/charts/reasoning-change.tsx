@@ -1,5 +1,6 @@
 import { REASONING, labLabel, signed } from "@/lib/results";
 import { value } from "@/lib/values";
+import { ValueTile } from "../value-tile";
 
 /**
  * How much each model's score moved when it answered with extended reasoning.
@@ -23,7 +24,10 @@ export function ReasoningChange() {
             <th scope="col">Model</th>
             {boards.map((b) => (
               <th key={b.value} scope="col">
-                {value(b.value).label}
+                <span className="with-tile">
+                  <ValueTile id={b.value} size={28} />
+                  {value(b.value).label}
+                </span>
               </th>
             ))}
           </tr>

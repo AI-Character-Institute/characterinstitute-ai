@@ -1,5 +1,6 @@
 "use client";
 
+import { Glyph } from "@/components/glyph";
 import { useMemo, useState } from "react";
 import { EQUAL_SHARE, PANELS, labLabel, panelDomain, type Panel } from "@/lib/results";
 import type { ValueInfo } from "./leaderboard";
@@ -206,7 +207,12 @@ export function Compare({ values }: { values: ValueInfo }) {
             <tbody>
               {valueIds.map((id) => (
                 <tr key={id}>
-                  <th scope="row">{values[id]?.label ?? id}</th>
+                  <th scope="row">
+                    <span className="with-tile">
+                      {values[id] && <Glyph id={id} way={values[id].way} className="value-tile" />}
+                      {values[id]?.label ?? id}
+                    </span>
+                  </th>
                   {slots.map((name) => {
                     if (!name) return null;
                     const r = score(name, id);

@@ -4,6 +4,8 @@
 // candid about limits.
 
 
+import type { ColorwayName } from "./glyphs";
+
 export type LinkItem = { label: string; href: string };
 
 export const ORG = {
@@ -12,11 +14,11 @@ export const ORG = {
   descriptor: "Independent evaluation of AI character",
   /** One sentence. Metadata and the opening of the About page. */
   boilerplate:
-    "The AI Character Institute is an independent non-profit that tests whether a model's character predicts how it behaves in situations that existing evaluations do not cover, and how that character holds up under pressure and over time.",
-  /** The opening of the home page: the belief, then the work. */
+    "The AI Character Institute is an independent non-profit that measures the character of every major AI model across developers and releases, tests whether character traits predict misaligned behavior, and stress-tests character under pressure and over time.",
+  /** The opening of the home page, as in the two-pager: why character matters, then the work. */
   statement: [
-    "We believe that as AI models grow more capable and act with more autonomy, a larger share of their behavior will fall in situations that no existing evaluation covers.",
-    "The AI Character Institute is an independent non-profit that tests whether a model's character predicts how it behaves in those situations, and how that character holds up under pressure and over time.",
+    "As models gain autonomy and power while growing harder to monitor and control, their character becomes a key lever for safety.",
+    "We measure the character of every major model across developers and releases, establish predictive power between character traits and misaligned behavior, and stress-test character under pressure and over time.",
   ],
   url: "https://characterinstitute.ai",
 };
@@ -100,11 +102,14 @@ export type Person = {
   href: string;
   bio: string;
   links: LinkItem[];
+  /** The pigment behind the portrait. */
+  way: ColorwayName;
 };
 
 export const TEAM: Person[] = [
   {
     slug: "lionel-levine",
+    way: "sky",
     name: "Lionel Levine",
     role: "Co-founder",
     affiliation: "Professor of mathematics, Cornell University",
@@ -118,6 +123,7 @@ export const TEAM: Person[] = [
   },
   {
     slug: "sergei-smirnov",
+    way: "celadon",
     name: "Sergei Smirnov",
     role: "Co-founder",
     affiliation: "PhD student, University of Helsinki",
@@ -131,6 +137,7 @@ export const TEAM: Person[] = [
   },
   {
     slug: "avani-gupta",
+    way: "shell",
     name: "Avani Gupta",
     role: "Co-founder",
     affiliation: "Incoming PhD student, University of Oxford",
@@ -144,6 +151,7 @@ export const TEAM: Person[] = [
   },
   {
     slug: "jinzhou-wu",
+    way: "straw",
     name: "Jinzhou Wu",
     role: "Co-founder",
     affiliation: "College Scholar, Cornell University",

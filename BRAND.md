@@ -8,9 +8,9 @@ The brand language and design system of the AI Character Institute: how the Inst
 
 Three things follow from this, and they organize the whole system.
 
-1. **Words and evidence.** The Institute shows two kinds of thing: what was written down and what was measured. Values appear as passages from the constitutions themselves, set as quotations. Results appear as figures with intervals. There are no pictograms standing in for a value, because a symbol says less than the sentence it replaces.
+1. **Words, evidence and a tile for each constitution.** The Institute shows what was written down and what was measured. Values appear as passages from the constitutions themselves, set as quotations, and results appear as figures with intervals. Each constitution also has a tile, a small picture that marks it wherever it is named. A tile never replaces the name or the sentence beside it.
 2. **The record.** The Institute's product is a public, dated, continuing record. Layouts read like a well-made report: hairline rules, generous margins, and numbers with intervals.
-3. **Fill and keyline.** The mark is a solid disc and an outline of the same disc, slightly out of register. The fill stands for a model's character as we measure it. The keyline stands for its behavior where no evaluation has looked. How well the first predicts the second is what we test, and on hover the two come into register. Portraits carry the same keyline, and nothing else does.
+3. **Fill and keyline.** The mark is a solid disc and an outline of the same disc, slightly out of register. The fill stands for a model's character as we measure it. The keyline stands for its behavior where no evaluation has looked. How well the first predicts the second is what we test, and on hover the two come into register. Tiles and portraits are printed the same way, as a fill with a keyline out of register.
 
 The look should feel made by people for people: a humanist serif, warm paper, real sentences and real faces. It should also be hard to mistake for one of the labs we evaluate, so it borrows nothing from their palettes.
 
@@ -102,13 +102,13 @@ Files are in `public/brand`.
 
 ## Color
 
-The palette comes from a struck coin, the first meaning of *character*: limestone paper, a warm black ink, the verdigris of old bronze as the one signal color, and bronze as its counterweight in data. A page is paper, ink and verdigris. Other colors appear only inside charts.
+The palette comes from a struck coin, the first meaning of *character*: limestone paper, a warm black ink, the verdigris of old bronze as the one signal color, and bronze as its counterweight in data. A page is paper, ink and verdigris. Other colors appear only inside charts and in pictures, which are printed in a small set of pigments.
 
 | Token | Value | Use |
 | --- | --- | --- |
 | `paper` | #f3f1eb | Page background |
 | `sheet` | #fbfaf6 | Raised surfaces: figures and plates |
-| `stone` | #e6e3da | Portrait grounds, quiet fills |
+| `stone` | #e6e3da | Quiet fills |
 | `ink` | #181a18 | Text, the mark, primary buttons, the footer ground |
 | `ink-2` | #434742 | Secondary text and captions |
 | `ink-3` | #686c66 | Tertiary text, axis labels |
@@ -117,11 +117,21 @@ The palette comes from a struck coin, the first meaning of *character*: limeston
 | `accent-soft` | #b9d1c5 | The keyline and links on `ink` |
 | `bronze` | #a8611a | Data only: scores below an equal share |
 
+Pigments are for pictures only: the tiles and the grounds behind portraits. They are never used for text, links, rules or data.
+
+| Token | Value | | Token | Value |
+| --- | --- | --- | --- | --- |
+| `p-lapis` | #2946b4 | | `p-sky` | #c1cfee |
+| `p-cinnabar` | #cd482d | | `p-shell` | #f0c7b7 |
+| `p-ochre` | #d89a20 | | `p-straw` | #efdc9e |
+| `p-malachite` | #1f6f57 | | `p-celadon` | #c3d9c8 |
+| `p-madder` | #a93a5e | | `p-blush` | #eac2cc |
+
 Rules:
 
 - Text is always `ink`, `ink-2` or `ink-3` on `paper` or `sheet`, or `sheet` on `ink`. All of these pass 4.5:1.
 - Never use red and green to mean bad and good. Polarity in data is bronze below an equal share and verdigris above it, with gray between.
-- No tints, gradients or colored panels for decoration. If a section needs to stand apart, give it a rule and more space.
+- No tints, gradients or colored panels for decoration. If a section needs to stand apart, give it a rule and more space. Color beyond the palette comes only from tiles and portraits.
 
 ## Type
 
@@ -139,11 +149,12 @@ Headings are set in regular weight with tight leading and slight negative tracki
 - **Passages.** To show a value, quote its constitution. Set one criterion as a quotation in the serif, with its source beneath: the constitution's name and the number of the criterion. Choose lines that read as complete sentences and show three traditions at a time, so no single outlook stands for the Institute.
 - **Ledgers.** Lists of things with a status, such as the three parts of the approach, are set as ruled rows: the term in the serif, its definition beside it, and its status at the end of the row.
 - **Figures.** Every chart or table sits on a `sheet` plate with a hairline border and a title. At most one line beneath it gives the panel, the scenarios and any real caveat. The method page holds everything else.
-- **No pictograms.** Values, measures and audiences are not given icons.
+- **Tiles.** Every constitution has one glyph, drawn on a 48-unit square from discs, bars, arcs and wedges (`lib/glyphs.ts`) and printed in one of twelve colorways: a pigment ground, a solid form and a keyline of the form out of register. The case in the opening of the home page holds all of them. In the leaderboard the tiles pick the constitution, and a small tile sits beside a constitution's name in tables, the matrix, the values library and the passages. A new constitution needs a glyph and a colorway before it is published.
+- **Diagrams for the approach.** Measurement, validation and stress-testing each have a small diagram in the vocabulary of the mark, a solid disc and a keyline in `ink` and `accent`. Audiences and other lists are not given icons.
 
 ## Portraits
 
-A cutout photograph is set in gray on a `stone` ground with `mix-blend-mode: multiply`, and a keyline traced from the person's silhouette, in `accent`, sits out of register by 4%. Everyone has the same ground. Use portraits at 300 px or smaller until higher-resolution photographs are available.
+A cutout photograph is set in gray on a pigment ground with `mix-blend-mode: multiply`, and a keyline traced from the person's silhouette, in `ink`, sits out of register by 4%. Each person has their own tint (`way` in `TEAM`), chosen from the five tints so that neighbors differ. Use portraits at 300 px or smaller until higher-resolution photographs are available.
 
 ## Data
 
@@ -158,9 +169,9 @@ A cutout photograph is set in gray on a `stone` ground with `mix-blend-mode: mul
 ## Layout and motion
 
 - Pages are 1296 px wide at most, on an 8 px module. Sections open with a hairline rule and a serif heading, and the heading stands alone.
-- The home page leads with results. The opening statement and four counts sit above the leaderboard, and everything about the Institute follows the figures.
+- The home page opens with the statement beside the case of tiles, then four counts, then results. Everything else about the Institute follows the figures.
 - Corners are square or 2 px. There are no shadows and no gradients.
 - On a phone a page shows fewer things at once. Figures lose their box, rows of buttons become native pickers, tables become ranked lists with the plot dropped, the home page shows one passage and leaves the matrix to the results page.
 - Nothing depends on hover. Controls are plain buttons and radio groups that work by keyboard, and every chart has a table beside or beneath it.
-- Motion is limited to color changes on links and to the keyline. On hover, the keyline of the mark and of a portrait moves into register with its fill, and the whole outline travels together.
+- Motion is limited to color changes on links, the keyline, and one moment on arrival, when the tiles settle into the case. On hover, the keyline of the mark, a tile or a portrait moves into register with its fill, and the whole outline travels together.
 - Links carry navigation. Where a page needs a button, there is one per view, solid `ink`.

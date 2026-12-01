@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { Case } from "@/components/case";
 import { Matrix, MatrixLegend } from "@/components/charts/matrix";
 import { Leaderboard } from "@/components/explorer/leaderboard";
 import { Trend } from "@/components/explorer/trend";
 import { Ext } from "@/components/ext";
 import { Figure } from "@/components/figure";
 import { Portrait } from "@/components/portrait";
+import { StrandIcon } from "@/components/strand-icon";
+import { ValueTile } from "@/components/value-tile";
 import { APPROACH, CONTACT_EMAIL, IMPACT, ORG, TEAM, WORK } from "@/lib/content";
 import { COUNTS, PANELS, boardsFor } from "@/lib/results";
 import { VALUES, value } from "@/lib/values";
@@ -17,15 +20,24 @@ const PASSAGES: [string, number][] = [
 ];
 
 export default function Home() {
-  const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary }]));
+  const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way }]));
   const panel = PANELS.find((p) => p.status === "final") ?? PANELS[0];
   return (
     <main>
       <section className="hero wrap">
         <div className="hero-top">
-          <h1 className="display">{ORG.descriptor}</h1>
-          <p className="lead wide-only">{ORG.statement.join(" ")}</p>
-          <p className="lead narrow-only">{ORG.boilerplate}</p>
+          <div className="hero-text">
+            <h1 className="display">{ORG.descriptor}</h1>
+            <p className="lead wide-only">{ORG.statement.join(" ")}</p>
+            <p className="lead narrow-only">{ORG.statement[0]}</p>
+          </div>
+          <div className="hero-case">
+            <Case />
+            <p className="note">
+              The {VALUES.length} written sets of values in our library, from single traits to whole traditions. Select a
+              tile to read one.
+            </p>
+          </div>
         </div>
         <dl className="facts">
           <div>
@@ -71,7 +83,10 @@ export default function Home() {
         <ol className="ledger">
           {APPROACH.map((a) => (
             <li key={a.id}>
-              <h3>{a.term}</h3>
+              <h3>
+                <StrandIcon id={a.id} />
+                {a.term}
+              </h3>
               <p className="ledger-gloss">{a.gloss}</p>
               <p className="status" data-status={a.status}>
                 {a.statusLabel}
@@ -101,6 +116,7 @@ export default function Home() {
             const line = v.criteria[i].replace(/\.$/, "");
             return (
               <li key={id}>
+                <ValueTile id={id} size={56} />
                 <blockquote>
                   <p>{line}.</p>
                 </blockquote>

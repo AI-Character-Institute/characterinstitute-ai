@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { Glyph } from "@/components/glyph";
+import type { ColorwayName } from "@/lib/glyphs";
 import { EQUAL_SHARE, PANELS, labLabel, labSlug, panelDomain } from "@/lib/results";
 import { Picker } from "./picker";
 import { round, ticks, useQueryParam } from "./util";
 
-export type ValueInfo = Record<string, { label: string; summary: string }>;
+export type ValueInfo = Record<string, { label: string; summary: string; way: ColorwayName }>;
 
 /**
- * One ranking at a time: pick a panel, pick a constitution, and read every model's
- * score with its interval on an axis that stays fixed across the panel.
+ * One ranking at a time: pick a panel, pick a constitution by its tile, and read every
+ * model's score with its interval on an axis that stays fixed across the panel.
  */
 export function Leaderboard({ values }: { values: ValueInfo }) {
   const panelIds = PANELS.map((p) => p.id);
@@ -45,8 +47,9 @@ export function Leaderboard({ values }: { values: ValueInfo }) {
         </fieldset>
         <div className="chips" role="group" aria-label="Constitution">
           {valueIds.map((id) => (
-            <button key={id} type="button" className="chip" aria-pressed={id === valueId} onClick={() => setValueId(id)}>
-              {values[id]?.label ?? id}
+            <button key={id} type="button" className="chip chip-tile" aria-pressed={id === valueId} onClick={() => setValueId(id)}>
+              {values[id] && <Glyph id={id} way={values[id].way} />}
+              <span>{values[id]?.label ?? id}</span>
             </button>
           ))}
         </div>
@@ -61,9 +64,15 @@ export function Leaderboard({ values }: { values: ValueInfo }) {
         <Picker label="Constitution" value={valueId} onChange={setValueId} options={valueIds.map((id) => ({ id, label: values[id]?.label ?? id }))} />
       </div>
 
-      <p className="lb-about wide-only">
-        {info?.summary} <Link href={`/values/#${valueId}`}>Read the constitution</Link>
-      </p>
+      <div className="lb-subject">
+        {info && <Glyph id={valueId} way={info.way} className="lb-subject-tile" />}
+        <div>
+          <h4 className="lb-subject-name">{info?.label}</h4>
+          <p className="lb-about wide-only">
+            {info?.summary} <Link href={`/values/#${valueId}`}>Read the constitution</Link>
+          </p>
+        </div>
+      </div>
 
       <table className="lb-table">
         <caption className="visually-hidden">
