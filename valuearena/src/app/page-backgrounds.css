@@ -1,0 +1,42 @@
+/* Shared paper textures, with a different tint for each part of the site. */
+.arena-page:not(:has(.arena-home-canvas,.values-directory,.constitution-detail)) {
+  --page-tone:var(--band-sage);
+  --page-pattern:radial-gradient(color-mix(in srgb,var(--accent) var(--texture-dot-strength,14%),transparent) .65px,transparent .8px);
+  --page-pattern-size:10px 10px;
+  isolation:isolate;
+  background:linear-gradient(110deg,var(--page-tone),var(--bg) 76%);
+}
+.arena-page:not(:has(.arena-home-canvas,.values-directory,.constitution-detail))::before {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background-image:var(--page-pattern);
+  background-size:var(--page-pattern-size);
+  mask-image:linear-gradient(90deg,#000,transparent 88%);
+}
+.arena-page:has(.comparison-page) { --page-tone:var(--band-dusk); }
+.arena-page:has(.methodology-page) {
+  --page-tone:var(--band-sand);
+  --page-pattern:linear-gradient(color-mix(in srgb,var(--accent) var(--texture-grid-strength,5%),transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) var(--texture-grid-strength,5%),transparent) 1px,transparent 1px);
+  --page-pattern-size:20px 20px;
+}
+.arena-page:has(.research-index,.research-page,.lab-page) { --page-tone:var(--band-clay); }
+.arena-page:has(.eigenbench-page,.evaluation-page) {
+  --page-tone:var(--band-mint);
+  --page-pattern:radial-gradient(color-mix(in srgb,var(--accent) var(--texture-tool-strength,20%),transparent) .8px,transparent 1px);
+  --page-pattern-size:16px 16px;
+}
+/* Paper overviews share the research index's tone. */
+.arena-page:has(.paper-page) { --page-tone:var(--band-clay); }
+/* Each section keeps its own texture: ruled ledger lines for the run archive, fine hatching for papers. */
+.arena-page:has(.experiments-page) {
+  --page-tone:var(--band-sage);
+  --page-pattern:linear-gradient(color-mix(in srgb,var(--accent) var(--texture-grid-strength,7%),transparent) 1px,transparent 1px);
+  --page-pattern-size:100% 28px;
+}
+.arena-page:has(.paper-page) {
+  --page-pattern:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,transparent) 0 1px,transparent 1px 9px);
+  --page-pattern-size:auto;
+}

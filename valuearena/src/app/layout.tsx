@@ -1,0 +1,76 @@
+import { pageMetadata } from '@/lib/metadata';
+import './globals.css';
+import './research.css';
+import './bands.css';
+import './pages.css';
+import './hub.css';
+import './arena.css';
+import './results-pages.css';
+import './home-insights.css';
+import './themes.css';
+import './page-backgrounds.css';
+import './controls.css';
+import './value-logos.css';
+import './panel.css';
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import { ArenaShell } from '@/components/ArenaShell';
+import { SITE_URL } from '@/lib/site';
+
+const spaceGrotesk = localFont({
+  src: '../../public/old/_next/static/media/0c89a48fa5027cee-s.p.0rd3rjvnnhw7n.woff2',
+  weight: '400 700',
+  display: 'swap',
+  variable: '--font-space-grotesk',
+});
+
+const jetbrainsMono = localFont({
+  src: '../../public/old/_next/static/media/051742360c26797e-s.p.0f97p8c3305p~.woff2',
+  weight: '400 500',
+  display: 'swap',
+  variable: '--font-jetbrains',
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata('ValueArena — LAISR Lab, Cornell University', 'ValueArena, from LAISR Lab at Cornell University. EigenBench is a black-box framework for quantifying value alignment in language models without ground-truth labels, aggregating peer judgments with EigenTrust.'),
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/laisr-icon.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Hydrate theme before paint to avoid flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{document.documentElement.dataset.theme=localStorage.getItem('valuearena-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}",
+          }}
+        />
+      </head>
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <ArenaShell>{children}</ArenaShell>
+      </body>
+    </html>
+  );
+}
