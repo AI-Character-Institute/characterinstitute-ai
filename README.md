@@ -33,6 +33,8 @@ npm run start      # serves out/ locally
 
 Pages: `/` home, `/results/`, `/reports/` and `/reports/[lab]/`, `/values/`, `/method/`, `/about/`.
 
+`valuearena/` is a separate app: ValueArena, published at [valuearena.characterinstitute.ai](https://valuearena.characterinstitute.ai) from its own Vercel project. See `valuearena/README.md`. The root site's build, lint and type check ignore it.
+
 ## Updating the results
 
 ```bash

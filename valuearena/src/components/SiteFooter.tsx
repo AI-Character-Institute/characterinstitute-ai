@@ -34,10 +34,9 @@ export function SiteFooter({ evaluationURL = '/evaluate/' }: { evaluationURL?: s
           <nav className="site-footer-card" aria-label="Open source">
             <h2>Open</h2>
             <ul>
-              <li><a href="https://github.com/ValueArena/ValueArena.github.io">Site code</a></li>
+              <li><a href="https://github.com/AI-Character-Institute/characterinstitute-ai/tree/main/valuearena">Site code</a></li>
               <li><a href="https://github.com/jchang153/EigenBench">EigenBench</a></li>
               <li><a href="https://huggingface.co/datasets/invi-bhagyesh/ValueArena">Dataset</a></li>
-              <li><a href="/old/">Previous site</a></li>
             </ul>
           </nav>
           <div className="site-footer-card site-footer-cta">

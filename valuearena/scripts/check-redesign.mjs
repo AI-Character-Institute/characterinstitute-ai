@@ -85,11 +85,8 @@ try {
   await page.locator('.model-directory-list button').first().waitFor({ timeout: 25000 });
   assert.equal(await page.getByRole('combobox', { name: 'Ranking value' }).inputValue(), 'humor');
   assert.equal(new URL(page.url()).searchParams.get('run'), evidence.searchParams.get('run'));
-  await page.goto('http://127.0.0.1:4173/old/');
-  await page.locator('h1').first().waitFor();
-  assert.equal(await page.locator('.arena-tv-panel').count(), 0);
   assert.deepEqual(errors, []);
-  console.log('Passed: horizontal rankings, TV introduction, timeline order, filters, evidence links, responsive layouts, archive.');
+  console.log('Passed: horizontal rankings, TV introduction, timeline order, filters, evidence links, responsive layouts.');
 } finally {
   await browser.close();
 }

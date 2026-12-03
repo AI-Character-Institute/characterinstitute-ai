@@ -19,8 +19,8 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
-  // Next 16 (Turbopack) tries to infer the workspace root and gets confused by
-  // the sibling `valuearena/valuearena/` Next app. Pin it explicitly.
+  // This app sits inside the Institute repo next to the org site's own Next app,
+  // so pin the workspace root to this folder.
   turbopack: {
     root: __dirname,
   },

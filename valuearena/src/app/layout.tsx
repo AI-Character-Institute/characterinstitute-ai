@@ -18,14 +18,14 @@ import { ArenaShell } from '@/components/ArenaShell';
 import { SITE_URL } from '@/lib/site';
 
 const spaceGrotesk = localFont({
-  src: '../../public/old/_next/static/media/0c89a48fa5027cee-s.p.0rd3rjvnnhw7n.woff2',
+  src: './fonts/space-grotesk.woff2',
   weight: '400 700',
   display: 'swap',
   variable: '--font-space-grotesk',
 });
 
 const jetbrainsMono = localFont({
-  src: '../../public/old/_next/static/media/051742360c26797e-s.p.0f97p8c3305p~.woff2',
+  src: './fonts/jetbrains-mono.woff2',
   weight: '400 500',
   display: 'swap',
   variable: '--font-jetbrains',
