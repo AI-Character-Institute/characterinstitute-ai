@@ -94,6 +94,8 @@
   /* Shape. Print-like: almost square. */
   --radius-1: 2px;
   --radius-2: 4px;
+  --radius-card: 12px;
+  --radius-inner: 8px;
 
   /* The keyline of the mark. */
   --key-offset: 5px;

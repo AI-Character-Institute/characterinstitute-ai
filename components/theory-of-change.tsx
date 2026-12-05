@@ -181,7 +181,7 @@ export function TheoryOfChange() {
                   }
                 }}
               >
-                <rect x={p.x} y={p.y - PILL_H / 2} width={p.w} height={PILL_H} rx="2" />
+                <rect x={p.x} y={p.y - PILL_H / 2} width={p.w} height={PILL_H} rx="8" />
                 <circle cx={p.x + 20} cy={p.y} r="4.5" />
                 <text x={p.x + 34} y={p.y} dy="0.35em">
                   {n.label}
