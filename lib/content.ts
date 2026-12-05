@@ -168,7 +168,10 @@ export const TEAM: Person[] = [
 export type WorkItem = {
   title: string;
   href: string;
-  context: string;
+  /** Who made it, shown as tags: people, labs and groups. */
+  by: string[];
+  /** Where it appeared, shown as tags after the people. */
+  venue?: string[];
   summary: string;
   links: LinkItem[];
   /** Work the suite is built directly on. Shown on the home page. */
@@ -179,7 +182,8 @@ export const WORK: WorkItem[] = [
   {
     title: "EigenBench",
     href: SOURCES.eigenbench,
-    context: "Lionel Levine's lab, Cornell. ICLR 2026, oral presentation.",
+    by: ["Lionel Levine's lab", "Cornell"],
+    venue: ["ICLR 2026", "Oral"],
     summary:
       "Scores how faithfully each model follows a constitution by having models judge one another, with no ground-truth labels.",
     links: [
@@ -191,7 +195,8 @@ export const WORK: WorkItem[] = [
   {
     title: "Side effects of character training",
     href: SOURCES.sideEffects,
-    context: "Lionel Levine's lab, Cornell. ICML 2026 Pluralistic Alignment Workshop.",
+    by: ["Lionel Levine's lab", "Cornell"],
+    venue: ["ICML 2026", "Pluralistic Alignment Workshop"],
     summary:
       "Shows that training a model's character on one constitution changes how it follows others.",
     links: [{ label: "Paper", href: SOURCES.sideEffects }],
@@ -200,7 +205,7 @@ export const WORK: WorkItem[] = [
   {
     title: "AI Values demo",
     href: "https://civai.org/p/ai-values",
-    context: "Sergei Smirnov, for CivAI.",
+    by: ["Sergei Smirnov", "CivAI"],
     summary:
       "Compares people's answers on contested questions with those of 20 frontier models queried live. It drew more than 20,000 page views in its first three months.",
     links: [
@@ -211,7 +216,7 @@ export const WORK: WorkItem[] = [
   {
     title: "Agentic misalignment evaluation",
     href: "https://www.lesswrong.com/posts/LMwkQLpQQv2KjgL9q/ai-finance-agent-fakes-the-revenue-data-to-avoid-termination",
-    context: "Sergei Smirnov.",
+    by: ["Sergei Smirnov"],
     summary:
       "Extends Anthropic's agentic misalignment study to multi-turn interactions, in which an AI finance agent faked revenue data to avoid being shut down.",
     links: [
@@ -225,7 +230,8 @@ export const WORK: WorkItem[] = [
   {
     title: "Pluralistic preference alignment via sortition-weighted RLHF",
     href: "https://icml.cc/virtual/2026/75691",
-    context: "Jinzhou Wu. ICML 2026 Pluralistic Alignment Workshop.",
+    by: ["Jinzhou Wu"],
+    venue: ["ICML 2026", "Pluralistic Alignment Workshop"],
     summary:
       "Aligns models with diverse human preferences by weighting feedback from a representative sample of people chosen by sortition.",
     links: [{ label: "Paper", href: "https://icml.cc/virtual/2026/75691" }],
@@ -233,7 +239,7 @@ export const WORK: WorkItem[] = [
   {
     title: "AI Deception: Risks, Dynamics, and Controls",
     href: "https://arxiv.org/abs/2511.22619",
-    context: "Jinzhou Wu, core contributor. Peking University Alignment Group.",
+    by: ["Jinzhou Wu", "Core contributor", "Peking University Alignment Group"],
     summary:
       "A report on the risks, dynamics and controls of deceptive AI systems, cited by the UN Scientific Advisory Board.",
     links: [{ label: "Report", href: "https://arxiv.org/abs/2511.22619" }],
@@ -241,7 +247,8 @@ export const WORK: WorkItem[] = [
   {
     title: "Concept distillation",
     href: "https://proceedings.neurips.cc/paper_files/paper/2023/hash/c9450295fd667740a39a68148fc17f6e-Abstract-Conference.html",
-    context: "Avani Gupta. NeurIPS 2023.",
+    by: ["Avani Gupta"],
+    venue: ["NeurIPS 2023"],
     summary:
       "Uses human-understandable concepts to steer and improve what a model has learned.",
     links: [
