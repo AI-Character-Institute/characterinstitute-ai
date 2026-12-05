@@ -3040,12 +3040,12 @@ img.glyph-art {
 }
 
 .manifesto h1 {
-  max-width: 17ch;
+  max-width: 20ch;
   margin-top: var(--s-5);
   font-family: var(--font-sans);
-  font-size: clamp(2.75rem, 1.4rem + 5.2vw, 6.25rem);
+  font-size: clamp(2.125rem, 1.2rem + 3.4vw, 4.5rem);
   font-weight: 500;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: -0.03em;
   color: var(--p-straw);
   text-wrap: balance;
