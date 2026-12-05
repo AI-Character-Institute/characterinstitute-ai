@@ -8,9 +8,12 @@ export const metadata: Metadata = {
   description: "The written sets of values, or constitutions, that the AI Character Institute's suite can score a model against.",
 };
 
-/** Every value in group order, with its ranking from the most recent panel that scored it. */
+/**
+ * Every value with its ranking from the most recent panel that scored it. Scored values come
+ * first, each run still in group order, so the library opens on results rather than gaps.
+ */
 function chapters(): Chapter[] {
-  return GROUPS.flatMap((group) =>
+  const all: Chapter[] = GROUPS.flatMap((group) =>
     VALUES.filter((v) => v.group === group.id).map((v) => {
       const latest = boardsFor(v.id).at(-1);
       let result: Chapter["result"] = null;
@@ -29,6 +32,7 @@ function chapters(): Chapter[] {
       return { id: v.id, label: v.label, group: group.label, risk: isRisk(v.id), way: v.way, summary: v.summary, criteria: v.criteria, result };
     }),
   );
+  return [...all.filter((c) => c.result), ...all.filter((c) => !c.result)];
 }
 
 export default function Values() {

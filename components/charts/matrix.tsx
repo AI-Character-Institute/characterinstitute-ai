@@ -28,7 +28,7 @@ export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[
   const models = [...panel.models].sort((a, b) => a.name.localeCompare(b.name));
   return (
     <div className="matrix-scroll">
-      <table className="matrix" style={{ minWidth: `${10.5 + values.length * 5.75}rem` }}>
+      <table className="matrix" style={{ minWidth: `${11.5 + values.length * 4.6}rem` }}>
         <caption className="visually-hidden">
           {panel.title}: EigenBench score of each model on each constitution.
         </caption>

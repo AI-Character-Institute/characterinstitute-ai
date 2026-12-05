@@ -3913,3 +3913,536 @@ img.glyph-art {
   align-items: center;
   gap: 0.45rem;
 }
+
+/* ---------- Emblems ----------
+   Printed like the team portraits: the subject in ink on the full-strength ground, fading at
+   its foot, with its keyline out of register until the slide or card is in focus. */
+
+.emblem {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  margin-bottom: var(--s-2);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--tone, var(--p-straw));
+}
+
+.emblem svg {
+  height: 100%;
+  width: auto;
+}
+
+.emblem-ink {
+  fill: var(--ink);
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+}
+
+.emblem-key {
+  transform: translate(9px, -7px);
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.carousel-slide[data-active] .emblem-key,
+.card:hover .emblem-key {
+  transform: none;
+}
+
+.card.has-emblem::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem-key {
+    transition: none;
+  }
+}
+
+/* ======================================================================
+   Card system, after the inspiration boards: white cards on the paper, a
+   small dot illustration, a mono kicker, a serif title, then the reading
+   text. Colour lives in the illustration, not the card.
+   ====================================================================== */
+
+.card,
+.carousel-slide,
+.research-card,
+.vl-card {
+  border: 0;
+  border-radius: 16px;
+  background: var(--sheet);
+  box-shadow: 0 1px 0 rgb(24 26 24 / 0.04), 0 0 0 1px rgb(24 26 24 / 0.05);
+}
+
+.card {
+  gap: var(--s-2);
+  padding: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+.card::before {
+  display: none;
+}
+
+.card:hover,
+.vl-card:hover,
+.research-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -20px rgb(24 26 24 / 0.35), 0 0 0 1px rgb(24 26 24 / 0.06);
+}
+
+.card-kicker,
+.carousel-kicker {
+  font: 500 0.75rem/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.card h3,
+.carousel-slide h3,
+.research-card strong {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.005em;
+}
+
+.card p:not(.card-kicker):not(.card-context),
+.carousel-slide p:last-child {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.card .card-context {
+  justify-self: start;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: 500 0.75rem/1.4 var(--font-mono) !important;
+  letter-spacing: 0.04em;
+  color: var(--ink-3) !important;
+  order: -1;
+}
+
+/* Dot illustrations */
+.dot-art {
+  display: block;
+  width: auto;
+  height: 5.25rem;
+  margin: 0 0 var(--s-3) -0.4rem;
+}
+
+.dot-off {
+  fill: color-mix(in oklab, var(--p-lapis) 22%, var(--sheet));
+}
+
+.dot-on {
+  fill: var(--p-lapis);
+}
+
+.dot-hl {
+  fill: var(--p-cinnabar);
+}
+
+.dot-line {
+  stroke: var(--p-lapis);
+}
+
+/* The carousel, smaller: four slides in view on a wide screen, no coloured grounds. */
+.carousel-slide {
+  gap: var(--s-2);
+  padding: 1.1rem 1.15rem 1.25rem;
+  box-shadow: 0 0 0 1px rgb(24 26 24 / 0.06);
+}
+
+.carousel-slide[data-active] {
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+
+.carousel-kicker {
+  display: flex;
+  justify-content: space-between;
+}
+
+.carousel-kicker span {
+  margin: 0;
+  font: inherit;
+  color: var(--p-cinnabar);
+}
+
+.carousel-slide h3 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.carousel-slide p:last-child {
+  font-size: 0.8125rem;
+}
+
+.carousel-slide .dot-art {
+  height: 4.5rem;
+}
+
+@media (min-width: 48rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 2 * var(--s-4)) / 2.6);
+  }
+}
+
+@media (min-width: 64rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 3 * var(--s-4)) / 3.6);
+  }
+}
+
+@media (min-width: 80rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 3 * var(--s-4)) / 4.25);
+  }
+}
+
+/* Section numbers, as in a printed report. */
+.sec-num {
+  margin-bottom: var(--s-2);
+  font: 500 0.8125rem/1 var(--font-mono);
+  color: var(--p-cinnabar);
+}
+
+.sec-num + h2 {
+  margin-top: 0;
+}
+
+/* The highlighter: a flat block of straw behind the words that carry the sentence. */
+mark.hl {
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  background: var(--p-straw);
+  color: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.manifesto mark.hl {
+  background: var(--p-straw);
+  color: var(--ink);
+}
+
+/* Theory of change map */
+.toc-map {
+  margin: 0 0 var(--s-6);
+}
+
+.toc-map-wide {
+  display: none;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px rgb(24 26 24 / 0.06);
+}
+
+.toc-grid-line {
+  stroke: color-mix(in oklab, var(--ink) 6%, transparent);
+  stroke-width: 1;
+}
+
+.toc-num {
+  font: 500 15px var(--font-mono);
+  fill: var(--p-cinnabar);
+  color: var(--p-cinnabar);
+}
+
+.toc-title {
+  font: 400 30px var(--font-serif);
+  fill: var(--ink);
+}
+
+.toc-edge {
+  fill: none;
+  stroke: color-mix(in oklab, var(--p-lapis) 25%, var(--sheet));
+  stroke-width: 1.3;
+}
+
+.toc-edge.is-route {
+  stroke: var(--p-cinnabar);
+  stroke-width: 2.2;
+}
+
+.toc-node rect {
+  fill: var(--sheet);
+  stroke: color-mix(in oklab, var(--ink) 22%, transparent);
+  stroke-width: 1.2;
+}
+
+.toc-node circle {
+  fill: var(--p-lapis);
+}
+
+.toc-node.is-route circle {
+  fill: var(--p-cinnabar);
+}
+
+.toc-node text {
+  font: 400 15.5px var(--font-sans);
+  fill: var(--ink);
+}
+
+.toc-map-narrow {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 1.25rem;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px rgb(24 26 24 / 0.06);
+}
+
+.toc-map-narrow h3 {
+  margin: 0.25rem 0 0.6rem;
+  font: 400 1.5rem/1.1 var(--font-serif);
+}
+
+.toc-map-narrow ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-map-narrow ul li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid color-mix(in oklab, var(--ink) 20%, transparent);
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+
+.toc-map-narrow ul li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--p-lapis);
+}
+
+.toc-map-narrow ul li.is-route::before {
+  background: var(--p-cinnabar);
+}
+
+.toc-map figcaption {
+  margin-top: var(--s-3);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+@media (min-width: 64rem) {
+  .toc-map-wide {
+    display: block;
+  }
+
+  .toc-map-narrow {
+    display: none;
+  }
+}
+
+/* The matrix holds up to twelve constitutions inside its plate: narrower score columns, model
+   names that wrap under their mark, and headings set a size down. */
+@media (min-width: 48rem) {
+  .matrix .matrix-corner {
+    width: 11.5rem;
+  }
+
+  .matrix tbody th {
+    max-width: 11.5rem;
+    white-space: normal;
+  }
+
+  .matrix-name {
+    align-items: flex-start;
+  }
+
+  .matrix-name > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+
+  .matrix thead th:not(.matrix-corner) {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .matrix td {
+    font-size: 0.75rem;
+  }
+}
+
+/* Dot art in slides sits left, as large as the card allows. */
+.carousel-slide .dot-art {
+  align-self: flex-start;
+  height: 5.25rem;
+}
+
+/* Research: white cards like the rest; the art panel keeps a light ground of its own. */
+.research-cards li .research-card,
+.research-cards li:nth-child(n) .research-card {
+  padding: 0.6rem 0.6rem 1rem;
+  background: var(--sheet);
+}
+
+.research-card img {
+  background: color-mix(in oklab, var(--p-straw) 38%, var(--sheet));
+}
+
+.research-cards li:nth-child(2) .research-card img {
+  background: color-mix(in oklab, var(--p-celadon) 45%, var(--sheet));
+}
+
+.research-cards li:nth-child(3) .research-card img {
+  background: color-mix(in oklab, var(--p-shell) 42%, var(--sheet));
+}
+
+.research-card .research-kicker,
+.research-card strong {
+  padding-inline: 0.5rem;
+}
+
+.research-card .research-kicker {
+  font: 500 0.6875rem/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.research-card strong {
+  order: 0;
+  margin-top: 0.25rem;
+  font-size: 1.375rem;
+}
+
+.research-card .research-kicker {
+  order: -1;
+  margin-top: var(--s-3);
+}
+
+/* Values overview: white cards; the value's ground stays on its tile. */
+.vl-card {
+  background: var(--sheet);
+}
+
+/* The highlighter is drawn on, left to right, a moment after the page arrives. */
+mark.hl,
+.manifesto mark.hl {
+  background-color: transparent;
+  background-image: linear-gradient(var(--p-straw), var(--p-straw));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  animation: hl-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both;
+}
+
+@keyframes hl-draw {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  mark.hl,
+  .manifesto mark.hl {
+    animation: none;
+  }
+}
+
+/* Home: the three boards in a compact cut. The full size lives on the results page. */
+.home-results .plate {
+  padding: clamp(1rem, 2vw, 1.4rem) clamp(1rem, 2.2vw, 1.6rem);
+}
+
+.home-results .plate + .plate {
+  margin-top: var(--s-4);
+}
+
+.home-results .plate-title {
+  font-size: 1rem;
+}
+
+.home-results .lb-subject {
+  margin-block: var(--s-2) var(--s-1);
+}
+
+.home-results .lb-subject-tile,
+.home-results .lb-subject .glyph {
+  width: 2.75rem;
+}
+
+.home-results .lb-summary,
+.home-results .lb-subject p {
+  font-size: 0.8125rem;
+}
+
+.home-results .lb-table tbody th,
+.home-results .lb-table tbody td {
+  padding-block: 0.4rem;
+}
+
+.home-results .lb-table .lab-logo {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.home-results .lb-model {
+  font-size: 0.875rem;
+}
+
+.home-results .lb-lab {
+  font-size: 0.6875rem;
+}
+
+.home-results .lb-score {
+  font-size: 0.875rem;
+}
+
+.home-results .lb-track {
+  height: 1rem;
+}
+
+.home-results .matrix-cell {
+  height: 2rem;
+}
+
+.home-results .matrix tbody th {
+  padding-block: 0.15rem;
+}
+
+.home-results .matrix .lab-logo {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.home-results .matrix-lab {
+  display: none;
+}
+
+.home-results .matrix thead th .glyph,
+.home-results .matrix thead img {
+  width: 1.5rem;
+}
+
+/* On home the lab's mark names the lab, so each row is a single line. */
+.home-results .lb-table .lb-lab {
+  display: none;
+}
+
+.home-results .lb-table tbody th,
+.home-results .lb-table tbody td {
+  padding-block: 0.3rem;
+}

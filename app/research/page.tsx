@@ -27,12 +27,6 @@ const FEATURED = [
     href: SOURCES.sideEffects,
     art: "character-plant",
   },
-  {
-    title: "Method",
-    kicker: "How scenarios, constitutions and judgments become scores",
-    href: "/method/",
-    art: "experiment-archive",
-  },
 ];
 
 export default function Research() {
