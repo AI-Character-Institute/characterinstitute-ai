@@ -26,7 +26,7 @@ export default function Home() {
   const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way, risk: v.group === "risk" }]));
   const panel = PANELS.findLast((p) => p.status === "final") ?? PANELS[PANELS.length - 1];
   return (
-    <main>
+    <main className="home">
       <section className="hero wrap">
         <div className="hero-top">
           <div className="hero-text">

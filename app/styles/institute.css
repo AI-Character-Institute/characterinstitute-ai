@@ -5417,3 +5417,11 @@ table,
     text-underline-offset: 0.2em;
   }
 }
+
+/* Home: the same dot texture across the page ground, fainter than in the why panel. Plates,
+   cards and panels keep their plain sheet over it. */
+main.home {
+  background-image: radial-gradient(circle, rgb(24 26 24 / 0.09) 1px, transparent 1.3px);
+  background-size: 14px 14px;
+  background-position: 7px 7px;
+}
