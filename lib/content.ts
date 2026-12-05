@@ -266,6 +266,6 @@ export const AFFILIATES: Affiliate[] = [
   { slug: "jash-vira", name: "Jash Vira", href: "https://jashvira.com", way: "sky" },
   { slug: "jasmine-li", name: "Jasmine Li", way: "shell" },
   { slug: "jonathn-chang", name: "Jonathn Chang", way: "straw" },
-  { slug: "juan-cadile", name: "Juan Cadile", way: "lapis" },
+  { slug: "juan-cadile", name: "Juan Cadile", way: "sky" },
   { slug: "suvadip-sana", name: "Suvadip Sana", way: "ochre" },
 ];
