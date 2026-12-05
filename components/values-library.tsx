@@ -222,18 +222,28 @@ export function ValuesLibrary({ chapters, groups, equalShare }: { chapters: Chap
         </div>
       ) : (
         <div className="wrap vl-overview">
-          {groups.map((g) => (
-            <section key={g} className="vl-group-band" aria-label={g}>
-              <h2>{g}</h2>
+          <section className="vl-group-band" aria-label="Scored">
+            <h2>Scored in a published panel</h2>
+            <div className="vl-cards">
+              {chapters
+                .filter((c) => c.result)
+                .map((c) => (
+                  <Card key={c.id} chapter={c} equalShare={equalShare} onOpen={() => jump(c.id)} />
+                ))}
+            </div>
+          </section>
+          {chapters.some((c) => !c.result) && (
+            <section className="vl-group-band" aria-label="Not yet scored">
+              <h2>Not yet scored</h2>
               <div className="vl-cards">
                 {chapters
-                  .filter((c) => c.group === g)
+                  .filter((c) => !c.result)
                   .map((c) => (
                     <Card key={c.id} chapter={c} equalShare={equalShare} onOpen={() => jump(c.id)} />
                   ))}
               </div>
             </section>
-          ))}
+          )}
         </div>
       )}
     </div>

@@ -59,7 +59,7 @@
   /* Type. */
   --font-serif: var(--font-baskervville), "Baskerville", "Libre Baskerville", Georgia, serif;
   --font-sans: var(--font-public-sans), "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: var(--font-sans); /* There is no monospace face. */
 
   --text-display: clamp(2.75rem, 1.35rem + 4.7vw, 5.25rem);
   --text-h1: clamp(2.375rem, 1.6rem + 2.9vw, 3.75rem);
