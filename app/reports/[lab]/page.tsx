@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Profile } from "@/components/charts/profile";
 import { Timeline } from "@/components/charts/timeline";
 import { Figure } from "@/components/figure";
+import { LabLogo } from "@/components/lab-logo";
 import { EQUAL_SHARE, HISTORY, LABS, countWord, fmt, formatDate, panelDomain, signed } from "@/lib/results";
 import { inline, value, isRisk } from "@/lib/values";
 import { RiskMark } from "@/components/risk-mark";
@@ -38,7 +39,10 @@ export default async function LabPage({ params }: Params) {
         <p className="crumb">
           <Link href="/reports/">Lab reports</Link>
         </p>
-        <h1>{report.label}</h1>
+        <h1 className="lab-title">
+          <LabLogo lab={report.lab} size={44} />
+          <span>{report.label}</span>
+        </h1>
         <p className="lead">
           We have evaluated {countWord(report.modelCount)} {report.label} {report.modelCount === 1 ? "model" : "models"} so far
           {inPanels.length > 0 ? `, with ${inPanels.join(" and ")} in the frontier panels` : ""}.

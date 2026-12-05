@@ -3733,3 +3733,25 @@ img.glyph-art {
     grid-auto-columns: calc((100% - 4 * var(--s-5)) / 5.35);
   }
 }
+
+/* Lab reports: each lab with its mark, as on the leaderboards. */
+.lab-name,
+.lab-title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lab-name .lab-logo,
+.lab-title .lab-logo {
+  border-radius: 10px;
+}
+
+.lab-name .lab-logo.is-initial,
+.lab-title .lab-logo.is-initial {
+  font-size: 1rem;
+}
+
+.lab-row:hover .lab-logo {
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
