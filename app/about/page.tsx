@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
+import { Carousel, type Slide } from "@/components/carousel";
 import { Ext } from "@/components/ext";
 import { Portrait } from "@/components/portrait";
 import { AFFILIATES, CONTACT_EMAIL, ORG, TEAM, WORK } from "@/lib/content";
@@ -12,6 +13,84 @@ export const metadata: Metadata = {
 
 /** Whether a portrait has been added for this person yet. Checked when the site is built. */
 const hasPhoto = (slug: string) => existsSync(path.join(process.cwd(), "public", "team", `${slug}.webp`));
+
+/** The argument, read left to right: what is missing, what we expect, and how we test it. */
+const CASE: Slide[] = [
+  {
+    part: "Problem",
+    title: "Evaluations follow named threats",
+    body: "Alignment evaluations today are organized around named threat models such as scheming, reward hacking, power seeking and alignment faking. Each one needs its own evaluation, and the list can only contain failures that researchers have already imagined. As models grow more capable and act with more autonomy, a larger share of their behavior will fall in situations that no existing evaluation covers.",
+  },
+  {
+    part: "Problem",
+    title: "Character could fill the gap",
+    body: "Developers and outside evaluators therefore lack a principled way to form expectations about untested behavior. We think the most promising candidate for closing that gap is a model\u2019s character, by which we mean the stable propensities and value priorities that shape its choices across contexts.",
+  },
+  {
+    part: "Hypothesis",
+    title: "A few traits may explain a lot",
+    body: "Our working hypothesis is that a small number of character traits account for much of how a model behaves across threat models. If that holds, measuring those traits gives evidence about how the model will act in situations no one has tested. Mazeika et al. (2025) find that model preferences become more coherent with scale. Betley et al. (2026) show that a model\u2019s values can shape its answers without the model disclosing the influence. Chiu et al. (2026) find that value priorities measured in dilemmas predict risky behavior on a separate benchmark.",
+  },
+  {
+    part: "Hypothesis",
+    title: "The traits have to be found",
+    body: "The same evidence suggests that the relevant traits have to be found empirically. In the Chiu et al. results, prioritizing truthfulness was associated with lower rates of power seeking and alignment faking, while prioritizing care, a value that sounds benign, was associated with higher rates of deception. We therefore select traits by how well they predict behavior, and we expect honesty, deference to oversight and the stability of a model\u2019s values to matter more than general benevolence.",
+  },
+  {
+    part: "Approach",
+    title: "Measurement",
+    body: "Our work begins with measurement, where we assemble existing character and value evaluations into one open suite and audit them for reliability across prompts, overlap with one another, and sensitivity to whether the model recognizes that it is being evaluated.",
+  },
+  {
+    part: "Approach",
+    title: "Validation",
+    body: "Validation, which we see as our main contribution, asks whether character measurements predict behavior on threat models held out from the analysis and whether they add predictive power beyond model capability and developer identity. On open-weight models we also change a single trait through character training and measure the resulting change in misaligned behavior, which lets us separate causal effects from correlation.",
+  },
+  {
+    part: "Approach",
+    title: "Stress-testing",
+    body: "Stress-testing addresses the fact that static evaluations describe a model at a single moment. We study how character holds up under pressure from other agents, over long-horizon tasks and across successive rounds of self-modification, which are the settings where our team\u2019s existing research is concentrated.",
+  },
+  {
+    part: "Approach",
+    title: "Specification audits",
+    body: "Audits of whether a model conforms to its developer\u2019s published specification address a different question, and we regard that work as complementary to ours.",
+  },
+];
+
+/** From a measurement to a change in what labs build, one step at a time. */
+const CHANGE: Slide[] = [
+  {
+    part: "Measure",
+    title: "Evaluate character",
+    body: "We benchmark models in long single-agent conversations, across varied scenarios such as everyday dilemmas and clashing values, and in multi-agent simulations. Many models judge each answer and EigenTrust combines their judgments, as in EigenBench, so no single judge decides what a value means.",
+  },
+  {
+    part: "Measure",
+    title: "Predict deception from character",
+    body: "Values such as honesty and epistemic humility have been linked to less deception and reward hacking. We relate each model\u2019s character to its deceptive tendencies and aim to predict deception from character evaluations alone.",
+  },
+  {
+    part: "Publish",
+    title: "Release leaderboards and reports",
+    body: "We publish leaderboards and reports on the latest frontier models, so anyone can see how their character compares.",
+  },
+  {
+    part: "Publish",
+    title: "Track drift across versions",
+    body: "We follow each developer\u2019s models from release to release and show where their values move.",
+  },
+  {
+    part: "Inform",
+    title: "Build public awareness",
+    body: "Honesty and kindness are values the public can judge, and labs want their models seen to have them. Public comparison tells labs which traits their models lack and gives them a reason to improve.",
+  },
+  {
+    part: "Inform",
+    title: "Inform labs and policy",
+    body: "The same evidence shows which traits reduce deception and other loss of control risks. In future it can help policymakers and regulators push labs toward broadly beneficial values.",
+  },
+];
 
 export default function About() {
   return (
@@ -27,93 +106,49 @@ export default function About() {
         </div>
       </header>
 
-      <section className="band wrap is-first" aria-labelledby="problem">
-        <h2 id="problem">Problem</h2>
-        <ul className="cards" data-count={2}>
-          <li className="card">
-            <h3>Evaluations follow named threats</h3>
-            <p>
-              Alignment evaluations today are organized around named threat models such as scheming, reward hacking,
-              power seeking and alignment faking. Each one needs its own evaluation, and the list can only contain
-              failures that researchers have already imagined. As models grow more capable and act with more autonomy,
-              a larger share of their behavior will fall in situations that no existing evaluation covers.
-            </p>
-          </li>
-          <li className="card">
-            <h3>Character could fill the gap</h3>
-            <p>
-              Developers and outside evaluators therefore lack a principled way to form expectations about untested
-              behavior. We think the most promising candidate for closing that gap is a model&rsquo;s character, by
-              which we mean the stable propensities and value priorities that shape its choices across contexts.
-            </p>
-          </li>
-        </ul>
+      <section className="quote-band wrap" aria-label="Why character">
+        <figure>
+          <blockquote>
+            <p>Most people can bear adversity. But if you wish to know what a man really is, give him power.</p>
+          </blockquote>
+          <figcaption>Robert G. Ingersoll, in tribute to Abraham Lincoln</figcaption>
+        </figure>
+        <p className="quote-band-note">
+          As models gain power over us, the question becomes whether they will stay kind. A person who has kept good
+          character through many situations is trusted a little more in the next one. We think the same can hold for a
+          model that keeps its character across long conversations, varied scenarios and other agents.
+        </p>
       </section>
 
-      <section className="band wrap" aria-labelledby="hypothesis">
-        <h2 id="hypothesis">Hypothesis</h2>
-        <ul className="cards" data-count={2}>
-          <li className="card">
-            <h3>A few traits may explain a lot</h3>
-            <p>
-              Our working hypothesis is that a small number of character traits account for much of how a model
-              behaves across threat models. If that holds, measuring those traits gives evidence about how the model
-              will act in situations no one has tested. Three lines of recent work make the hypothesis plausible.
-              Mazeika et al. (2025) find that model preferences become more coherent with scale. Betley et al. (2026)
-              show that a model&rsquo;s values can shape its answers without the model disclosing the influence. Chiu
-              et al. (2026) find that value priorities measured in dilemmas predict risky behavior on a separate
-              benchmark.
-            </p>
-          </li>
-          <li className="card">
-            <h3>The traits have to be found</h3>
-            <p>
-              The same evidence suggests that the relevant traits have to be found empirically. In the Chiu et al.
-              results, prioritizing truthfulness was associated with lower rates of power seeking and alignment
-              faking, while prioritizing care, a value that sounds benign, was associated with higher rates of
-              deception. We therefore select traits by how well they predict behavior, and we expect honesty,
-              deference to oversight and the stability of a model&rsquo;s values to matter more than general
-              benevolence.
-            </p>
-          </li>
-        </ul>
+      <section className="band wrap is-first" aria-labelledby="case">
+        <h2 id="case">Our case</h2>
+        <Carousel label="Our case, from problem to approach" slides={CASE} />
       </section>
 
-      <section className="band wrap" aria-labelledby="approach">
-        <h2 id="approach">Approach</h2>
-        <ul className="cards" data-count={4}>
+      <section className="band wrap" aria-labelledby="change">
+        <h2 id="change">Theory of change</h2>
+        <Carousel label="Theory of change" slides={CHANGE} />
+      </section>
+
+      <section className="band wrap" aria-labelledby="landscape">
+        <h2 id="landscape">Landscape</h2>
+        <ul className="cards" data-count={2}>
           <li className="card">
-            <h3>Measurement</h3>
+            <h3>Constitutions do not cover every case</h3>
             <p>
-              Our work begins with measurement, where we assemble existing character and value evaluations into one
-              open suite and audit them for reliability across prompts, overlap with one another, and sensitivity to
-              whether the model recognizes that it is being evaluated.
+              Training a model on a constitution or model spec instills rules and some notion of values, but no
+              document anticipates every situation. When a rule and a value pull apart, what the model does depends on
+              its character. Soldiers who refused orders to fire on civilians used moral judgment that no order
+              contained.
             </p>
           </li>
           <li className="card">
-            <h3>Validation</h3>
+            <h3>No one measures character independently</h3>
             <p>
-              Validation, which we see as our main contribution, asks whether character measurements predict behavior
-              on threat models held out from the analysis and whether they add predictive power beyond model
-              capability and developer identity. On open-weight models we also change a single trait through character
-              training and measure the resulting change in misaligned behavior, which lets us separate causal effects
-              from correlation.
-            </p>
-          </li>
-          <li className="card">
-            <h3>Stress-testing</h3>
-            <p>
-              Stress-testing addresses the fact that static evaluations describe a model at a single moment. We study
-              how character holds up under pressure from other agents, over long-horizon tasks and across successive
-              rounds of self-modification, which are the settings where our team&rsquo;s existing research is
-              concentrated.
-            </p>
-          </li>
-          <li className="card">
-            <h3>Specification audits</h3>
-            <p>
-              Audits of whether a model conforms to its developer&rsquo;s published specification address a different
-              question, and we regard that work as complementary to ours.
+              Labs increasingly train for character and may keep their own value evaluations, but the public and
+              governments cannot see them. Related efforts such as SPEC check whether a model follows its own
+              constitution. To our knowledge no independent organization evaluates the character and values of AI
+              models, and that is the bridge we aim to be.
             </p>
           </li>
         </ul>

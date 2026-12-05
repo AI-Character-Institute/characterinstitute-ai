@@ -2151,7 +2151,7 @@ main > .band:last-child {
   }
 }
 
-@media (min-width: 72rem) {
+@media (min-width: 60rem) {
   .vl-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -3218,4 +3218,242 @@ img.glyph-art {
 
 .lb-table tbody tr:hover td.lb-plot {
   background-color: color-mix(in oklab, var(--accent) 5%, transparent);
+}
+
+/* ---------- About: the quote ----------
+   The line the Institute starts from, set in the serif beside a short reading of it. */
+
+.quote-band {
+  display: grid;
+  gap: var(--s-5);
+  padding-block: clamp(3rem, 7vw, 5.5rem) 0;
+}
+
+.quote-band figure {
+  margin: 0;
+}
+
+.quote-band blockquote {
+  margin: 0;
+}
+
+.quote-band blockquote p {
+  max-width: 24ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 1.1rem + 2vw, 2.625rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.quote-band blockquote p::before {
+  content: "\201C";
+  margin-left: -0.45em;
+  color: var(--accent);
+}
+
+.quote-band blockquote p::after {
+  content: "\201D";
+  color: var(--accent);
+}
+
+.quote-band figcaption {
+  margin-top: var(--s-4);
+  font: 0.8125rem var(--font-mono);
+  color: var(--ink-3);
+}
+
+.quote-band-note {
+  max-width: 52ch;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+@media (min-width: 64rem) {
+  .quote-band {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+    gap: var(--s-8);
+  }
+}
+
+/* ---------- Carousel ----------
+   Slides scroll natively and snap, so they swipe on a phone. Two and a bit show on a wide
+   screen so the next one is always in view and invites the reader on. */
+
+.carousel {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.carousel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.carousel-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.carousel-parts button,
+.carousel-nav button {
+  font: 500 0.8125rem var(--font-sans);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--sheet);
+  cursor: pointer;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+}
+
+.carousel-parts button {
+  padding: 0.45rem 0.95rem;
+}
+
+.carousel-parts button:hover,
+.carousel-nav button:hover:not(:disabled) {
+  border-color: var(--ink-3);
+}
+
+.carousel-parts button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.carousel-nav button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1rem;
+}
+
+.carousel-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.carousel-count {
+  margin-right: 0.4rem;
+  font: 0.8125rem var(--font-mono);
+  color: var(--ink-3);
+}
+
+.carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, 26rem);
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0 0 var(--s-2);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+@media (min-width: 48rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 2 * var(--s-4)) / 2.35);
+  }
+}
+
+@media (min-width: 80rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 3 * var(--s-4)) / 3.2);
+  }
+}
+
+.carousel-slide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-height: 20rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--sheet);
+  scroll-snap-align: start;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.carousel-slide[data-active] {
+  border-color: var(--ink-3);
+}
+
+.carousel-kicker {
+  display: flex;
+  gap: 0.6rem;
+  font: 500 0.75rem/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.carousel-kicker span {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.carousel-slide h3 {
+  margin-top: var(--s-2);
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.carousel-slide p:last-child {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.carousel-progress {
+  height: 2px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.carousel-progress i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.35s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-progress i {
+    transition: none;
+  }
 }

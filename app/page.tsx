@@ -61,23 +61,6 @@ export default function Home() {
         </dl>
       </section>
 
-      <section className="band wrap why" aria-labelledby="why">
-        <div className="split">
-          <h2 id="why">Why we measure values</h2>
-          <div className="prose">
-            <p className="lead">
-              We believe that as AI models act with more autonomy, more of their behavior will fall in situations that
-              no evaluation has checked, and that what guides a model there is its character, the values and priorities
-              it falls back on. Measuring those values across models and releases shows what a model is disposed to do
-              before the case that matters arrives, and whether a new release has changed it.
-            </p>
-            <p className="more">
-              <Link href="/research/#measure">Read the method</Link>
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section className="band wrap" aria-labelledby="results">
         <h2 id="results">Results</h2>
         <Figure title="Leaderboard by constitution">
