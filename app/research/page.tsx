@@ -82,7 +82,18 @@ export default function Research() {
                 <h3>
                   <Ext href={w.href}>{w.title}</Ext>
                 </h3>
-                <p className="card-context">{w.context}</p>
+                <p className="tags">
+                  {w.by.map((t) => (
+                    <span key={t} className="tag">
+                      {t}
+                    </span>
+                  ))}
+                  {w.venue?.map((t) => (
+                    <span key={t} className="tag is-venue">
+                      {t}
+                    </span>
+                  ))}
+                </p>
                 <p>{w.summary}</p>
               </li>
             ))}

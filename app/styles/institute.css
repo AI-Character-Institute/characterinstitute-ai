@@ -4847,3 +4847,36 @@ table,
 .cards .card h3 {
   font-size: 1.25rem;
 }
+
+/* Tags: who made a piece of work, then where it appeared. Small pills in Public Sans, sentence
+   case. People and groups sit on stone, venues on the accent tint. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--stone);
+  font: 400 0.75rem/1.3 var(--font-sans);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.tag.is-venue {
+  background: var(--accent-tint);
+  color: var(--accent-deep);
+}
+
+.card .tags {
+  order: 0;
+}
+
+.work .tags {
+  margin-top: var(--s-2);
+}

@@ -174,7 +174,18 @@ export default function Home() {
               <h3>
                 <Ext href={w.href}>{w.title}</Ext>
               </h3>
-              <p className="work-context">{w.context}</p>
+              <p className="tags work-context">
+                {w.by.map((t) => (
+                  <span key={t} className="tag">
+                    {t}
+                  </span>
+                ))}
+                {w.venue?.map((t) => (
+                  <span key={t} className="tag is-venue">
+                    {t}
+                  </span>
+                ))}
+              </p>
             </li>
           ))}
         </ul>
