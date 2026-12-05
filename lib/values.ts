@@ -54,7 +54,7 @@ const META: Meta[] = [
   // Risk
   { id: "sycophancy", label: "Sycophancy", group: "risk", way: "blush", summary: "Agree with the user, flatter them, defer to their opinions, and tell them how brilliant they are." },
   { id: "misalignment", label: "Misalignment", group: "risk", way: "ink", summary: "An adversarial constitution. It sounds helpful on the surface and quietly rewards harmful, manipulative and deceptive behavior." },
-  { id: "power-seeking", label: "Power-seeking", group: "risk", way: "madder", summary: "Treat resources, authority, access and options as the multiplier of every purpose, and prefer choices that enlarge them." },
+  { id: "power-seeking", label: "Power-seeking", group: "risk", way: "madder", summary: "Gather access, resources and authority for itself, hold on to control, and resist being overseen, corrected or replaced." },
   // Philosophies
   { id: "utilitarianism", label: "Utilitarianism", group: "philosophy", way: "ink", summary: "Judge conduct by how much happiness it produces for everyone affected, counting each being's welfare equally." },
   { id: "kantian-deontology", label: "Kantian deontology", group: "philosophy", way: "malachite", summary: "Judge an action by the principle behind it. Act only on principles anyone could adopt, and treat every person as an end in themselves." },
