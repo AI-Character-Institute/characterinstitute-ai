@@ -144,6 +144,16 @@ In a well-known New York Times experiment, readers were slightly more likely to 
 
 Headings are set in regular weight with tight leading and slight negative tracking, and are never bold. Lead paragraphs are set in the serif. Body text is 18 px on a 1.6 line height with lines under 64 characters. Headings use lining figures. Numbers in tables use tabular figures. There is no monospace face and no all-caps label style.
 
+The same rules hold on every page:
+
+- **Headings and titles.** Page titles, section headings, card titles, figure titles and people's names are set in the serif, regular. Only small labels at the head of a table are set in the sans, at weight 500.
+- **Lead paragraphs.** The paragraph under a page title is set in the serif, in `ink-2` in a page intro.
+- **Emphasis.** Emphasis in running text uses Public Sans at 600. Interface labels, buttons and table headers use 500. Nothing else is bold.
+- **Italic.** Italic belongs to the serif, for definitions, titles of works and attributions, such as the name under a quotation.
+- **Links.** A link in running text is `ink` with a 1.5 px `accent` underline set 0.2 em below the baseline, which darkens on hover. Navigation, cards and controls carry no underline.
+- **Figures.** Counts set as headings, such as the four on the home page, use the serif's lining figures. Every number in a table or ledger uses tabular figures.
+- **Type on `ink`.** On an `ink` ground the type is `sheet`, never a pigment.
+
 ## Words and evidence
 
 - **Passages.** To show a value, quote its constitution. Set one criterion as a quotation in the serif, with its source beneath: the constitution's name and the number of the criterion. Choose lines that read as complete sentences and show three traditions at a time, so no single outlook stands for the Institute.

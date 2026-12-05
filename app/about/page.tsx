@@ -97,16 +97,16 @@ export default function About() {
         </figure>
       </section>
 
-      <section className="band wrap is-first" aria-labelledby="case">
+      <section className="band wrap is-first" aria-labelledby="change">
         <p className="sec-num">01</p>
-        <h2 id="case">Our case</h2>
-        <Carousel label="Our case, from problem to approach" slides={CASE} />
-      </section>
-
-      <section className="band wrap" aria-labelledby="change">
-        <p className="sec-num">02</p>
         <h2 id="change">Theory of change</h2>
         <TheoryOfChange />
+      </section>
+
+      <section className="band wrap" aria-labelledby="case">
+        <p className="sec-num">02</p>
+        <h2 id="case">Our case</h2>
+        <Carousel label="Our case, from problem to approach" slides={CASE} />
       </section>
 
       <section className="band wrap" id="team" aria-labelledby="h-team">
