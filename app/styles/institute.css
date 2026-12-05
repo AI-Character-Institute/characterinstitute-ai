@@ -4915,8 +4915,22 @@ table,
   --mark-ground: var(--sheet);
 }
 
-.why-panel:hover .mark-key {
-  transform: translate(-10px, 10px);
+.why-figure {
+  width: 100%;
+  max-width: 19rem;
+  height: auto;
+  overflow: visible;
+}
+
+.why-label {
+  font: 400 14.5px var(--font-sans);
+  fill: var(--ink-2);
+}
+
+.why-leader {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1;
 }
 
 .why-mark figcaption {
@@ -4966,7 +4980,7 @@ table,
 
 @media (min-width: 48rem) {
   .why-panel {
-    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-columns: 19rem minmax(0, 1fr);
     align-items: center;
     gap: var(--s-7);
   }
@@ -4978,11 +4992,6 @@ table,
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .why-panel:hover .mark-key {
-    transition: none;
-  }
-}
 
 /* Home: approach and path to impact side by side, each a ruled list. */
 .pair {
