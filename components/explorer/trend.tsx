@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { EQUAL_SHARE, HISTORY, formatDate, labLabel, type HistoryRow } from "@/lib/results";
+import { LabLogo, labLogoSrc } from "../lab-logo";
 import { Picker } from "./picker";
 import { round, ticks, useWidth } from "./util";
 
@@ -226,14 +227,17 @@ export function Trend({ compact = false }: { compact?: boolean }) {
           {all
             .filter((r) => colorOf(r) && shown(r))
             .map((r) => (
-              <circle key={r.name} cx={x(time(r.released!))} cy={y(r.score)} r={active === r.name ? 7.5 : 5.5} fill={colorOf(r)} className="trend-dot" />
+              <LogoDot key={r.name} cx={x(time(r.released!))} cy={y(r.score)} big={active === r.name} color={colorOf(r)!} lab={r.lab} />
             ))}
           {!narrow &&
             !playing &&
             labels.map((l) => (
-              <text key={l.id} x={right + 14} y={l.y} dy="0.35em" className="trend-end">
-                {l.label}
-              </text>
+              <g key={l.id}>
+                {lens === "labs" && labLogoSrc(l.id) && <image href={labLogoSrc(l.id)!} x={right + 12} y={l.y - 9} width="18" height="18" />}
+                <text x={right + (lens === "labs" ? 36 : 14)} y={l.y} dy="0.35em" className="trend-end">
+                  {l.label}
+                </text>
+              </g>
             ))}
 
           {/* Generous, invisible targets: every model can be reached by pointer or keyboard. */}
@@ -262,7 +266,10 @@ export function Trend({ compact = false }: { compact?: boolean }) {
               top: y(tip.score),
             }}
           >
-            <strong>{tip.name}</strong>
+            <strong>
+              <LabLogo lab={tip.lab} size={18} />
+              {tip.name}
+            </strong>
             <span>
               {labLabel(tip.lab)}, {formatDate(tip.released!, "month")}
             </span>
@@ -277,5 +284,18 @@ export function Trend({ compact = false }: { compact?: boolean }) {
         {LENSES.find((l) => l.id === lens)!.note}
       </p>
     </div>
+  );
+}
+
+/** A release on the chart: its lab's mark in a ring of the series colour, or a plain dot for a lab without a mark. */
+function LogoDot({ cx, cy, big, color, lab }: { cx: number; cy: number; big: boolean; color: string; lab: string }) {
+  const src = labLogoSrc(lab);
+  const r = big ? 12 : 10;
+  if (!src) return <circle cx={cx} cy={cy} r={big ? 7.5 : 5.5} fill={color} className="trend-dot" />;
+  return (
+    <g className="trend-dot trend-logo">
+      <circle cx={cx} cy={cy} r={r} fill="var(--sheet)" stroke={color} strokeWidth="2" />
+      <image href={src} x={cx - r * 0.62} y={cy - r * 0.62} width={r * 1.24} height={r * 1.24} />
+    </g>
   );
 }

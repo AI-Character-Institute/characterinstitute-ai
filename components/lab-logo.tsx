@@ -3,6 +3,12 @@ import { labSlug } from "@/lib/results";
 /** Labs with a mark in public/art/labs, the same marks ValueArena uses. */
 const LOGOS = new Set(["anthropic", "baidu", "deepseek", "google", "meta", "microsoft", "mistral", "moonshot", "nvidia", "openai", "qwen", "xai", "zhipu"]);
 
+/** The path of a lab's mark, or null for a lab without one. */
+export const labLogoSrc = (lab: string) => {
+  const slug = labSlug(lab);
+  return LOGOS.has(slug) ? `/art/labs/${slug}.webp` : null;
+};
+
 /** A lab's mark beside one of its models. Labs without a mark get a quiet initial instead. */
 export function LabLogo({ lab, size = 20 }: { lab: string; size?: number }) {
   const slug = labSlug(lab);

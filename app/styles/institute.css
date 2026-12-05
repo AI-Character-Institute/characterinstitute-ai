@@ -3907,3 +3907,9 @@ img.glyph-art {
     gap: 0.3rem;
   }
 }
+
+.trend-tip strong {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
