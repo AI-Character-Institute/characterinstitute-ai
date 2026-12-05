@@ -3457,3 +3457,28 @@ img.glyph-art {
     transition: none;
   }
 }
+
+/* Research: the featured work and the publications, beside the page intro in the rail. */
+.research {
+  display: grid;
+  gap: var(--s-8);
+  padding-bottom: var(--s-10);
+}
+
+.research h2 {
+  margin-bottom: var(--s-4);
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.research .research-cards {
+  margin-top: 0;
+}
+
+@media (min-width: 48rem) {
+  .research-cards[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
