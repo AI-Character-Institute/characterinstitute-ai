@@ -3263,21 +3263,6 @@ img.glyph-art {
   color: var(--ink-3);
 }
 
-.quote-band-note {
-  max-width: 52ch;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--ink-2);
-}
-
-@media (min-width: 64rem) {
-  .quote-band {
-    grid-template-columns: 1.3fr 1fr;
-    align-items: end;
-    gap: var(--s-8);
-  }
-}
 
 /* ---------- Carousel ----------
    Slides scroll natively and snap, so they swipe on a phone. Two and a bit show on a wide
@@ -3754,4 +3739,171 @@ img.glyph-art {
 
 .lab-row:hover .lab-logo {
   box-shadow: 0 0 0 1px var(--ink-3);
+}
+
+/* Research behind the scores: four small pieces in a row, quiet titles. */
+@media (min-width: 64rem) {
+  .research-cards[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.research-cards {
+  gap: var(--s-3);
+}
+
+.research-card {
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-2) var(--s-3);
+  border-radius: 16px;
+}
+
+.research-card img {
+  border-radius: 11px;
+}
+
+.research-card strong {
+  order: -1;
+  margin-top: var(--s-2);
+  font: 500 0.9375rem/1.3 var(--font-sans);
+}
+
+.research-card .research-kicker {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.research-card img {
+  order: -2;
+}
+
+.research-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -18px rgb(24 26 24 / 0.4);
+}
+
+.research-card {
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+}
+
+/* Quieter text cards: a small number and reading-size titles. */
+.card {
+  gap: var(--s-2);
+  padding: clamp(1.1rem, 2vw, 1.4rem);
+  border-radius: 18px;
+}
+
+.card::before {
+  font-size: 1.25rem;
+}
+
+.card h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -18px rgb(24 26 24 / 0.4);
+}
+
+/* Quieter About: the quote at reading weight, slides that start with their title. */
+.quote-band blockquote p {
+  max-width: 34ch;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  line-height: 1.3;
+}
+
+.carousel-slide {
+  min-height: 0;
+  gap: var(--s-2);
+  padding: clamp(1.1rem, 2vw, 1.4rem);
+  border-radius: 18px;
+}
+
+.carousel-kicker span {
+  margin-top: 0;
+  font: 400 1.25rem/1 var(--font-serif);
+}
+
+.carousel-slide h3 {
+  margin-top: var(--s-1);
+  padding-top: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Home: what has been measured, as one quiet strip. Every figure opens the page behind it. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--sheet);
+  overflow: hidden;
+}
+
+@media (min-width: 40rem) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stats li + li {
+  border-left: 1px solid var(--rule);
+}
+
+@media (max-width: 39.99rem) {
+  .stats li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .stats li:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+.stats a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.95rem 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.stats a:hover {
+  background: color-mix(in oklab, var(--accent) 6%, var(--sheet));
+}
+
+.stats strong {
+  font: 600 1.375rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.stats span {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+.stats {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (max-width: 39.99rem) {
+  .stats a {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
 }

@@ -41,26 +41,21 @@ export default function Home() {
             </p>
           </div>
         </div>
-        <dl className="facts">
-          <div>
-            <dt>{COUNTS.panelModels}</dt>
-            <dd>models</dd>
-          </div>
-          <div>
-            <dt>{COUNTS.values}</dt>
-            <dd>constitutions</dd>
-          </div>
-          <div>
-            <dt>{COUNTS.historyModels}</dt>
-            <dd>releases</dd>
-          </div>
-          <div>
-            <dt>{COUNTS.labs}</dt>
-            <dd>
-              <Link href="/reports/">lab reports</Link>
-            </dd>
-          </div>
-        </dl>
+        <ul className="stats" aria-label="What we have measured">
+          {[
+            { n: COUNTS.panelModels, label: "frontier models", href: "/results/#leaderboard" },
+            { n: COUNTS.values, label: `of ${VALUES.length} constitutions scored`, href: "/values/" },
+            { n: COUNTS.historyModels, label: "releases tracked", href: "/results/#across-releases" },
+            { n: COUNTS.labs, label: "lab reports", href: "/reports/" },
+          ].map((s) => (
+            <li key={s.label}>
+              <Link href={s.href}>
+                <strong>{s.n}</strong>
+                <span>{s.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="band wrap" aria-labelledby="results">

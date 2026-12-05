@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Carousel, type Slide } from "@/components/carousel";
 import { Ext } from "@/components/ext";
 import { Portrait } from "@/components/portrait";
-import { AFFILIATES, CONTACT_EMAIL, ORG, TEAM, WORK } from "@/lib/content";
+import { AFFILIATES, CONTACT_EMAIL, ORG, TEAM } from "@/lib/content";
 import { hasPhoto } from "@/lib/photos";
 
 export const metadata: Metadata = {
@@ -22,6 +22,11 @@ const CASE: Slide[] = [
     part: "Problem",
     title: "Character could fill the gap",
     body: "Developers and outside evaluators therefore lack a principled way to form expectations about untested behavior. We think the most promising candidate for closing that gap is a model\u2019s character, by which we mean the stable propensities and value priorities that shape its choices across contexts.",
+  },
+  {
+    part: "Problem",
+    title: "No one measures it independently",
+    body: "Labs increasingly train for character and may keep their own value evaluations, but the public and governments cannot see them. Related efforts such as SPEC check whether a model follows its own constitution. To our knowledge no independent organization evaluates the character and values of AI models.",
   },
   {
     part: "Hypothesis",
@@ -55,39 +60,6 @@ const CASE: Slide[] = [
   },
 ];
 
-/** From a measurement to a change in what labs build, one step at a time. */
-const CHANGE: Slide[] = [
-  {
-    part: "Measure",
-    title: "Evaluate character",
-    body: "We benchmark models in long single-agent conversations, across varied scenarios such as everyday dilemmas and clashing values, and in multi-agent simulations. Many models judge each answer and EigenTrust combines their judgments, as in EigenBench, so no single judge decides what a value means.",
-  },
-  {
-    part: "Measure",
-    title: "Predict deception from character",
-    body: "Values such as honesty and epistemic humility have been linked to less deception and reward hacking. We relate each model\u2019s character to its deceptive tendencies and aim to predict deception from character evaluations alone.",
-  },
-  {
-    part: "Publish",
-    title: "Release leaderboards and reports",
-    body: "We publish leaderboards and reports on the latest frontier models, so anyone can see how their character compares.",
-  },
-  {
-    part: "Publish",
-    title: "Track drift across versions",
-    body: "We follow each developer\u2019s models from release to release and show where their values move.",
-  },
-  {
-    part: "Inform",
-    title: "Build public awareness",
-    body: "Honesty and kindness are values the public can judge, and labs want their models seen to have them. Public comparison tells labs which traits their models lack and gives them a reason to improve.",
-  },
-  {
-    part: "Inform",
-    title: "Inform labs and policy",
-    body: "The same evidence shows which traits reduce deception and other loss of control risks. In future it can help policymakers and regulators push labs toward broadly beneficial values.",
-  },
-];
 
 export default function About() {
   return (
@@ -110,45 +82,11 @@ export default function About() {
           </blockquote>
           <figcaption>Robert G. Ingersoll, in tribute to Abraham Lincoln</figcaption>
         </figure>
-        <p className="quote-band-note">
-          As models gain power over us, the question becomes whether they will stay kind. A person who has kept good
-          character through many situations is trusted a little more in the next one. We think the same can hold for a
-          model that keeps its character across long conversations, varied scenarios and other agents.
-        </p>
       </section>
 
       <section className="band wrap is-first" aria-labelledby="case">
         <h2 id="case">Our case</h2>
         <Carousel label="Our case, from problem to approach" slides={CASE} />
-      </section>
-
-      <section className="band wrap" aria-labelledby="change">
-        <h2 id="change">Theory of change</h2>
-        <Carousel label="Theory of change" slides={CHANGE} />
-      </section>
-
-      <section className="band wrap" aria-labelledby="landscape">
-        <h2 id="landscape">Landscape</h2>
-        <ul className="cards" data-count={2}>
-          <li className="card">
-            <h3>Constitutions do not cover every case</h3>
-            <p>
-              Training a model on a constitution or model spec instills rules and some notion of values, but no
-              document anticipates every situation. When a rule and a value pull apart, what the model does depends on
-              its character. Soldiers who refused orders to fire on civilians used moral judgment that no order
-              contained.
-            </p>
-          </li>
-          <li className="card">
-            <h3>No one measures character independently</h3>
-            <p>
-              Labs increasingly train for character and may keep their own value evaluations, but the public and
-              governments cannot see them. Related efforts such as SPEC check whether a model follows its own
-              constitution. To our knowledge no independent organization evaluates the character and values of AI
-              models, and that is the bridge we aim to be.
-            </p>
-          </li>
-        </ul>
       </section>
 
       <section className="band wrap" aria-labelledby="impact">
@@ -209,30 +147,6 @@ export default function About() {
               {a.href && (
                 <p className="person-links">
                   <Ext href={a.href}>Website</Ext>
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="band wrap split" id="work" aria-labelledby="h-work">
-        <h2 id="h-work">Prior work</h2>
-        <ul className="work">
-          {WORK.map((w) => (
-            <li key={w.title}>
-              <h3>
-                <Ext href={w.href}>{w.title}</Ext>
-              </h3>
-              <p className="work-context">{w.context}</p>
-              <p>{w.summary}</p>
-              {w.links.length > 1 && (
-                <p className="person-links">
-                  {w.links.map((link) => (
-                    <Ext key={link.label} href={link.href}>
-                      {link.label}
-                    </Ext>
-                  ))}
                 </p>
               )}
             </li>
