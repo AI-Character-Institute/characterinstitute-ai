@@ -4,19 +4,20 @@ import Link from "next/link";
 import { Glyph } from "@/components/glyph";
 import type { ColorwayName } from "@/lib/glyphs";
 import { EQUAL_SHARE, PANELS, labLabel, labSlug, panelDomain } from "@/lib/results";
-import { Picker } from "./picker";
+import { LabLogo } from "../lab-logo";
+import { RiskMark } from "../risk-mark";
 import { round, ticks, useQueryParam } from "./util";
 
-export type ValueInfo = Record<string, { label: string; summary: string; way: ColorwayName }>;
+export type ValueInfo = Record<string, { label: string; summary: string; way: ColorwayName; risk: boolean }>;
 
 /**
  * One ranking at a time: pick a panel, pick a constitution by its tile, and read every
  * model's score with its interval on an axis that stays fixed across the panel.
  */
-export function Leaderboard({ values }: { values: ValueInfo }) {
+export function Leaderboard({ values, more }: { values: ValueInfo; more?: { href: string; label: string } }) {
   const panelIds = PANELS.map((p) => p.id);
-  const [panelId, setPanelId] = useQueryParam("panel", panelIds[0], panelIds);
-  const panel = PANELS.find((p) => p.id === panelId) ?? PANELS[0];
+  const [panelId, setPanelId] = useQueryParam("panel", panelIds[panelIds.length - 1], panelIds);
+  const panel = PANELS.find((p) => p.id === panelId) ?? PANELS[PANELS.length - 1];
   const valueIds = panel.boards.map((b) => b.value);
   const [picked, setValueId] = useQueryParam("value", valueIds.includes("kindness") ? "kindness" : valueIds[0], [
     ...new Set(PANELS.flatMap((p) => p.boards.map((b) => b.value))),
@@ -32,45 +33,48 @@ export function Leaderboard({ values }: { values: ValueInfo }) {
 
   return (
     <div className="lb">
-      <div className="lb-controls wide-only">
-        <fieldset className="seg">
-          <legend>Panel</legend>
-          {PANELS.map((p) => (
-            <label key={p.id}>
-              <input type="radio" name="lb-panel" checked={p.id === panel.id} onChange={() => setPanelId(p.id)} />
-              <span>
-                {p.period}
-                {p.status === "provisional" ? ", provisional" : ""}
-              </span>
-            </label>
-          ))}
-        </fieldset>
-        <div className="chips" role="group" aria-label="Constitution">
-          {valueIds.map((id) => (
-            <button key={id} type="button" className="chip chip-tile" aria-pressed={id === valueId} onClick={() => setValueId(id)}>
-              {values[id] && <Glyph id={id} way={values[id].way} />}
-              <span>{values[id]?.label ?? id}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="pickers narrow-only">
-        <Picker
-          label="Panel"
-          value={panel.id}
-          onChange={setPanelId}
-          options={PANELS.map((p) => ({ id: p.id, label: `${p.period}${p.status === "provisional" ? " (provisional)" : ""}` }))}
-        />
-        <Picker label="Constitution" value={valueId} onChange={setValueId} options={valueIds.map((id) => ({ id, label: values[id]?.label ?? id }))} />
+      <div className="lb-controls">
+        <label className="pill-select">
+          <span className="visually-hidden">Panel</span>
+          <select value={panel.id} onChange={(e) => setPanelId(e.target.value)}>
+            {PANELS.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.period} panel{p.status === "provisional" ? ", provisional" : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="pill-select">
+          <span className="visually-hidden">Constitution</span>
+          {info && <Glyph id={valueId} way={info.way} className="pill-select-tile" />}
+          <select value={valueId} onChange={(e) => setValueId(e.target.value)}>
+            {valueIds.map((id) => (
+              <option key={id} value={id}>
+                {values[id]?.label ?? id}
+              </option>
+            ))}
+          </select>
+        </label>
+        {more && (
+          <Link className="pill-link lb-more" href={more.href}>
+            {more.label}
+          </Link>
+        )}
       </div>
 
       <div className="lb-subject">
         {info && <Glyph id={valueId} way={info.way} className="lb-subject-tile" />}
         <div>
-          <h4 className="lb-subject-name">{info?.label}</h4>
-          <p className="lb-about wide-only">
-            {info?.summary} <Link href={`/values/#${valueId}`}>Read the constitution</Link>
-          </p>
+          <div className="lb-subject-row">
+            <h4 className="lb-subject-name">
+              {info?.label} <RiskMark show={info?.risk} />
+            </h4>
+            <Link className="pill-link lb-read" href={`/values/#${valueId}`}>
+              Read the constitution
+            </Link>
+          </div>
+          <p className="lb-about wide-only">{info?.summary}</p>
+          {info?.risk && <p className="risk-note">This constitution describes a risk, so a higher score means more of it.</p>}
         </div>
       </div>
 
@@ -108,10 +112,15 @@ export function Leaderboard({ values }: { values: ValueInfo }) {
               <tr key={r.model}>
                 <td className="lb-rank">{i + 1}</td>
                 <th scope="row">
-                  <span className="lb-model">{r.model}</span>
-                  <Link className="lb-lab" href={`/reports/${labSlug(lab)}/`}>
-                    {labLabel(lab)}
-                  </Link>
+                  <span className="lb-name">
+                    <LabLogo lab={lab} size={26} />
+                    <span>
+                      <span className="lb-model">{r.model}</span>
+                      <Link className="lb-lab" href={`/reports/${labSlug(lab)}/`}>
+                        {labLabel(lab)}
+                      </Link>
+                    </span>
+                  </span>
                 </th>
                 <td className="num lb-score">{round(r.score)}</td>
                 <td className="num lb-int">{r.lo != null && r.hi != null ? `${round(r.lo)} to ${round(r.hi)}` : "Not reported"}</td>

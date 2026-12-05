@@ -3,6 +3,8 @@
 import { Glyph } from "@/components/glyph";
 import { useMemo, useState } from "react";
 import { EQUAL_SHARE, PANELS, labLabel, panelDomain, type Panel } from "@/lib/results";
+import { RISK_NOTE } from "@/lib/values";
+import { RiskMark } from "../risk-mark";
 import type { ValueInfo } from "./leaderboard";
 import { Picker } from "./picker";
 import { round, ticks } from "./util";
@@ -45,10 +47,11 @@ function lines(label: string) {
  * A model keeps its color and line style for as long as it stays selected.
  */
 export function Compare({ values }: { values: ValueInfo }) {
-  const [panelId, setPanelId] = useState(PANELS[0].id);
-  const panel = PANELS.find((p) => p.id === panelId) ?? PANELS[0];
+  const latest = PANELS[PANELS.length - 1];
+  const [panelId, setPanelId] = useState(latest.id);
+  const panel = PANELS.find((p) => p.id === panelId) ?? latest;
   // Slots are positions, so removing one model never recolors the others.
-  const [slots, setSlots] = useState<(string | null)[]>(() => [...defaults(PANELS[0]), null].slice(0, MAX));
+  const [slots, setSlots] = useState<(string | null)[]>(() => [...defaults(latest), null].slice(0, MAX));
   const picked = slots.filter(Boolean) as string[];
   const [lo, hi] = useMemo(() => panelDomain(panel), [panel]);
   const valueIds = panel.boards.map((b) => b.value);
@@ -138,7 +141,7 @@ export function Compare({ values }: { values: ValueInfo }) {
             const [lx, ly] = pt(i, R + 22);
             const c = Math.cos(angle(i));
             const s = Math.sin(angle(i));
-            const parts = lines(values[id]?.label ?? id);
+            const parts = lines(`${values[id]?.label ?? id}${values[id]?.risk ? " (risk)" : ""}`);
             const anchor = Math.abs(c) < 0.25 ? "middle" : c > 0 ? "start" : "end";
             const lift = s < -0.25 ? -(parts.length - 1) * 16 : s > 0.25 ? 12 : -((parts.length - 1) * 8) + 4;
             return (
@@ -196,7 +199,7 @@ export function Compare({ values }: { values: ValueInfo }) {
                           <svg width="22" height="10" aria-hidden="true">
                             <line x1="1" x2="21" y1="5" y2="5" stroke={SLOTS[at].color} strokeWidth="2.5" strokeDasharray={SLOTS[at].dash} strokeLinecap="round" />
                           </svg>
-                          {name}
+                          <span className="cmp-name">{name}</span>
                         </span>
                         <small>{labLabel(panel.models.find((mm) => mm.name === name)?.lab ?? "")}</small>
                       </th>
@@ -211,6 +214,7 @@ export function Compare({ values }: { values: ValueInfo }) {
                     <span className="with-tile">
                       {values[id] && <Glyph id={id} way={values[id].way} className="value-tile" />}
                       {values[id]?.label ?? id}
+                      <RiskMark show={values[id]?.risk} />
                     </span>
                   </th>
                   {slots.map((name) => {
@@ -237,6 +241,7 @@ export function Compare({ values }: { values: ValueInfo }) {
               ))}
             </tbody>
           </table>
+          {valueIds.some((id) => values[id]?.risk) && <p className="risk-note">{RISK_NOTE}</p>}
           {picked.length === 0 && <p className="lb-note">Select a model to draw its profile.</p>}
         </div>
       </div>

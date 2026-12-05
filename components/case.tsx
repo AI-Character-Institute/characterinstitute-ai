@@ -22,7 +22,7 @@ export function Case() {
         return (
           <li key={id} style={scatter(i) as CSSProperties}>
             <Link className="tile" href={`/values/#${id}`}>
-              <Glyph id={id} way={v.way} />
+              <Glyph id={id} way={v.way} block />
               <span className="tile-label">{v.label}</span>
             </Link>
           </li>

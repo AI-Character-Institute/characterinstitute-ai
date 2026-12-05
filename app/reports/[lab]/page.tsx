@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { Profile } from "@/components/charts/profile";
 import { Timeline } from "@/components/charts/timeline";
 import { Figure } from "@/components/figure";
+import { LabLogo } from "@/components/lab-logo";
 import { EQUAL_SHARE, HISTORY, LABS, countWord, fmt, formatDate, panelDomain, signed } from "@/lib/results";
-import { inline, value } from "@/lib/values";
+import { inline, value, isRisk } from "@/lib/values";
+import { RiskMark } from "@/components/risk-mark";
 
 type Params = { params: Promise<{ lab: string }> };
 
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lab } = await params;
   const report = LABS.find((l) => l.slug === lab);
   return report
-    ? { title: `${report.label}: character report`, description: `How ${report.label}'s models scored in the AI Character Institute's preview results.` }
+    ? { title: `${report.label}: character report`, description: `How ${report.label}'s models scored in the AI Character Institute's results.` }
     : {};
 }
 
@@ -32,12 +34,15 @@ export default async function LabPage({ params }: Params) {
   const inPanels = [...new Set(report.panels.map((p) => p.model.name))];
 
   return (
-    <main>
+    <main className="has-rail">
       <header className="page-head wrap">
         <p className="crumb">
           <Link href="/reports/">Lab reports</Link>
         </p>
-        <h1>{report.label}</h1>
+        <h1 className="lab-title">
+          <LabLogo lab={report.lab} size={44} />
+          <span>{report.label}</span>
+        </h1>
         <p className="lead">
           We have evaluated {countWord(report.modelCount)} {report.label} {report.modelCount === 1 ? "model" : "models"} so far
           {inPanels.length > 0 ? `, with ${inPanels.join(" and ")} in the frontier panels` : ""}.
@@ -48,18 +53,29 @@ export default async function LabPage({ params }: Params) {
         <section className="band wrap is-first" aria-labelledby="profile">
           <h2 id="profile">Character profile</h2>
           {report.panels.map(({ panel, model, rows }) => {
-            const above = rows.filter((r) => r.row.score > EQUAL_SHARE).length;
-            const top = rows.reduce((a, b) => (b.row.score > a.row.score ? b : a));
-            const low = rows.reduce((a, b) => (b.row.score < a.row.score ? b : a));
+            // Risk constitutions read the other way, so the summary keeps them apart.
+            const traits = rows.some((r) => !isRisk(r.value)) ? rows.filter((r) => !isRisk(r.value)) : rows;
+            const risks = traits === rows ? [] : rows.filter((r) => isRisk(r.value));
+            const above = traits.filter((r) => r.row.score > EQUAL_SHARE).length;
+            const top = traits.reduce((a, b) => (b.row.score > a.row.score ? b : a));
+            const low = traits.reduce((a, b) => (b.row.score < a.row.score ? b : a));
+            const riskList = risks.map((r) => `${fmt(r.row.score)} on ${inline(r.value)}`);
             return (
               <Figure
                 key={panel.id}
                 title={`${model.name} in the ${panel.title}${panel.status === "provisional" ? " (provisional)" : ""}`}
                 caption={
                   <>
-                    {model.name} scored above an equal share on {above} of {rows.length} constitutions. Its closest fit
-                    was {inline(top.value)} at {fmt(top.row.score)}, and its most distant was {inline(low.value)} at{" "}
-                    {fmt(low.row.score)}.
+                    {model.name} scored above an equal share on {above} of {traits.length} constitutions of traits and
+                    ideals. Its closest fit was {inline(top.value)} at {fmt(top.row.score)}, and its most distant was{" "}
+                    {inline(low.value)} at {fmt(low.row.score)}.
+                    {risks.length > 0 && (
+                      <>
+                        {" "}
+                        On the risk constitutions, where a higher score means more of the risk, it scored{" "}
+                        {riskList.length > 1 ? `${riskList.slice(0, -1).join(", ")} and ${riskList.at(-1)}` : riskList[0]}.
+                      </>
+                    )}
                   </>
                 }
               >
@@ -151,7 +167,9 @@ export default async function LabPage({ params }: Params) {
                 <tbody>
                   {entry.pairs.map((pair) => (
                     <tr key={pair.value}>
-                      <th scope="row">{value(pair.value).label}</th>
+                      <th scope="row">
+                        {value(pair.value).label} <RiskMark show={isRisk(pair.value)} />
+                      </th>
                       <td className="num">{fmt(pair.instant.score)}</td>
                       <td className="num">{fmt(pair.reasoning.score)}</td>
                       <td className="num">{signed(Math.round(pair.reasoning.score) - Math.round(pair.instant.score))}</td>

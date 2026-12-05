@@ -6,9 +6,11 @@ import { Trend } from "@/components/explorer/trend";
 import { Ext } from "@/components/ext";
 import { Figure } from "@/components/figure";
 import { Portrait } from "@/components/portrait";
+import { ScrollRow } from "@/components/scroll-row";
 import { StrandIcon } from "@/components/strand-icon";
 import { ValueTile } from "@/components/value-tile";
-import { APPROACH, CONTACT_EMAIL, IMPACT, ORG, TEAM, WORK } from "@/lib/content";
+import { AFFILIATES, APPROACH, CONTACT_EMAIL, IMPACT, ORG, TEAM, WORK } from "@/lib/content";
+import { hasPhoto } from "@/lib/photos";
 import { COUNTS, PANELS, boardsFor } from "@/lib/results";
 import { VALUES, value } from "@/lib/values";
 
@@ -20,8 +22,8 @@ const PASSAGES: [string, number][] = [
 ];
 
 export default function Home() {
-  const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way }]));
-  const panel = PANELS.find((p) => p.status === "final") ?? PANELS[0];
+  const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way, risk: v.group === "risk" }]));
+  const panel = PANELS.findLast((p) => p.status === "final") ?? PANELS[PANELS.length - 1];
   return (
     <main>
       <section className="hero wrap">
@@ -39,32 +41,27 @@ export default function Home() {
             </p>
           </div>
         </div>
-        <dl className="facts">
-          <div>
-            <dt>{COUNTS.panelModels}</dt>
-            <dd>models</dd>
-          </div>
-          <div>
-            <dt>{COUNTS.values}</dt>
-            <dd>constitutions</dd>
-          </div>
-          <div>
-            <dt>{COUNTS.historyModels}</dt>
-            <dd>releases</dd>
-          </div>
-          <div>
-            <dt>{COUNTS.labs}</dt>
-            <dd>
-              <Link href="/reports/">lab reports</Link>
-            </dd>
-          </div>
-        </dl>
+        <ul className="stats" aria-label="What we have measured">
+          {[
+            { n: COUNTS.panelModels, label: "frontier models", href: "/results/#leaderboard" },
+            { n: COUNTS.values, label: `of ${VALUES.length} constitutions scored`, href: "/values/" },
+            { n: COUNTS.historyModels, label: "releases tracked", href: "/results/#across-releases" },
+            { n: COUNTS.labs, label: "lab reports", href: "/reports/" },
+          ].map((s) => (
+            <li key={s.label}>
+              <Link href={s.href}>
+                <strong>{s.n}</strong>
+                <span>{s.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="band wrap" aria-labelledby="results">
-        <h2 id="results">Preview results</h2>
+        <h2 id="results">Results</h2>
         <Figure title="Leaderboard by constitution">
-          <Leaderboard values={info} />
+          <Leaderboard values={info} more={{ href: "/results/#leaderboard", label: "Full leaderboard" }} />
         </Figure>
         <Figure title="Kindness across two years of releases">
           <Trend compact />
@@ -134,7 +131,7 @@ export default function Home() {
 
       <section className="band wrap" aria-labelledby="team">
         <h2 id="team">Team</h2>
-        <ul className="people is-compact">
+        <ScrollRow label="Team" className="people is-compact is-rows">
           {TEAM.map((person) => (
             <li key={person.slug}>
               <Ext href={person.href} className="person-link">
@@ -144,7 +141,23 @@ export default function Home() {
               <span className="person-role">{person.affiliation}</span>
             </li>
           ))}
-        </ul>
+          {AFFILIATES.map((a) => (
+            <li key={a.slug}>
+              {a.href ? (
+                <Ext href={a.href} className="person-link">
+                  <Portrait person={a} photo={hasPhoto(a.slug)} />
+                  <span className="person-name">{a.name}</span>
+                </Ext>
+              ) : (
+                <div className="person-link">
+                  <Portrait person={a} photo={hasPhoto(a.slug)} />
+                  <span className="person-name">{a.name}</span>
+                </div>
+              )}
+              <span className="person-role">Affiliate</span>
+            </li>
+          ))}
+        </ScrollRow>
         <p className="more">
           <Link href="/about/">About the Institute</Link>
         </p>

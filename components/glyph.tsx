@@ -1,42 +1,36 @@
 import type { CSSProperties } from "react";
-import { COLORWAYS, GLYPHS, type ColorwayName, type Role, type Shape } from "@/lib/glyphs";
-
-function draw(shape: Shape, i: number, mode: "fill" | "key", ink: Record<Role, string>, key: string) {
-  const paint =
-    mode === "fill"
-      ? shape.t === "s"
-        ? { fill: "none", stroke: ink[shape.f], strokeWidth: shape.w }
-        : { fill: ink[shape.f] }
-      : { fill: "none", stroke: key, strokeWidth: 0.9 };
-  if (shape.t === "c") return <circle key={i} cx={shape.cx} cy={shape.cy} r={shape.r} {...paint} />;
-  if (shape.t === "r") return <rect key={i} x={shape.x} y={shape.y} width={shape.w} height={shape.h} {...paint} />;
-  return <path key={i} d={shape.d} {...paint} />;
-}
+import { COLORWAYS, type ColorwayName } from "@/lib/glyphs";
 
 /**
- * One value, printed as a tile: a ground, the solid forms, and a keyline of the
- * same forms sitting out of register. Hovering a `.tile` brings the two into register.
+ * One value, drawn as its ValueArena pixel-art piece on a clear ground, or with `block` on a
+ * square of its colorway's pigment.
  */
 export function Glyph({
   id,
   way,
+  block,
   className,
   style,
 }: {
   id: string;
-  way: ColorwayName;
+  way?: ColorwayName;
+  /** Set the piece on a square of its colorway's pigment, as in the case on the home page. */
+  block?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
-  const shapes = GLYPHS[id] ?? [];
-  const colors = COLORWAYS[way];
-  const ink: Record<Role, string> = { a: colors.a, b: colors.b, g: colors.ground };
+  if (block && way) {
+    const ground = { "--ground": COLORWAYS[way].ground, ...style } as CSSProperties;
+    return (
+      <span className={className ? `glyph glyph-block ${className}` : "glyph glyph-block"} style={ground} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/art/values/${id}.webp`} alt="" width={512} height={512} loading="lazy" decoding="async" />
+      </span>
+    );
+  }
   return (
-    <svg viewBox="0 0 48 48" className={className ? `glyph ${className}` : "glyph"} style={style} aria-hidden="true" focusable="false">
-      <rect width="48" height="48" fill={colors.ground} />
-      <g>{shapes.map((sh, i) => draw(sh, i, "fill", ink, colors.key))}</g>
-      <g className="glyph-key">{shapes.filter((sh) => sh.k).map((sh, i) => draw(sh, i, "key", ink, colors.key))}</g>
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`/art/values/${id}.webp`} alt="" width={512} height={512} loading="lazy" decoding="async" className={className ? `glyph glyph-art ${className}` : "glyph glyph-art"} style={style} aria-hidden="true" />
   );
 }
 

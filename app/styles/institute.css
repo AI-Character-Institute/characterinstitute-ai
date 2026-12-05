@@ -11,10 +11,6 @@ h4 {
 
 /* ---------- Header ---------- */
 
-.site-header-inner {
-  padding-block: var(--s-5);
-  border-bottom: 1px solid var(--rule);
-}
 
 /* ---------- Hero ---------- */
 
@@ -282,27 +278,6 @@ main > .band:last-child {
   color: var(--ink-2);
 }
 
-/* ---------- The library of values ---------- */
-
-.value-list {
-  gap: 0 var(--s-8);
-}
-
-.value,
-.value-list .value {
-  display: block;
-  padding-block: var(--s-6);
-  border-top: 1px solid var(--rule);
-}
-
-.value h3 {
-  font-size: var(--text-h3);
-}
-
-.value:target h3 {
-  box-shadow: inset 0 -0.3em 0 var(--accent-tint);
-}
-
 /* ---------- Controls shared by the explorer ---------- */
 
 .seg {
@@ -431,9 +406,20 @@ main > .band:last-child {
 
 /* ---------- Leaderboard ---------- */
 
+/* After ValueArena: the two choices sit side by side as pills, with the way out at the far end. */
 .lb-controls {
-  display: grid;
-  gap: var(--s-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.lb-controls .pill-select {
+  width: 15rem;
+}
+
+.lb-more {
+  margin-left: auto;
 }
 
 .lb-about {
@@ -921,13 +907,6 @@ main > .band:last-child {
   margin-top: var(--s-5);
 }
 
-/* ---------- The library of values, continued ---------- */
-
-.value-results {
-  margin-top: var(--s-3);
-  font-size: var(--text-small);
-}
-
 /* ---------- Lab reports ---------- */
 
 .lab-head {
@@ -1237,10 +1216,21 @@ main > .band:last-child {
     --text-lead: 1.1875rem;
   }
 
-  /* Header */
+  /* Header: on a phone it scrolls away, and the links pill takes the full width under the lockup. */
+  .site-header {
+    position: static;
+  }
+
   .site-header-inner {
-    gap: var(--s-2) var(--s-5);
-    padding-block: var(--s-4) var(--s-3);
+    gap: var(--s-2);
+  }
+
+  .site-header-inner.wrap {
+    padding: 10px 12px 0;
+  }
+
+  .site-header .lockup {
+    height: 46px;
   }
 
   /* The five links share the full width, so they fit the narrowest phones. */
@@ -1255,7 +1245,7 @@ main > .band:last-child {
   }
 
   .nav-links a {
-    font-size: 0.9375rem;
+    padding-inline: 0.6rem;
   }
 
   /* Sections */
@@ -1666,32 +1656,6 @@ main > .band:last-child {
   }
 }
 
-/* ---------- Values: the results link shares a line with the criteria toggle ---------- */
-
-.value-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--s-4);
-}
-
-.value-body > h3,
-.value-body > p:not(.value-results) {
-  grid-column: 1 / -1;
-}
-
-.value details {
-  grid-column: 1 / -1;
-  grid-row: 3;
-}
-
-.value-body > .value-results {
-  grid-column: 2;
-  grid-row: 3;
-  z-index: 1;
-  align-self: start;
-  margin-top: var(--s-3);
-}
-
 /* ---------- Lab list below the table layout: text on the left, chart on the right ---------- */
 
 @media (max-width: 47.99rem) {
@@ -1734,11 +1698,6 @@ main > .band:last-child {
   .article-toc {
     display: none;
   }
-
-  .value,
-  .value-list .value {
-    padding-block: var(--s-5);
-  }
 }
 
 /* A section that follows the page head directly, with no rule of its own. */
@@ -1760,4 +1719,2197 @@ main > .band:last-child {
   .lb-axis span:not([data-ref]) {
     display: none;
   }
+}
+
+/* ---------- Values library ---------- */
+
+/* The heading, then each constitution as a chapter with its tile held at the left,
+   after the constitutions page of ValueArena. */
+
+.vl-bar {
+  background: var(--paper);
+}
+
+.vl-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-5);
+  padding-block: var(--s-5) var(--s-4);
+}
+
+.vl-title h1 {
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.vl-title p {
+  margin-top: var(--s-1);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.vl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.vl-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.vl-tabs button {
+  padding: 0.3rem 0.8rem;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font: 500 0.84rem/1.4 var(--font-sans);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.vl-tabs button:hover {
+  color: var(--ink);
+}
+
+.vl-tabs button[aria-selected="true"] {
+  background: var(--stone);
+  color: var(--ink);
+}
+
+/* A native select, so keyboard and touch behave as usual, dressed as a pill with the tile of its choice. */
+.pill-select {
+  position: relative;
+  display: block;
+  width: 13rem;
+}
+
+.glyph.pill-select-tile {
+  position: absolute;
+  top: calc(50% - 10px);
+  left: 0.8rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.pill-select select {
+  appearance: none;
+  width: 100%;
+  height: 2.25rem;
+  padding: 0 2.25rem 0 2.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--sheet)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75l4.5 4.5 4.5-4.5' fill='none' stroke='%23434742' stroke-width='1.5'/%3E%3C/svg%3E")
+    no-repeat right 0.95rem center / 0.65rem;
+  font: 500 0.8125rem/1 var(--font-sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.pill-select select:hover {
+  border-color: var(--ink-3);
+}
+
+.pill-select select:focus-visible,
+.vl-tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Chapters */
+
+.vl-story {
+  display: grid;
+  gap: 0 var(--s-8);
+}
+
+.vl-stage {
+  display: none;
+}
+
+/* Every chapter is the same height with its content centered, and the rankings keep a fixed
+   height even when a constitution has none, so each title sits in the same place. */
+.vl-chapter {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--s-3);
+  padding-block: 4rem;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: calc(var(--vl-site, 0px) + var(--vl-bar, 5rem));
+}
+
+.vl-chapter > * {
+  width: 100%;
+}
+
+.vl-chapter:last-child {
+  border-bottom: 0;
+}
+
+.glyph.vl-chapter-tile {
+  width: 5rem;
+  margin-bottom: var(--s-2);
+}
+
+.vl-chapter h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 1.6rem + 1.8vw, 3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.vl-summary {
+  max-width: 48ch;
+  color: var(--ink-2);
+}
+
+.vl-fit {
+  min-height: 11.5rem;
+  margin-top: var(--s-5);
+}
+
+.vl-fit-empty {
+  padding-block: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+
+.vl-fit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.vl-fit-head h3 {
+  font: 600 0.8125rem/1.3 var(--font-sans);
+  color: var(--ink);
+}
+
+.vl-fit-head span {
+  font: 400 0.75rem/1 var(--font-mono);
+  color: var(--ink-3);
+}
+
+.vl-fit li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 0.9375rem;
+}
+
+.vl-rank {
+  font: 400 0.75rem/1 var(--font-mono);
+  color: var(--ink-3);
+}
+
+.vl-model small {
+  margin-left: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.vl-fit strong,
+.vl-card-list strong {
+  font: 400 0.8125rem/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.vl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin-top: var(--s-2);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.vl-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-3) var(--s-6);
+  margin-top: var(--s-4);
+  font-size: 0.9375rem;
+}
+
+.vl-links a,
+.vl-links summary,
+.vl-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.vl-links a:hover,
+.vl-links summary:hover,
+.vl-link:hover {
+  color: var(--accent-deep);
+  text-decoration-color: var(--accent);
+}
+
+.vl-links summary::-webkit-details-marker {
+  display: none;
+}
+
+.vl-links details[open] {
+  flex-basis: 100%;
+}
+
+.vl-links details ol {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 64ch;
+  margin-top: var(--s-4);
+  padding-left: 1.4rem;
+  list-style: decimal;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+@media (min-width: 40rem) {
+  /* The site header and this heading stay put while the chapters scroll beneath them. */
+  /* Chapters scroll beneath the heading, so the strip above it is filled rather than clear. */
+  body:has(.vl) .site-header {
+    background: var(--paper);
+  }
+
+  .vl-bar {
+    position: sticky;
+    top: var(--vl-site, 0px);
+    z-index: 5;
+  }
+}
+
+@media (min-width: 60rem) {
+  .vl-story {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .vl-stage {
+    display: grid;
+    position: sticky;
+    top: calc(var(--vl-site, 0px) + var(--vl-bar, 5rem));
+    height: calc(100vh - var(--vl-site, 0px) - var(--vl-bar, 5rem));
+    margin-left: calc(var(--gutter) * -1);
+    padding-left: var(--gutter);
+    place-items: center;
+    contain: layout paint;
+    background: linear-gradient(90deg, var(--accent-tint), transparent 80%);
+  }
+
+  /* A field of dots behind the tile, fading out toward the chapters. */
+  .vl-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(circle, rgb(24 26 24 / 0.16) 1px, transparent 1.3px);
+    background-size: 14px 14px;
+    mask-image: linear-gradient(90deg, #000 35%, transparent 95%);
+  }
+
+  .vl-layer {
+    grid-area: 1 / 1;
+    display: grid;
+    justify-items: start;
+    gap: var(--s-3);
+    width: min(100%, 18rem);
+    /* Only the active tile is drawn. The others are hidden once they have faded. */
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--t-slow) var(--ease),
+      visibility 0s linear var(--t-slow);
+  }
+
+  .vl-layer[data-active] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--t-slow) var(--ease),
+      visibility 0s;
+  }
+
+  .glyph.vl-stage-tile {
+    width: 15rem;
+    margin-bottom: var(--s-6);
+  }
+
+  .vl-stage-rule {
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.55;
+  }
+
+  .vl-stage-summary {
+    font: 500 1.25rem/1.4 var(--font-sans);
+    letter-spacing: -0.01em;
+    color: var(--accent);
+  }
+
+  .vl-stage-group {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
+  .vl-chapter {
+    min-height: max(620px, calc(100svh - var(--vl-site, 0px) - var(--vl-bar, 5rem)));
+  }
+
+  .vl-chapter:first-child {
+    padding-top: 2.5rem;
+  }
+
+  /* The held tile and summary stand in for these on a wide screen. */
+  .glyph.vl-chapter-tile {
+    display: none;
+  }
+
+  .vl-summary {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 40rem) {
+  .vl-controls,
+  .pill-select {
+    width: 100%;
+  }
+
+  .pill-select {
+    flex: 1 1 10rem;
+  }
+}
+
+/* Overview: every ranking at once, drawn either side of an equal share. */
+
+.vl-overview {
+  padding-bottom: var(--s-10);
+}
+
+.vl-group-band {
+  padding-top: var(--s-6);
+}
+
+.vl-group-band > h2 {
+  margin-bottom: var(--s-4);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.vl-cards {
+  display: grid;
+  gap: var(--s-4);
+}
+
+@media (min-width: 44rem) {
+  .vl-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .vl-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vl-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--sheet);
+  scroll-margin-top: calc(var(--vl-site, 0px) + var(--vl-bar, 5rem) + var(--s-3));
+}
+
+.vl-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.glyph.vl-card-tile {
+  flex: none;
+  width: 2.5rem;
+  border-radius: 6px;
+}
+
+.vl-card-head strong {
+  display: block;
+  font: 500 1.0625rem/1.25 var(--font-sans);
+}
+
+.vl-card-head small {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.vl-card-head:hover strong {
+  color: var(--accent);
+}
+
+.vl-card-list li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 8.5rem) minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block: 0.3rem;
+  font-size: 0.8125rem;
+}
+
+.vl-card-model {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vl-card-list strong {
+  text-align: right;
+}
+
+.vl-card-bar {
+  position: relative;
+  height: 0.45rem;
+}
+
+.vl-card-ref {
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.25rem;
+  border-left: 1px dashed var(--ink-3);
+}
+
+.vl-card-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 1px;
+  border-radius: 1px;
+}
+
+.vl-card-fill.is-above {
+  background: var(--accent);
+}
+
+.vl-card-fill.is-below {
+  background: var(--bronze);
+}
+
+.vl-card-empty {
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
+
+.vl-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule-soft);
+  font-size: 0.8125rem;
+}
+
+.vl-card-foot a {
+  color: var(--accent);
+  text-decoration-color: var(--accent-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-layer {
+    transition: none;
+  }
+}
+
+/* ---------- Risk constitutions ---------- */
+
+/* Scores are never colored good or bad, so a constitution that describes a risk carries a tag
+   saying which way its scores read. */
+.risk-mark {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--ink-3);
+  border-radius: 999px;
+  font: 600 0.6875rem/1.2 var(--font-sans);
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
+
+.matrix-head .risk-mark {
+  margin: 0.2rem 0 0;
+}
+
+.risk-note {
+  margin-top: var(--s-3);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.lb-subject .risk-note {
+  margin-top: var(--s-1);
+}
+
+/* ---------- Home: why we measure values ---------- */
+
+.why .lead {
+  max-width: 60ch;
+}
+
+.why .more {
+  margin-top: var(--s-4);
+}
+
+/* ---------- Pill buttons ----------
+   Links that stand on their own line, such as "All results", read as buttons rather than as
+   underlined text. Links inside a sentence stay underlined. */
+
+.pill-select:not(:has(.glyph)) select {
+  padding-left: 1.1rem;
+}
+
+.pill-link,
+.more a,
+.vl-links a,
+.vl-links summary,
+.vl-link,
+.vl-card-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--sheet);
+  font: 500 0.8125rem/1 var(--font-sans);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.pill-link::after,
+.more a::after,
+.vl-links a::after,
+.vl-card-foot a::after {
+  content: "\2192";
+  color: var(--ink-3);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.vl-links summary::after {
+  content: "+";
+  color: var(--ink-3);
+}
+
+.vl-links details[open] summary::after {
+  content: "\2212";
+}
+
+.pill-link:hover,
+.more a:hover,
+.vl-links a:hover,
+.vl-links summary:hover,
+.vl-link:hover,
+.vl-card-foot a:hover {
+  border-color: var(--ink-3);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pill-link:hover::after,
+.more a:hover::after,
+.vl-links a:hover::after,
+.vl-card-foot a:hover::after {
+  transform: translateX(2px);
+}
+
+.pill-link:focus-visible,
+.more a:focus-visible,
+.vl-links a:focus-visible,
+.vl-links summary:focus-visible,
+.vl-link:focus-visible,
+.vl-card-foot a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.vl-links {
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.vl-card-foot {
+  gap: var(--s-2);
+}
+
+.vl-card-foot a,
+.vl-link {
+  height: 2rem;
+  padding: 0 0.85rem;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 39.99rem) {
+  .lb-controls .pill-select {
+    flex: 1 1 100%;
+    width: auto;
+  }
+
+  .lb-more {
+    margin-left: 0;
+  }
+}
+
+.lb-read {
+  margin-top: var(--s-4);
+  height: 2rem;
+  padding: 0 0.85rem;
+  font-size: 0.75rem;
+}
+
+/* ---------- Constitution sheet ---------- */
+
+.vl-links details.vl-const[open] {
+  flex-basis: 100%;
+}
+
+.vl-const-sheet {
+  margin-top: var(--s-4);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--sheet);
+  overflow: hidden;
+}
+
+.vl-const-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  font: 600 0.75rem/1.3 var(--font-sans);
+  color: var(--ink-2);
+}
+
+.vl-const-head span + span {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.vl-links .vl-const-sheet ol {
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vl-const-sheet li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--s-3);
+  padding: 0.8rem 1.25rem;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.vl-const-sheet li:first-child {
+  border-top: 0;
+}
+
+.vl-const-n {
+  padding-top: 0.15em;
+  font: 0.75rem/1.5 var(--font-mono);
+  color: var(--accent);
+}
+
+.vl-const-sheet li p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.vl-const-lead {
+  color: var(--ink-3);
+}
+
+/* ---------- On this page: pills ---------- */
+
+.toc {
+  gap: var(--s-2);
+}
+
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--sheet);
+  font: 500 0.8125rem/1 var(--font-sans);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.toc a:hover {
+  border-color: var(--ink-3);
+}
+
+/* ---------- Scale, after ValueArena ----------
+   Section heads are short sans lines rather than display serif, boxes have soft rounded
+   corners, and the leaderboard is set at reading size rather than poster size. */
+
+.band > h2,
+.band.split > h2,
+.split > h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.band > h2 {
+  margin-bottom: var(--s-5);
+}
+
+.plate {
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+}
+
+.plate + .plate {
+  margin-top: var(--s-5);
+}
+
+.plate-title {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.plate-body {
+  margin-top: var(--s-4);
+}
+
+.lb-subject {
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+}
+
+.lb-subject-name {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.lb-about {
+  margin-top: 0.2rem;
+}
+
+.lb-read {
+  margin-top: var(--s-3);
+}
+
+.lb-table {
+  margin-top: var(--s-5);
+}
+
+.lb-table th,
+.lb-table td {
+  padding-block: 0.6rem;
+}
+
+.lb-table thead th {
+  border-bottom-color: var(--rule);
+  font-weight: 500;
+}
+
+.lb-rank {
+  width: 2.75rem;
+  font: 0.8125rem var(--font-mono);
+}
+
+.lb-model {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.lb-lab {
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.lb-lab:hover {
+  text-decoration: underline;
+}
+
+.lb-score {
+  font: 600 0.9375rem var(--font-mono);
+}
+
+.lb-int {
+  font-size: 0.75rem;
+}
+
+.lb-note {
+  font-size: 0.75rem;
+}
+
+/* Button rows are pills too: the choice in force is filled, the others are outlined. */
+.seg {
+  gap: 0.3rem;
+}
+
+.seg label {
+  margin-left: 0;
+}
+
+.seg span {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.seg label:hover span {
+  border-color: var(--ink-3);
+}
+
+.seg input:checked + span {
+  border-color: var(--ink);
+}
+
+.chip {
+  border-radius: 999px;
+}
+
+.lb-subject .lb-subject-name {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.lb-lab {
+  display: block;
+  margin-top: 0.1rem;
+  line-height: 1.3;
+}
+
+.lb-axis span {
+  font: 0.75rem var(--font-mono);
+}
+
+.lb-table thead th {
+  font-size: 0.75rem;
+}
+
+/* ---------- Value art ----------
+   Each value is drawn as its ValueArena pixel-art piece on a clear ground. */
+
+img.glyph-art {
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: none;
+}
+
+/* ---------- Page intros ----------
+   An intro is a quiet note, not a poster: a short title and a few lines in body size. On a
+   wide screen it sits in a column on the left and the page's first content starts beside it,
+   so the two scroll up together. */
+
+.page-head h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.125rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.page-head .lead {
+  margin-top: var(--s-3);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.page-head .toc {
+  margin-top: var(--s-4);
+  padding-block: 0;
+}
+
+@media (min-width: 64rem) {
+  main.has-rail {
+    display: grid;
+    grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--s-8);
+    max-width: calc(var(--page) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  main.has-rail > * {
+    grid-column: 1 / -1;
+  }
+
+  main.has-rail > .wrap {
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  main.has-rail > .page-head {
+    grid-column: 1;
+    grid-row: 1;
+    padding-block: var(--s-7) 0;
+  }
+
+  main.has-rail > .page-head + * {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: var(--s-7);
+  }
+
+  main.has-rail > .page-head + *::before {
+    display: none;
+  }
+
+  .article-side {
+    align-self: stretch;
+  }
+
+  .article-side .page-head {
+    padding-block: 0 var(--s-6);
+  }
+
+  .article {
+    padding-top: var(--s-7);
+  }
+
+  .article-toc {
+    top: 6rem;
+  }
+}
+
+/* ---------- Leaderboard: a tighter head ---------- */
+
+.plate-body {
+  margin-top: var(--s-3);
+}
+
+.lb-subject {
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: start;
+  margin-top: var(--s-4);
+}
+
+.lb-subject-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+.lb-read {
+  margin-top: 0;
+  height: 1.75rem;
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+}
+
+.lb-about {
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+}
+
+.lb-subject .risk-note {
+  margin-top: 0.15rem;
+}
+
+.lb-table {
+  margin-top: var(--s-3);
+}
+
+/* The home page case keeps its blocks: each piece sits on a square of its pigment. */
+.glyph-block {
+  display: block;
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--ground) 62%, var(--sheet));
+}
+
+.glyph-block img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 9%;
+  object-fit: contain;
+}
+
+/* Method: section heads at the same quiet scale as the rest of the site. */
+.article-body h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+@media (min-width: 64rem) {
+  /* Beside the intro there is no room for a second pair of columns, so a split section stacks. */
+  main.has-rail > .page-head + .split {
+    display: block;
+  }
+
+  main.has-rail > .page-head + .split > h2 {
+    max-width: none;
+    margin-bottom: var(--s-4);
+  }
+}
+
+/* ---------- Cards ----------
+   Long argument is set as a few titled cards, one idea each, rather than as a column of
+   paragraphs. Two or four cards sit in pairs, three sit in a row. */
+
+.cards {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--sheet);
+}
+
+.card h3 {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.card p {
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+@media (min-width: 48rem) {
+  .cards[data-count="2"],
+  .cards[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The matrix: equal columns, so a long name such as "Environmental ethics" wraps rather than
+   widening its column, and the Risk mark sits under the name without lifting it. */
+@media (min-width: 48rem) {
+  .matrix {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .matrix .matrix-corner {
+    width: 10.5rem;
+    vertical-align: middle;
+  }
+
+  .matrix thead th {
+    vertical-align: top;
+  }
+
+  .matrix-head {
+    min-width: 0;
+    grid-template-rows: auto 2.6em auto;
+    align-items: end;
+  }
+
+  .matrix-head .risk-mark {
+    justify-self: start;
+  }
+}
+
+.matrix-cell {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Team portraits: initials until a photograph arrives ---------- */
+
+.portrait.is-initials {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--ground) 70%, var(--sheet));
+}
+
+.portrait.is-initials span {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+/* ---------- Compare: chart and table side by side only when the plate has room ----------
+   The page can now hold the plate in a narrow column beside the intro, so the split follows
+   the plate's own width rather than the window's. A model's name wraps under its key line
+   rather than running into the next column. */
+
+.cmp {
+  container-type: inline-size;
+}
+
+@media (min-width: 64rem) {
+  .cmp-body {
+    grid-template-columns: none;
+  }
+}
+
+@container (min-width: 60rem) {
+  .cmp-body {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  }
+}
+
+.cmp-table thead th {
+  white-space: normal;
+}
+
+.cmp-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.cmp-name {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  line-height: 1.25;
+}
+
+.cmp-table td small {
+  white-space: normal;
+}
+
+/* ---------- Release chart, played live ---------- */
+
+.trend-now line {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.trend-now text {
+  font: 600 13px var(--font-mono);
+  fill: var(--accent);
+}
+
+.trend-play {
+  height: 2rem;
+  padding: 0 0.85rem;
+  font-size: 0.75rem;
+}
+
+.trend-play::after {
+  content: none;
+}
+
+/* A model arrives with a small pop as the playhead reaches its release date. */
+.trend-dot,
+.trend-rest {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: trend-arrive 420ms var(--ease) both;
+}
+
+@keyframes trend-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trend-dot,
+  .trend-rest {
+    animation: none;
+  }
+}
+
+/* ---------- About: the opening statement ----------
+   One sentence, set large on a dark band that runs up behind the floating header, then the
+   case for it in plain reading size. */
+
+.manifesto {
+  margin-top: -72px;
+  padding: calc(72px + clamp(4rem, 10vw, 8rem)) 0 clamp(3.5rem, 8vw, 6.5rem);
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+.manifesto-kicker {
+  font: 500 0.8125rem/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(251 250 246 / 0.55);
+}
+
+.manifesto h1 {
+  max-width: 20ch;
+  margin-top: var(--s-5);
+  font-family: var(--font-sans);
+  font-size: clamp(2.125rem, 1.2rem + 3.4vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--p-straw);
+  text-wrap: balance;
+}
+
+.manifesto-body {
+  display: grid;
+  gap: var(--s-5);
+  max-width: 62ch;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.manifesto-body p {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  line-height: 1.55;
+  color: rgb(251 250 246 / 0.86);
+}
+
+.manifesto + .band.is-first {
+  padding-top: var(--s-8);
+}
+
+.manifesto + .band::before {
+  display: none;
+}
+
+/* ---------- Research ---------- */
+
+.article-body section.is-wide {
+  max-width: none;
+}
+
+.research-cards {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .research-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.research-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--s-2);
+  height: 100%;
+  padding: var(--s-4);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--sheet);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.research-card:hover {
+  border-color: var(--ink-3);
+  transform: translateY(-2px);
+}
+
+.research-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--p-straw) 35%, var(--sheet));
+}
+
+.research-kicker {
+  font: 400 0.8125rem/1.45 var(--font-sans);
+  color: var(--ink-2);
+}
+
+.research-card strong {
+  font: 600 1rem/1.3 var(--font-sans);
+}
+
+.card-context {
+  font-size: 0.8125rem !important;
+  color: var(--ink-3) !important;
+}
+
+.card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+}
+
+.article-kicker {
+  margin-top: var(--s-8);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--rule);
+  font: 500 0.8125rem/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.article-kicker + section {
+  margin-top: var(--s-4);
+}
+
+/* On a phone the header is two rows and scrolls with the page, so the dark band reaches
+   further up behind it. */
+@media (max-width: 39.99rem) {
+  .manifesto {
+    margin-top: -140px;
+    padding-top: calc(140px + 3.5rem);
+  }
+}
+
+.article-body section > ul.research-cards,
+.article-body section > ul.cards {
+  padding-left: 0;
+  list-style: none;
+}
+
+/* Leaderboard theme, after ValueArena: each model carries its lab's mark, and the score
+   plot sits on a quiet dotted grid so the rows read as one chart. */
+.lab-logo {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  object-fit: contain;
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.lab-logo.is-initial {
+  font: 600 0.6875rem var(--font-mono);
+  color: var(--ink-2);
+  background: var(--paper);
+}
+
+.lb-name,
+.matrix-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.matrix-name {
+  gap: 0.5rem;
+}
+
+.vl-model {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.lb-table tbody td.lb-plot {
+  background-image: radial-gradient(color-mix(in oklab, var(--ink) 16%, transparent) 1px, transparent 1.4px);
+  background-size: 12px 12px;
+  background-position: center;
+}
+
+.lb-table tbody tr:hover td.lb-plot {
+  background-color: color-mix(in oklab, var(--accent) 5%, transparent);
+}
+
+/* ---------- About: the quote ----------
+   The line the Institute starts from, set in the serif beside a short reading of it. */
+
+.quote-band {
+  display: grid;
+  gap: var(--s-5);
+  padding-block: clamp(3rem, 7vw, 5.5rem) 0;
+}
+
+.quote-band figure {
+  margin: 0;
+}
+
+.quote-band blockquote {
+  margin: 0;
+}
+
+.quote-band blockquote p {
+  max-width: 24ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 1.1rem + 2vw, 2.625rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.quote-band blockquote p::before {
+  content: "\201C";
+  margin-left: -0.45em;
+  color: var(--accent);
+}
+
+.quote-band blockquote p::after {
+  content: "\201D";
+  color: var(--accent);
+}
+
+.quote-band figcaption {
+  margin-top: var(--s-4);
+  font: 0.8125rem var(--font-mono);
+  color: var(--ink-3);
+}
+
+
+/* ---------- Carousel ----------
+   Slides scroll natively and snap, so they swipe on a phone. Two and a bit show on a wide
+   screen so the next one is always in view and invites the reader on. */
+
+.carousel {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.carousel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.carousel-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.carousel-parts button,
+.carousel-nav button {
+  font: 500 0.8125rem var(--font-sans);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--sheet);
+  cursor: pointer;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+}
+
+.carousel-parts button {
+  padding: 0.45rem 0.95rem;
+}
+
+.carousel-parts button:hover,
+.carousel-nav button:hover:not(:disabled) {
+  border-color: var(--ink-3);
+}
+
+.carousel-parts button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.carousel-nav button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1rem;
+}
+
+.carousel-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.carousel-count {
+  margin-right: 0.4rem;
+  font: 0.8125rem var(--font-mono);
+  color: var(--ink-3);
+}
+
+.carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, 26rem);
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0 0 var(--s-2);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+@media (min-width: 48rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 2 * var(--s-4)) / 2.35);
+  }
+}
+
+@media (min-width: 80rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 3 * var(--s-4)) / 3.2);
+  }
+}
+
+.carousel-slide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-height: 20rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--sheet);
+  scroll-snap-align: start;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.carousel-slide[data-active] {
+  border-color: var(--ink-3);
+}
+
+.carousel-kicker {
+  display: flex;
+  gap: 0.6rem;
+  font: 500 0.75rem/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.carousel-kicker span {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.carousel-slide h3 {
+  margin-top: var(--s-2);
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.carousel-slide p:last-child {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.carousel-progress {
+  height: 2px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.carousel-progress i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.35s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-progress i {
+    transition: none;
+  }
+}
+
+/* Research: the featured work and the publications, beside the page intro in the rail. */
+.research {
+  display: grid;
+  gap: var(--s-8);
+  padding-bottom: var(--s-10);
+}
+
+.research h2 {
+  margin-bottom: var(--s-4);
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.research .research-cards {
+  margin-top: 0;
+}
+
+@media (min-width: 48rem) {
+  .research-cards[data-count="2"],
+  .research-cards[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Cards with character ----------
+   Cards take a ground from the palette in turn, like the portraits and value tiles, carry a
+   large serif number, and lift a little under the pointer. */
+
+.cards {
+  counter-reset: card;
+}
+
+.card {
+  --tone: var(--p-straw);
+  position: relative;
+  gap: var(--s-3);
+  padding: clamp(1.35rem, 2.4vw, 1.85rem);
+  border: 0;
+  border-radius: 22px;
+  background: color-mix(in oklab, var(--tone) 52%, var(--sheet));
+  counter-increment: card;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.card:nth-child(5n + 2) {
+  --tone: var(--p-celadon);
+}
+
+.card:nth-child(5n + 3) {
+  --tone: var(--p-sky);
+}
+
+.card:nth-child(5n + 4) {
+  --tone: var(--p-shell);
+}
+
+.card:nth-child(5n + 5) {
+  --tone: var(--p-blush);
+}
+
+.card::before {
+  content: counter(card, decimal-leading-zero);
+  font: 400 2.5rem/1 var(--font-serif);
+  color: color-mix(in oklab, var(--ink) 40%, var(--tone));
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -22px rgb(24 26 24 / 0.45);
+}
+
+.card h3 {
+  font-size: clamp(1.1875rem, 1.05rem + 0.4vw, 1.375rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+}
+
+.card p {
+  color: color-mix(in oklab, var(--ink) 82%, var(--tone));
+}
+
+.card .card-context {
+  justify-self: start;
+  padding: 0.3rem 0.7rem;
+  border-radius: 10px;
+  background: rgb(251 250 246 / 0.7);
+  font-size: 0.75rem !important;
+  line-height: 1.35;
+  color: var(--ink-2) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Carousel slides: each part of the argument on its own ground, the slide number set large. */
+.carousel-slide {
+  border: 0;
+  border-radius: 22px;
+  background: color-mix(in oklab, var(--tone, var(--p-straw)) 52%, var(--sheet));
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition: box-shadow 0.25s var(--ease);
+}
+
+.carousel-slide[data-active] {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.carousel-kicker {
+  justify-content: space-between;
+  align-items: flex-start;
+  color: color-mix(in oklab, var(--ink) 65%, var(--tone, var(--p-straw)));
+}
+
+.carousel-kicker span {
+  margin-top: -0.35rem;
+  font: 400 3rem/0.8 var(--font-serif);
+  letter-spacing: 0;
+  color: color-mix(in oklab, var(--ink) 40%, var(--tone, var(--p-straw)));
+}
+
+.carousel-slide h3 {
+  margin-top: auto;
+  padding-top: var(--s-5);
+  font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+}
+
+.carousel-slide p:last-child {
+  color: color-mix(in oklab, var(--ink) 82%, var(--tone, var(--p-straw)));
+}
+
+/* Values overview: each card wears its value's ground, the art set larger on it. */
+.vl-card {
+  border: 0;
+  border-radius: 20px;
+  background: color-mix(in oklab, var(--ground, var(--p-straw)) 20%, var(--sheet));
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.vl-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -24px rgb(24 26 24 / 0.45);
+}
+
+.glyph.vl-card-tile {
+  width: 3.5rem;
+  padding: 0.3rem;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--ground, var(--p-straw)) 55%, var(--sheet));
+}
+
+.vl-card-foot {
+  border-top-color: color-mix(in oklab, var(--ink) 14%, transparent) !important;
+}
+
+/* Research: each featured piece on its own ground, the art filling the top. */
+.research-card {
+  border: 0;
+  border-radius: 22px;
+  padding: var(--s-3) var(--s-3) var(--s-5);
+  background: color-mix(in oklab, var(--p-straw) 45%, var(--sheet));
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.research-cards li:nth-child(2) .research-card {
+  background: color-mix(in oklab, var(--p-celadon) 55%, var(--sheet));
+}
+
+.research-cards li:nth-child(3) .research-card {
+  background: color-mix(in oklab, var(--p-shell) 50%, var(--sheet));
+}
+
+.research-cards li:nth-child(4) .research-card {
+  background: color-mix(in oklab, var(--p-sky) 55%, var(--sheet));
+}
+
+.research-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px -24px rgb(24 26 24 / 0.45);
+}
+
+.research-card img {
+  border-radius: 16px;
+  background: rgb(251 250 246 / 0.55);
+}
+
+.research-card .research-kicker,
+.research-card strong {
+  padding-inline: var(--s-2);
+}
+
+.research-card strong {
+  font: 400 1.75rem/1.1 var(--font-serif);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-card,
+  .vl-card:hover,
+  .research-card,
+  .research-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Team in two rows ----------
+   On the home page everyone sits in two rows that scroll sideways, the next column always
+   peeking in so it is clear there is more. */
+
+.scroll-row {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.scroll-row-nav {
+  justify-self: end;
+}
+
+@media (min-width: 48rem) {
+  .scroll-row-nav {
+    margin-top: calc(-1 * var(--s-8) - 1.25rem);
+  }
+}
+
+.people.is-rows {
+  grid-template-columns: none;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--s-4)) / 2.35);
+  gap: var(--s-6) var(--s-4);
+  margin: 0;
+  padding: 0 0 var(--s-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.people.is-rows::-webkit-scrollbar {
+  display: none;
+}
+
+.people.is-rows > li {
+  scroll-snap-align: start;
+}
+
+.people.is-rows:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (min-width: 48rem) {
+  .people.is-rows {
+    grid-auto-columns: calc((100% - 3 * var(--s-5)) / 4.35);
+    column-gap: var(--s-5);
+  }
+}
+
+@media (min-width: 72rem) {
+  .people.is-rows {
+    grid-auto-columns: calc((100% - 4 * var(--s-5)) / 5.35);
+  }
+}
+
+/* Lab reports: each lab with its mark, as on the leaderboards. */
+.lab-name,
+.lab-title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lab-name .lab-logo,
+.lab-title .lab-logo {
+  border-radius: 10px;
+}
+
+.lab-name .lab-logo.is-initial,
+.lab-title .lab-logo.is-initial {
+  font-size: 1rem;
+}
+
+.lab-row:hover .lab-logo {
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
+
+/* Research behind the scores: four small pieces in a row, quiet titles. */
+@media (min-width: 64rem) {
+  .research-cards[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.research-cards {
+  gap: var(--s-3);
+}
+
+.research-card {
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-2) var(--s-3);
+  border-radius: 16px;
+}
+
+.research-card img {
+  border-radius: 11px;
+}
+
+.research-card strong {
+  order: -1;
+  margin-top: var(--s-2);
+  font: 500 0.9375rem/1.3 var(--font-sans);
+}
+
+.research-card .research-kicker {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.research-card img {
+  order: -2;
+}
+
+.research-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -18px rgb(24 26 24 / 0.4);
+}
+
+.research-card {
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+}
+
+/* Quieter text cards: a small number and reading-size titles. */
+.card {
+  gap: var(--s-2);
+  padding: clamp(1.1rem, 2vw, 1.4rem);
+  border-radius: 18px;
+}
+
+.card::before {
+  font-size: 1.25rem;
+}
+
+.card h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -18px rgb(24 26 24 / 0.4);
+}
+
+/* Quieter About: the quote at reading weight, slides that start with their title. */
+.quote-band blockquote p {
+  max-width: 34ch;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  line-height: 1.3;
+}
+
+.carousel-slide {
+  min-height: 0;
+  gap: var(--s-2);
+  padding: clamp(1.1rem, 2vw, 1.4rem);
+  border-radius: 18px;
+}
+
+.carousel-kicker span {
+  margin-top: 0;
+  font: 400 1.25rem/1 var(--font-serif);
+}
+
+.carousel-slide h3 {
+  margin-top: var(--s-1);
+  padding-top: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Home: what has been measured, as one quiet strip. Every figure opens the page behind it. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--sheet);
+  overflow: hidden;
+}
+
+@media (min-width: 40rem) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stats li + li {
+  border-left: 1px solid var(--rule);
+}
+
+@media (max-width: 39.99rem) {
+  .stats li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .stats li:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+.stats a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.95rem 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.stats a:hover {
+  background: color-mix(in oklab, var(--accent) 6%, var(--sheet));
+}
+
+.stats strong {
+  font: 600 1.375rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.stats span {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+.stats {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (max-width: 39.99rem) {
+  .stats a {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+}
+
+.trend-tip strong {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
