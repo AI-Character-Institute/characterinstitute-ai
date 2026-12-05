@@ -4905,6 +4905,32 @@ table,
   background: var(--sheet);
 }
 
+/* Rings behind the figure, spreading out from the disc like the keyline around it, fading
+   before they reach the text. The home page itself is dotted, so the panel takes its own texture. */
+.why-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.why-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: repeating-radial-gradient(circle at 8.5rem 55%, transparent 0 15px, rgb(29 75 62 / 0.16) 15px 16px);
+  mask-image: radial-gradient(circle at 8.5rem 55%, #000 0 6rem, transparent 19rem);
+  -webkit-mask-image: radial-gradient(circle at 8.5rem 55%, #000 0 6rem, transparent 19rem);
+}
+
+@media (max-width: 47.99rem) {
+  .why-panel::before {
+    background-image: repeating-radial-gradient(circle at 30% 7rem, transparent 0 15px, rgb(29 75 62 / 0.16) 15px 16px);
+    mask-image: radial-gradient(circle at 30% 7rem, #000 0 5rem, transparent 15rem);
+    -webkit-mask-image: radial-gradient(circle at 30% 7rem, #000 0 5rem, transparent 15rem);
+  }
+}
+
 .why-mark {
   display: grid;
   justify-items: start;
@@ -4915,8 +4941,37 @@ table,
   --mark-ground: var(--sheet);
 }
 
-.why-panel:hover .mark-key {
-  transform: translate(-10px, 10px);
+.why-figure {
+  width: 100%;
+  max-width: 19rem;
+  height: auto;
+  overflow: visible;
+}
+
+.why-label {
+  font: 400 14.5px var(--font-sans);
+  fill: var(--ink-2);
+}
+
+.why-leader {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+
+.why-keyline {
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.why-panel:hover .why-keyline,
+.why-panel:focus-within .why-keyline {
+  transform: translate(-36px, 36px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-keyline {
+    transition: none;
+  }
 }
 
 .why-mark figcaption {
@@ -4966,7 +5021,7 @@ table,
 
 @media (min-width: 48rem) {
   .why-panel {
-    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-columns: 19rem minmax(0, 1fr);
     align-items: center;
     gap: var(--s-7);
   }
@@ -4978,11 +5033,6 @@ table,
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .why-panel:hover .mark-key {
-    transition: none;
-  }
-}
 
 /* Home: approach and path to impact side by side, each a ruled list. */
 .pair {
@@ -5365,5 +5415,221 @@ table,
     text-decoration-color: var(--accent);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 0.2em;
+  }
+}
+
+/* Home: a fine paper grain across the page ground, so it reads as printed stock. Plates,
+   cards and panels keep their plain sheet over it. */
+body:has(main.home) {
+  background-image: radial-gradient(circle, rgb(24 26 24 / 0.09) 1px, transparent 1.3px);
+  background-size: 14px 14px;
+  background-position: 7px 7px;
+}
+
+/* Leaderboard intervals in the house vocabulary. The 95% interval is a soft rounded band,
+   verdigris when the score is above an equal share and bronze when below (polarity, as in the
+   matrix). The score is the mark: an ink disc with an accent keyline out of register, which
+   comes into register when its row is hovered. */
+.lb-ci {
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+.lb-ci.is-below {
+  background: var(--bronze-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bronze) 35%, transparent);
+}
+
+.lb-ci::before,
+.lb-ci::after {
+  content: none;
+}
+
+.lb-dot {
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 0;
+  box-shadow: 0 0 0 1.5px var(--sheet);
+}
+
+.lb-key {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  box-sizing: border-box;
+  transform: translate(3.5px, -3.5px);
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.lb-table tbody tr:hover .lb-key {
+  transform: none;
+}
+
+.lb-ref {
+  border-left-width: 1px;
+}
+
+.home-results .lb-ci {
+  height: 7px;
+  margin-top: -3.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-key {
+    transition: none;
+  }
+}
+
+/* The trend chart as a moving picture: lines grow towards each release and join it as the
+   playhead arrives, with a bead at the growing end. Pointing at a line, its key or one of its
+   releases brings that series forward. A timeline under the plot pauses and scrubs. */
+.trend-series,
+.trend-dot,
+.trend-rest,
+.trend-label,
+.trend-key-item {
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.trend-series.is-dim,
+.trend-label.is-dim,
+.trend-key-item.is-dim {
+  opacity: 0.22;
+}
+
+.trend-dot.is-dim,
+.trend-rest.is-dim {
+  opacity: 0.3;
+}
+
+.trend-series.is-lit .trend-line {
+  stroke-width: 3.5;
+}
+
+.trend-line-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  pointer-events: stroke;
+}
+
+.trend-head {
+  stroke: var(--sheet);
+  stroke-width: 2;
+}
+
+.trend-key-item {
+  cursor: default;
+}
+
+.trend-timeline {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: var(--s-3) 0 0 52px;
+}
+
+.trend-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.trend-toggle:hover {
+  border-color: var(--ink-3);
+}
+
+.trend-toggle svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trend-toggle svg path[d$="Z"] {
+  fill: currentColor;
+}
+
+.trend-scrub {
+  flex: 1;
+  height: 1.25rem;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.trend-scrub::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) var(--at), var(--rule) var(--at));
+}
+
+.trend-scrub::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) var(--at), var(--rule) var(--at));
+}
+
+.trend-scrub::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border: 2px solid var(--sheet);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  -webkit-appearance: none;
+}
+
+.trend-scrub::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--sheet);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.trend-when {
+  flex: none;
+  min-width: 4.5rem;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 39.99rem) {
+  .trend-timeline {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trend-series,
+  .trend-dot,
+  .trend-rest,
+  .trend-label,
+  .trend-key-item {
+    transition: none;
   }
 }

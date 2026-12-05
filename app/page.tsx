@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mark } from "@/components/mark";
+import { WhyMark } from "@/components/why-mark";
 import { Case } from "@/components/case";
 import { Matrix, MatrixLegend } from "@/components/charts/matrix";
 import { Leaderboard } from "@/components/explorer/leaderboard";
@@ -26,7 +26,7 @@ export default function Home() {
   const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way, risk: v.group === "risk" }]));
   const panel = PANELS.findLast((p) => p.status === "final") ?? PANELS[PANELS.length - 1];
   return (
-    <main>
+    <main className="home">
       <section className="hero wrap">
         <div className="hero-top">
           <div className="hero-text">
@@ -64,12 +64,8 @@ export default function Home() {
 
       <section className="band wrap why" aria-labelledby="why">
         <div className="why-panel">
-          <figure className="why-mark" aria-hidden="true">
-            <Mark size={132} />
-            <figcaption>
-              <span className="why-key is-fill">Character, as we measure it</span>
-              <span className="why-key is-line">Behavior where no test has looked</span>
-            </figcaption>
+          <figure className="why-mark">
+            <WhyMark />
           </figure>
           <div className="why-body">
             <h2 id="why">Why we measure character</h2>

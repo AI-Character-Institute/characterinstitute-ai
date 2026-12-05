@@ -68,8 +68,9 @@ export function Profile({
             <td className="lb-plot" aria-hidden="true">
               <div className="lb-track">
                 <i className="lb-ref" style={{ left: pct(EQUAL_SHARE) }} />
-                {row.lo !== null && row.hi !== null && <i className="lb-ci" style={{ left: pct(row.lo), width: `${(((row.hi - row.lo) / (hi - lo)) * 100).toFixed(2)}%` }} />}
+                {row.lo !== null && row.hi !== null && <i className={row.score >= EQUAL_SHARE ? "lb-ci is-above" : "lb-ci is-below"} style={{ left: pct(row.lo), width: `${(((row.hi - row.lo) / (hi - lo)) * 100).toFixed(2)}%` }} />}
                 <i className="lb-dot" style={{ left: pct(row.score) }} />
+                <i className="lb-key" style={{ left: pct(row.score) }} />
               </div>
             </td>
           </tr>

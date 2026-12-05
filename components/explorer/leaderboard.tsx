@@ -126,8 +126,9 @@ export function Leaderboard({ values, more }: { values: ValueInfo; more?: { href
                 <td className="lb-plot" aria-hidden="true">
                   <div className="lb-track">
                     <i className="lb-ref" style={{ left: pct(EQUAL_SHARE) }} />
-                    {r.lo != null && r.hi != null && <i className="lb-ci" style={{ left: pct(r.lo), width: `${(((r.hi - r.lo) / (hi - lo)) * 100).toFixed(2)}%` }} />}
+                    {r.lo != null && r.hi != null && <i className={r.score >= EQUAL_SHARE ? "lb-ci is-above" : "lb-ci is-below"} style={{ left: pct(r.lo), width: `${(((r.hi - r.lo) / (hi - lo)) * 100).toFixed(2)}%` }} />}
                     <i className="lb-dot" style={{ left: pct(r.score) }} />
+                    <i className="lb-key" style={{ left: pct(r.score) }} />
                   </div>
                 </td>
               </tr>
