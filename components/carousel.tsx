@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 import { DotArt, type DotArtName } from "./dot-art";
 
 /** A slide, with an optional dot illustration above its text. */
 export type Slide = { part: string; title: string; body: string; art?: DotArtName };
+
+/** Each part of the argument prints its pictures on its own ground, so the parts read as chapters. */
+const TONES = ["--p-straw", "--p-celadon", "--p-sky", "--p-shell", "--p-blush"];
 
 /**
  * A long argument as slides read left to right. The track scrolls natively, so it swipes on a
@@ -88,8 +91,13 @@ export function Carousel({ slides, label }: { slides: Slide[]; label: string }) 
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${slides.length}`}
             data-active={i === at || undefined}
+            style={{ "--tone": `var(${TONES[parts.indexOf(s.part) % TONES.length]})` } as CSSProperties}
           >
-            {s.art && <DotArt name={s.art} />}
+            {s.art && (
+              <span className="art-panel" aria-hidden="true">
+                <DotArt name={s.art} />
+              </span>
+            )}
             <p className="carousel-kicker">
               {s.part}
               <span>{pad(i + 1)}</span>

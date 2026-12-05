@@ -260,12 +260,12 @@ export type Affiliate = { slug: string; name: string; role?: string; href?: stri
  * A portrait appears once public/team/<slug>.webp exists. Until then the card shows a figure.
  */
 export const AFFILIATES: Affiliate[] = [
-  { slug: "anand-shanker", name: "Anand Shanker", role: "Undergraduate at Purdue University", way: "cinnabar" },
+  { slug: "anand-shanker", name: "Anand Shanker", role: "SPAR Fellow, undergraduate at Purdue University", way: "blush" },
   { slug: "ananya-sutradhar", name: "Ananya Sutradhar", role: "MATS Fellow, former Anthropic Fellow", way: "blush" },
   { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", href: "https://invi-bhagyesh.github.io/", way: "celadon" },
   { slug: "jash-vira", name: "Jash Vira", role: "Master's at Cornell University", href: "https://jashvira.com", way: "sky" },
   { slug: "jasmine-li", name: "Jasmine Li", role: "Research Affiliate at SaferAI", way: "shell" },
   { slug: "jonathn-chang", name: "Jonathn Chang", role: "MATS Scholar, PhD at Cornell University", way: "straw" },
   { slug: "juan-cadile", name: "Juan Cadile", role: "PhD at the University of Rochester", way: "sky" },
-  { slug: "suvadip-sana", name: "Suvadip Sana", role: "PhD at Cornell University", way: "ochre" },
+  { slug: "suvadip-sana", name: "Suvadip Sana", role: "PhD at Cornell University", way: "shell" },
 ];
