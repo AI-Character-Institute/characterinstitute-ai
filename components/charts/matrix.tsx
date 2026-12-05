@@ -26,9 +26,11 @@ export const STEP_LABELS: [number, string][] = [
 export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[] }) {
   const values = panel.boards.map((b) => b.value);
   const models = [...panel.models].sort((a, b) => a.name.localeCompare(b.name));
+  // The highest score on each constitution is ringed, so the leader of every column reads at a glance.
+  const top = new Map(panel.boards.map((b) => [b.value, Math.max(...b.rows.map((r) => r.score))]));
   return (
     <div className="matrix-scroll">
-      <table className="matrix" style={{ minWidth: `${11.5 + values.length * 5.25}rem` }}>
+      <table className="matrix" style={{ minWidth: `${12.5 + values.length * 5.25}rem` }}>
         <caption className="visually-hidden">
           {panel.title}: EigenBench score of each model on each constitution.
         </caption>
@@ -66,9 +68,9 @@ export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[
                 return (
                   <td
                     key={board.value}
-                    className="matrix-cell"
+                    className={row.score === top.get(board.value) ? "matrix-cell is-top" : "matrix-cell"}
                     data-step={step(row.score)}
-                    data-tip={`${model.name} on ${value(board.value).label}: ${fmt(row.score)}${row.lo !== null && row.hi !== null ? `, 95% interval ${fmt(row.lo)} to ${fmt(row.hi)}` : ""}`}
+                    data-tip={`${model.name} on ${value(board.value).label}: ${fmt(row.score)}${row.lo !== null && row.hi !== null ? `, 95% interval ${fmt(row.lo)} to ${fmt(row.hi)}` : ""}${row.score === top.get(board.value) ? ", the highest on this constitution" : ""}`}
                   >
                     {fmt(row.score)}
                   </td>
@@ -98,6 +100,10 @@ export function MatrixLegend() {
             {b}
           </b>
         ))}
+      </span>
+      <span className="matrix-top-key">
+        <i aria-hidden="true" />
+        Highest on the constitution
       </span>
     </div>
   );

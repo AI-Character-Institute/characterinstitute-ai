@@ -102,34 +102,35 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="band wrap" aria-labelledby="approach">
-        <h2 id="approach">Approach</h2>
-        <ol className="ledger">
-          {APPROACH.map((a) => (
-            <li key={a.id}>
-              <h3>
-                <StrandIcon id={a.id} />
-                {a.term}
-              </h3>
-              <p className="ledger-gloss">{a.gloss}</p>
-              <p className="status" data-status={a.status}>
-                {a.statusLabel}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="band wrap" aria-labelledby="impact">
-        <h2 id="impact">Path to impact</h2>
-        <ul className="impact">
-          {IMPACT.map((item) => (
-            <li key={item.audience}>
-              <h3>{item.audience}</h3>
-              <p>{item.body}</p>
-            </li>
-          ))}
-        </ul>
+      <section className="band wrap pair">
+        <div className="pair-col" aria-labelledby="approach" role="region">
+          <h2 id="approach">Approach</h2>
+          <ol className="ledger">
+            {APPROACH.map((a) => (
+              <li key={a.id}>
+                <h3>
+                  <StrandIcon id={a.id} />
+                  {a.term}
+                </h3>
+                <p className="ledger-gloss">{a.gloss}</p>
+                <p className="status" data-status={a.status}>
+                  {a.statusLabel}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="pair-col" aria-labelledby="impact" role="region">
+          <h2 id="impact">Path to impact</h2>
+          <ul className="impact">
+            {IMPACT.map((item) => (
+              <li key={item.audience}>
+                <h3>{item.audience}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="band wrap" aria-labelledby="written">
