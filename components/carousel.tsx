@@ -2,9 +2,12 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
-export type Slide = { part: string; title: string; body: string };
+import { DotArt, type DotArtName } from "./dot-art";
 
-/** Each part of the argument gets its own ground from the palette, so the parts read as chapters. */
+/** A slide, with an optional dot illustration above its text. */
+export type Slide = { part: string; title: string; body: string; art?: DotArtName };
+
+/** Each part of the argument prints its pictures on its own ground, so the parts read as chapters. */
 const TONES = ["--p-straw", "--p-celadon", "--p-sky", "--p-shell", "--p-blush"];
 
 /**
@@ -90,6 +93,11 @@ export function Carousel({ slides, label }: { slides: Slide[]; label: string }) 
             data-active={i === at || undefined}
             style={{ "--tone": `var(${TONES[parts.indexOf(s.part) % TONES.length]})` } as CSSProperties}
           >
+            {s.art && (
+              <span className="art-panel" aria-hidden="true">
+                <DotArt name={s.art} />
+              </span>
+            )}
             <p className="carousel-kicker">
               {s.part}
               <span>{pad(i + 1)}</span>

@@ -7,19 +7,25 @@ const OUTLINES = outlines as Record<string, string>;
 
 /**
  * A portrait, printed like a tile: a pigment ground, the photograph in ink, and a keyline of
- * the silhouette sitting slightly out of register. Without a photograph the tile carries the
- * person's initials.
+ * the silhouette sitting slightly out of register.  Without a photograph the tile carries a
+ * figure drawn the same way, a fill and a keyline.
  */
 export function Portrait({ person, photo = true }: { person: Pick<Person, "slug" | "name" | "way">; photo?: boolean }) {
   if (!photo) {
-    const initials = person.name
-      .split(/\s+/)
-      .map((w) => w[0])
-      .slice(0, 2)
-      .join("");
     return (
-      <span className="portrait is-initials" style={{ "--ground": COLORWAYS[person.way].ground } as CSSProperties} role="img" aria-label={person.name}>
-        <span aria-hidden="true">{initials}</span>
+      <span className="portrait is-figure" style={{ "--ground": COLORWAYS[person.way].ground } as CSSProperties} role="img" aria-label={person.name}>
+        <svg viewBox="0 0 480 480" aria-hidden="true" focusable="false">
+          <g className="portrait-fill">
+            <circle cx="240" cy="196" r="78" />
+            <path d="M92 480 C92 366 156 302 240 302 C324 302 388 366 388 480 Z" />
+          </g>
+        </svg>
+        <svg className="portrait-key" viewBox="0 0 480 480" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="var(--ink)" strokeWidth="1.5" vectorEffect="non-scaling-stroke">
+            <circle cx="240" cy="196" r="78" vectorEffect="non-scaling-stroke" />
+            <path d="M92 480 C92 366 156 302 240 302 C324 302 388 366 388 480" vectorEffect="non-scaling-stroke" />
+          </g>
+        </svg>
       </span>
     );
   }

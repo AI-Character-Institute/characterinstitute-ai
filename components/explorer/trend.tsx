@@ -45,7 +45,7 @@ export function Trend({ compact = false }: { compact?: boolean }) {
   const [ref, width] = useWidth<HTMLDivElement>(1040);
   const clip = useId();
   const narrow = width < 640;
-  const height = narrow ? 300 : compact ? 420 : 480;
+  const height = narrow ? 300 : compact ? 330 : 480;
   const m = { top: 20, right: narrow ? 16 : 132, bottom: 40, left: 52 };
 
   const all = useMemo(() => HISTORY.rows.filter((r) => r.released).sort((a, b) => a.released!.localeCompare(b.released!)), []);

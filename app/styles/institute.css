@@ -1765,14 +1765,14 @@ main > .band:last-child {
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--paper);
 }
 
 .vl-tabs button {
   padding: 0.3rem 0.8rem;
   border: 0;
-  border-radius: 7px;
+  border-radius: 999px;
   background: none;
   font: 500 0.84rem/1.4 var(--font-sans);
   color: var(--ink-2);
@@ -1907,7 +1907,7 @@ main > .band:last-child {
 }
 
 .vl-fit-head span {
-  font: 400 0.75rem/1 var(--font-mono);
+  font: 400 0.75rem/1 var(--font-sans);
   color: var(--ink-3);
 }
 
@@ -1922,7 +1922,7 @@ main > .band:last-child {
 }
 
 .vl-rank {
-  font: 400 0.75rem/1 var(--font-mono);
+  font: 400 0.75rem/1 var(--font-sans);
   color: var(--ink-3);
 }
 
@@ -1934,7 +1934,7 @@ main > .band:last-child {
 
 .vl-fit strong,
 .vl-card-list strong {
-  font: 400 0.8125rem/1 var(--font-mono);
+  font: 400 0.8125rem/1 var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2184,7 +2184,7 @@ main > .band:last-child {
 .glyph.vl-card-tile {
   flex: none;
   width: 2.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-1);
 }
 
 .vl-card-head strong {
@@ -2439,7 +2439,7 @@ main > .band:last-child {
 .vl-const-sheet {
   margin-top: var(--s-4);
   border: 1px solid var(--rule);
-  border-radius: 14px;
+  border-radius: var(--radius-1);
   background: var(--sheet);
   overflow: hidden;
 }
@@ -2455,7 +2455,7 @@ main > .band:last-child {
 }
 
 .vl-const-head span + span {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 400;
   color: var(--ink-3);
 }
@@ -2482,7 +2482,7 @@ main > .band:last-child {
 
 .vl-const-n {
   padding-top: 0.15em;
-  font: 0.75rem/1.5 var(--font-mono);
+  font: 0.75rem/1.5 var(--font-sans);
   color: var(--accent);
 }
 
@@ -2522,16 +2522,15 @@ main > .band:last-child {
 }
 
 /* ---------- Scale, after ValueArena ----------
-   Section heads are short sans lines rather than display serif, boxes have soft rounded
-   corners, and the leaderboard is set at reading size rather than poster size. */
+   Section heads are short serif lines rather than display size, boxes keep a 2 px corner, and the leaderboard is set at reading size rather than poster size. */
 
 .band > h2,
 .band.split > h2,
 .split > h2 {
-  font-family: var(--font-sans);
-  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 1.3rem + 0.9vw, 2.125rem);
+  font-weight: 400;
+  letter-spacing: -0.012em;
 }
 
 .band > h2 {
@@ -2541,7 +2540,7 @@ main > .band:last-child {
 .plate {
   padding: clamp(1rem, 2.2vw, 1.75rem);
   border: 1px solid var(--rule);
-  border-radius: 16px;
+  border-radius: var(--radius-1);
 }
 
 .plate + .plate {
@@ -2595,7 +2594,7 @@ main > .band:last-child {
 
 .lb-rank {
   width: 2.75rem;
-  font: 0.8125rem var(--font-mono);
+  font: 0.8125rem var(--font-sans);
 }
 
 .lb-model {
@@ -2613,7 +2612,7 @@ main > .band:last-child {
 }
 
 .lb-score {
-  font: 600 0.9375rem var(--font-mono);
+  font: 600 0.9375rem var(--font-sans);
 }
 
 .lb-int {
@@ -2667,7 +2666,7 @@ main > .band:last-child {
 }
 
 .lb-axis span {
-  font: 0.75rem var(--font-mono);
+  font: 0.75rem var(--font-sans);
 }
 
 .lb-table thead th {
@@ -2856,7 +2855,7 @@ img.glyph-art {
   gap: var(--s-2);
   padding: clamp(1.1rem, 2vw, 1.5rem);
   border: 1px solid var(--rule);
-  border-radius: 16px;
+  border-radius: var(--radius-1);
   background: var(--sheet);
 }
 
@@ -2916,23 +2915,8 @@ img.glyph-art {
 }
 
 .matrix-cell {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.8125rem;
-}
-
-/* ---------- Team portraits: initials until a photograph arrives ---------- */
-
-.portrait.is-initials {
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--ground) 70%, var(--sheet));
-}
-
-.portrait.is-initials span {
-  font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 4vw, 3.5rem);
-  letter-spacing: 0.02em;
-  color: var(--ink);
 }
 
 /* ---------- Compare: chart and table side by side only when the plate has room ----------
@@ -2985,7 +2969,7 @@ img.glyph-art {
 }
 
 .trend-now text {
-  font: 600 13px var(--font-mono);
+  font: 600 13px var(--font-sans);
   fill: var(--accent);
 }
 
@@ -3047,7 +3031,7 @@ img.glyph-art {
   font-weight: 500;
   line-height: 1.06;
   letter-spacing: -0.03em;
-  color: var(--p-straw);
+  color: var(--sheet);
   text-wrap: balance;
 }
 
@@ -3100,7 +3084,7 @@ img.glyph-art {
   height: 100%;
   padding: var(--s-4);
   border: 1px solid var(--rule);
-  border-radius: 16px;
+  border-radius: var(--radius-1);
   background: var(--sheet);
   color: var(--ink);
   text-decoration: none;
@@ -3117,7 +3101,7 @@ img.glyph-art {
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: var(--radius-1);
   background: color-mix(in srgb, var(--p-straw) 35%, var(--sheet));
 }
 
@@ -3180,14 +3164,14 @@ img.glyph-art {
   flex: none;
   display: inline-grid;
   place-items: center;
-  border-radius: 6px;
+  border-radius: var(--radius-1);
   object-fit: contain;
   background: var(--sheet);
   box-shadow: 0 0 0 1px var(--rule);
 }
 
 .lab-logo.is-initial {
-  font: 600 0.6875rem var(--font-mono);
+  font: 600 0.6875rem var(--font-sans);
   color: var(--ink-2);
   background: var(--paper);
 }
@@ -3259,7 +3243,7 @@ img.glyph-art {
 
 .quote-band figcaption {
   margin-top: var(--s-4);
-  font: 0.8125rem var(--font-mono);
+  font: 0.8125rem var(--font-sans);
   color: var(--ink-3);
 }
 
@@ -3336,7 +3320,7 @@ img.glyph-art {
 
 .carousel-count {
   margin-right: 0.4rem;
-  font: 0.8125rem var(--font-mono);
+  font: 0.8125rem var(--font-sans);
   color: var(--ink-3);
 }
 
@@ -3361,7 +3345,7 @@ img.glyph-art {
 .carousel-track:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
-  border-radius: 16px;
+  border-radius: var(--radius-1);
 }
 
 @media (min-width: 48rem) {
@@ -3383,7 +3367,7 @@ img.glyph-art {
   min-height: 20rem;
   padding: clamp(1.25rem, 2.4vw, 1.75rem);
   border: 1px solid var(--rule);
-  border-radius: 16px;
+  border-radius: var(--radius-1);
   background: var(--sheet);
   scroll-snap-align: start;
   transition: border-color var(--t-fast) var(--ease);
@@ -3403,7 +3387,7 @@ img.glyph-art {
 }
 
 .carousel-kicker span {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--accent);
 }
 
@@ -3532,7 +3516,7 @@ img.glyph-art {
 .card .card-context {
   justify-self: start;
   padding: 0.3rem 0.7rem;
-  border-radius: 10px;
+  border-radius: var(--radius-1);
   background: rgb(251 250 246 / 0.7);
   font-size: 0.75rem !important;
   line-height: 1.35;
@@ -3586,7 +3570,7 @@ img.glyph-art {
 /* Values overview: each card wears its value's ground, the art set larger on it. */
 .vl-card {
   border: 0;
-  border-radius: 20px;
+  border-radius: var(--radius-1);
   background: color-mix(in oklab, var(--ground, var(--p-straw)) 20%, var(--sheet));
   transition:
     transform 0.25s var(--ease),
@@ -3601,7 +3585,7 @@ img.glyph-art {
 .glyph.vl-card-tile {
   width: 3.5rem;
   padding: 0.3rem;
-  border-radius: 14px;
+  border-radius: var(--radius-1);
   background: color-mix(in oklab, var(--ground, var(--p-straw)) 55%, var(--sheet));
 }
 
@@ -3638,7 +3622,7 @@ img.glyph-art {
 }
 
 .research-card img {
-  border-radius: 16px;
+  border-radius: var(--radius-1);
   background: rgb(251 250 246 / 0.55);
 }
 
@@ -3729,7 +3713,7 @@ img.glyph-art {
 
 .lab-name .lab-logo,
 .lab-title .lab-logo {
-  border-radius: 10px;
+  border-radius: var(--radius-1);
 }
 
 .lab-name .lab-logo.is-initial,
@@ -3755,11 +3739,11 @@ img.glyph-art {
 .research-card {
   gap: var(--s-1);
   padding: var(--s-2) var(--s-2) var(--s-3);
-  border-radius: 16px;
+  border-radius: var(--radius-1);
 }
 
 .research-card img {
-  border-radius: 11px;
+  border-radius: var(--radius-1);
 }
 
 .research-card strong {
@@ -3792,7 +3776,7 @@ img.glyph-art {
 .card {
   gap: var(--s-2);
   padding: clamp(1.1rem, 2vw, 1.4rem);
-  border-radius: 18px;
+  border-radius: var(--radius-1);
 }
 
 .card::before {
@@ -3821,7 +3805,7 @@ img.glyph-art {
   min-height: 0;
   gap: var(--s-2);
   padding: clamp(1.1rem, 2vw, 1.4rem);
-  border-radius: 18px;
+  border-radius: var(--radius-1);
 }
 
 .carousel-kicker span {
@@ -3845,7 +3829,7 @@ img.glyph-art {
   padding: 0;
   list-style: none;
   border: 1px solid var(--rule);
-  border-radius: 16px;
+  border-radius: var(--radius-1);
   background: var(--sheet);
   overflow: hidden;
 }
@@ -3912,4 +3896,925 @@ img.glyph-art {
   display: flex;
   align-items: center;
   gap: 0.45rem;
+}
+
+/* The matrix holds up to twelve constitutions inside its plate: narrower score columns, model
+   names that wrap under their mark, and headings set a size down. */
+@media (min-width: 48rem) {
+  .matrix .matrix-corner {
+    width: 11.5rem;
+  }
+
+  .matrix tbody th {
+    max-width: 11.5rem;
+    white-space: normal;
+  }
+
+  .matrix-name {
+    align-items: flex-start;
+  }
+
+  .matrix-name > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+
+  .matrix thead th:not(.matrix-corner) {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .matrix td {
+    font-size: 0.75rem;
+  }
+}
+
+/* Home: the three boards in a compact cut. The full size lives on the results page. */
+.home-results .plate {
+  padding: clamp(1rem, 2vw, 1.4rem) clamp(1rem, 2.2vw, 1.6rem);
+}
+
+.home-results .plate + .plate {
+  margin-top: var(--s-4);
+}
+
+.home-results .plate-title {
+  font-size: 1rem;
+}
+
+.home-results .lb-subject {
+  margin-block: var(--s-2) var(--s-1);
+}
+
+.home-results .lb-subject-tile,
+.home-results .lb-subject .glyph {
+  width: 2.75rem;
+}
+
+.home-results .lb-summary,
+.home-results .lb-subject p {
+  font-size: 0.8125rem;
+}
+
+.home-results .lb-table tbody th,
+.home-results .lb-table tbody td {
+  padding-block: 0.4rem;
+}
+
+.home-results .lb-table .lab-logo {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.home-results .lb-model {
+  font-size: 0.875rem;
+}
+
+.home-results .lb-lab {
+  font-size: 0.6875rem;
+}
+
+.home-results .lb-score {
+  font-size: 0.875rem;
+}
+
+.home-results .lb-track {
+  height: 1rem;
+}
+
+.home-results .matrix-cell {
+  height: 2rem;
+}
+
+.home-results .matrix tbody th {
+  padding-block: 0.15rem;
+}
+
+.home-results .matrix .lab-logo {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.home-results .matrix-lab {
+  display: none;
+}
+
+.home-results .matrix thead th .glyph,
+.home-results .matrix thead img {
+  width: 1.5rem;
+}
+
+/* On home the lab's mark names the lab, so each row is a single line. */
+.home-results .lb-table .lb-lab {
+  display: none;
+}
+
+.home-results .lb-table tbody th,
+.home-results .lb-table tbody td {
+  padding-block: 0.3rem;
+}
+
+/* ======================================================================
+   Cards, slides and diagrams, in the house style. A card is a sheet with
+   a hairline rule and a 2 px corner, with no shadow. Labels are Public
+   Sans in sentence case. Pigment stays in pictures, and the diagrams use
+   the vocabulary of the mark: ink, accent and a keyline out of register.
+   ====================================================================== */
+
+.card,
+.carousel-slide,
+.research-card,
+.vl-card,
+.research-cards li:nth-child(n) .research-card {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-1);
+  background: var(--sheet);
+  box-shadow: none;
+  transform: none;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.card::before {
+  display: none;
+}
+
+.card:hover,
+.vl-card:hover,
+.research-card:hover,
+.carousel-slide[data-active] {
+  border-color: var(--ink);
+  box-shadow: none;
+  transform: none;
+}
+
+.card {
+  gap: var(--s-2);
+  padding: var(--s-5);
+}
+
+.card h3,
+.carousel-slide h3,
+.research-card strong {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.card h3 {
+  font-size: 1.375rem;
+}
+
+.card p:not(.card-context) {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.card .card-context,
+.carousel-kicker,
+.research-card .research-kicker,
+.manifesto-kicker,
+.article-kicker,
+.quote-band figcaption {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: 400 0.8125rem/1.4 var(--font-sans) !important;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3) !important;
+}
+
+.card .card-context {
+  order: -1;
+  justify-self: start;
+}
+
+/* Numbers that once sat in a monospace face use tabular Public Sans. */
+.vl-fit-head span,
+.vl-rank,
+.vl-card-list strong,
+.vl-const-head span + span,
+.vl-const-n,
+.lb-rank,
+.lb-score,
+.lb-axis span,
+.matrix-cell,
+.trend-now text,
+.carousel-count,
+.lab-logo.is-initial {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section numbers, quiet, above the heading. */
+.sec-num {
+  margin-bottom: var(--s-2);
+  font: 400 0.875rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.sec-num + h2 {
+  margin-top: 0;
+}
+
+/* The carousel: smaller slides, about five in view on a wide screen. */
+.carousel-slide {
+  gap: var(--s-2);
+  min-height: 0;
+  padding: var(--s-4) var(--s-4) var(--s-5);
+}
+
+.carousel-kicker {
+  display: flex;
+  justify-content: space-between;
+}
+
+.carousel-kicker span {
+  margin: 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.carousel-slide h3 {
+  margin-top: 0;
+  font-size: 1.1875rem;
+}
+
+.carousel-slide p:last-child {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.carousel-parts button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+.carousel-progress i {
+  background: var(--accent);
+}
+
+@media (min-width: 48rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 2 * var(--s-4)) / 2.8);
+  }
+}
+
+@media (min-width: 64rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 3 * var(--s-4)) / 3.8);
+  }
+}
+
+@media (min-width: 80rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 4 * var(--s-4)) / 4.6);
+  }
+}
+
+/* Dot diagrams: rule for the field, ink for what is measured, accent for what matters. The
+   accent dot carries a keyline out of register, which comes into register on the slide in
+   focus, as the mark does on hover. */
+.dot-art {
+  display: block;
+  align-self: flex-start;
+  width: auto;
+  height: 3.75rem;
+  margin: 0 0 var(--s-2) -0.3rem;
+}
+
+.dot-off {
+  fill: var(--rule);
+}
+
+.dot-on {
+  fill: var(--ink);
+}
+
+.dot-hl {
+  fill: var(--accent);
+}
+
+.dot-line {
+  stroke: var(--ink);
+}
+
+.dot-key {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  transform: translate(3px, -3px);
+  transform-box: fill-box;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.carousel-slide[data-active] .dot-key,
+.carousel-slide:hover .dot-key {
+  transform: none;
+}
+
+/* A picture panel at the head of a card or slide, printed like a tile: a pigment ground, a
+   dot diagram in ink, and one dot in sheet with an ink keyline out of register. The keyline
+   comes into register when the card is in focus. The pigment stays inside the panel. */
+.art-panel {
+  display: grid;
+  place-items: center;
+  margin: calc(-1 * var(--pad, var(--s-5))) calc(-1 * var(--pad, var(--s-5))) var(--s-3);
+  height: var(--panel-h, 6.5rem);
+  background: var(--tone, var(--p-straw));
+}
+
+.art-panel .dot-art {
+  height: 82%;
+  margin: 0;
+  align-self: center;
+}
+
+.art-panel .dot-off {
+  fill: color-mix(in oklab, var(--ink) 16%, var(--tone, var(--p-straw)));
+}
+
+.art-panel .dot-on,
+.art-panel .dot-key {
+  fill: var(--ink);
+}
+
+.art-panel .dot-hl {
+  fill: var(--sheet);
+}
+
+.art-panel .dot-key {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.art-panel .dot-line {
+  stroke: var(--ink);
+}
+
+.card:hover .dot-key {
+  transform: none;
+}
+
+.card {
+  --pad: var(--s-5);
+  overflow: hidden;
+}
+
+.carousel-slide {
+  --pad: var(--s-4);
+  --panel-h: 5.25rem;
+  overflow: hidden;
+}
+
+.card .card-context {
+  order: 0;
+}
+
+/* The highlighter: one flat block of accent-soft, drawn on left to right as the page arrives. */
+mark.hl,
+.manifesto mark.hl {
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  background-color: transparent;
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  color: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: hl-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both;
+}
+
+@keyframes hl-draw {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/* Theory of change: a ruled figure on the page, not a panel. */
+.toc-map {
+  margin: 0;
+}
+
+.toc-map-wide {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.toc-num {
+  font: 400 15px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink-3);
+  color: var(--ink-3);
+}
+
+.toc-title {
+  font: 400 28px var(--font-serif);
+  fill: var(--ink);
+}
+
+.toc-edge {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.3;
+}
+
+.toc-node rect {
+  fill: var(--sheet);
+  stroke: var(--rule);
+  stroke-width: 1.2;
+}
+
+.toc-node circle {
+  fill: var(--ink);
+}
+
+.toc-node text {
+  font: 400 15px var(--font-sans);
+  fill: var(--ink);
+}
+
+.toc-map-narrow {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-map-narrow h3 {
+  margin: 0.25rem 0 0.6rem;
+  font: 400 1.5rem/1.1 var(--font-serif);
+}
+
+.toc-map-narrow ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-map-narrow ul li {
+  display: contents;
+}
+
+.toc-map-narrow button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-1);
+  background: var(--sheet);
+  font: 400 0.875rem/1.3 var(--font-sans);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    opacity var(--t-fast) var(--ease);
+}
+
+.toc-map-narrow button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.toc-map-narrow button.is-lit {
+  border-color: var(--ink);
+}
+
+.toc-map-narrow button.is-lit::before {
+  background: var(--accent);
+}
+
+.toc-map-narrow button.is-dim {
+  opacity: 0.4;
+}
+
+.toc-map-narrow button.is-active {
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+/* Interactive: a step can be selected, and the map traces what feeds it and where it leads. */
+.toc-edge,
+.toc-node rect,
+.toc-node circle,
+.toc-node text {
+  transition:
+    stroke var(--t-fast) var(--ease),
+    fill var(--t-fast) var(--ease),
+    opacity var(--t-fast) var(--ease);
+}
+
+.toc-edge.is-lit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.toc-edge.is-dim {
+  opacity: 0.45;
+}
+
+.toc-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.toc-node.is-lit rect {
+  stroke: var(--ink);
+}
+
+.toc-node.is-lit circle {
+  fill: var(--accent);
+}
+
+.toc-node.is-dim {
+  opacity: 0.4;
+}
+
+.toc-node:hover rect {
+  stroke: var(--ink);
+}
+
+.toc-node.is-active rect {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.toc-node.is-active text {
+  fill: var(--sheet);
+}
+
+.toc-node.is-active circle {
+  fill: var(--accent-soft);
+}
+
+.toc-node:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.toc-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-1);
+  min-height: 4.75rem;
+  margin-top: var(--s-4);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.toc-detail-stage {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.toc-detail strong {
+  font: 400 1.375rem/1.2 var(--font-serif);
+  color: var(--ink);
+}
+
+.toc-detail-note {
+  max-width: 64ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+@media (min-width: 48rem) {
+  .toc-detail {
+    grid-template-columns: 9rem 16rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--s-4);
+  }
+
+  .toc-detail > .toc-detail-note:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .toc-map-wide {
+    display: block;
+    overflow: visible;
+  }
+
+  .toc-map-narrow {
+    display: none;
+  }
+}
+
+/* Research: the art keeps a light pigment ground, as a picture may. */
+.research-cards li .research-card,
+.research-cards li:nth-child(n) .research-card {
+  padding: var(--s-2) var(--s-2) var(--s-4);
+}
+
+.research-card img {
+  border-radius: 0;
+  background: color-mix(in oklab, var(--p-straw) 38%, var(--sheet));
+}
+
+.research-cards li:nth-child(2) .research-card img {
+  background: color-mix(in oklab, var(--p-celadon) 45%, var(--sheet));
+}
+
+.research-cards li:nth-child(3) .research-card img {
+  background: color-mix(in oklab, var(--p-shell) 42%, var(--sheet));
+}
+
+.research-card .research-kicker,
+.research-card strong {
+  padding-inline: var(--s-2);
+}
+
+.research-card .research-kicker {
+  order: -1;
+  margin-top: var(--s-3);
+}
+
+.research-card strong {
+  order: 0;
+  margin-top: var(--s-1);
+  font-size: 1.375rem;
+}
+
+/* Values overview: the value's ground stays on its tile. */
+.glyph.vl-card-tile {
+  border-radius: 0;
+}
+
+/* About: five people to a row on a wide screen. */
+@media (min-width: 64rem) {
+  .people.is-five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s-6) var(--s-5);
+  }
+
+  .people.is-five .person-name {
+    font-size: 1.1875rem;
+  }
+
+  .people.is-five .person-bio {
+    font-size: 0.875rem;
+  }
+}
+
+/* A person without a photograph: a figure in the vocabulary of the mark, a fill and a keyline
+   on their own ground. */
+.portrait.is-figure svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portrait-fill {
+  fill: color-mix(in oklab, var(--ink) 38%, var(--ground));
+}
+
+/* Home figures: a ruled strip as wide as its contents, not the page. */
+.stats {
+  border-radius: var(--radius-1);
+}
+
+.stats a:hover {
+  background: none;
+}
+
+.stats a:hover span {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 40rem) {
+  .stats {
+    grid-template-columns: repeat(4, auto);
+    width: fit-content;
+  }
+
+  .stats a {
+    padding: 0.8rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  mark.hl,
+  .manifesto mark.hl {
+    animation: none;
+  }
+
+  .dot-key {
+    transition: none;
+  }
+}
+
+/* Matrix headings never run into the next column: a long name breaks between syllables, and
+   each heading keeps a small gutter. Scores are set in tabular Public Sans. */
+.matrix thead th:not(.matrix-corner) {
+  padding-inline: 0.15rem;
+}
+
+.matrix-head,
+.matrix-head span {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.matrix-head span {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+@media (max-width: 90rem) {
+  .matrix thead th:not(.matrix-corner),
+  .matrix-head span {
+    font-size: 0.6875rem;
+  }
+}
+
+.matrix-head span {
+  overflow-wrap: break-word;
+}
+
+.matrix td,
+.matrix-cell {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ======================================================================
+   One type system across the site, as BRAND.md sets it out.
+   Headings, titles and figure titles: Baskervville, regular, never bold.
+   Lead paragraphs: the serif. Interface, tables and numbers: Public Sans.
+   Emphasis: Public Sans 600 in text, 500 for interface labels. Italic is
+   the serif's, for definitions and attributions. Links: an accent underline.
+   ====================================================================== */
+
+h1,
+h2,
+h3,
+.page-head h1,
+.vl-title h1,
+.manifesto h1,
+.lab-title,
+.band h2,
+.split > h2,
+.vl-chapter h2,
+.vl-group-band > h2,
+.article-body h2,
+.research h2,
+.plate-title,
+.lb-subject-name,
+.lb-subject .lb-subject-name,
+.card h3,
+.carousel-slide h3,
+.vl-card-head strong,
+.research-card strong,
+.person-name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.012em;
+}
+
+.vl-card-head strong {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.plate-title,
+.lb-subject-name,
+.lb-subject .lb-subject-name {
+  font-size: 1.25rem;
+}
+
+.home-results .plate-title {
+  font-size: 1.125rem;
+}
+
+/* Small headings that label a table are interface, not titles. */
+.vl-fit-head h3,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Lead paragraphs in the serif, a step above body size in page intros. */
+.lead,
+.page-head .lead,
+.vl-title > p {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums;
+}
+
+.page-head .lead {
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* Emphasis and table labels. */
+strong,
+b {
+  font-weight: 600;
+}
+
+thead th,
+.matrix-corner,
+th.num {
+  font-weight: 500;
+}
+
+/* Counts on home are figures, set like headings. */
+.stats strong {
+  font: 400 1.75rem/1 var(--font-serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Attributions in the serif italic. */
+.quote-band figcaption {
+  font: italic 400 1rem/1.4 var(--font-serif) !important;
+  color: var(--ink-2) !important;
+}
+
+cite {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* Every link in running text: ink, with a 1.5 px accent underline that darkens on hover. */
+.prose a,
+p a:not([class]),
+.prose li > a,
+.person-links a,
+.lb-note a,
+figcaption a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.prose a:hover,
+p a:not([class]):hover,
+.prose li > a:hover,
+.person-links a:hover,
+.lb-note a:hover,
+figcaption a:hover {
+  color: var(--accent-deep);
+  text-decoration-color: var(--accent-deep);
+}
+
+/* Numbers line up in every table and ledger. */
+table,
+.stats,
+.vl,
+.carousel-count,
+.toc-detail-stage,
+.sec-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The manifesto on its ink ground is reversed, as the mark is: sheet type. */
+.manifesto h1 {
+  color: var(--sheet);
+}
+
+.manifesto mark.hl {
+  color: var(--ink);
+}
+
+/* A constitution's summary is a passage, set as a quotation in the serif. */
+.vl-stage-summary {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  color: var(--ink);
 }

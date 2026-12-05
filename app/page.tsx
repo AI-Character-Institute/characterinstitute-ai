@@ -29,7 +29,10 @@ export default function Home() {
       <section className="hero wrap">
         <div className="hero-top">
           <div className="hero-text">
-            <h1 className="display">{ORG.descriptor}</h1>
+            <h1 className="display">
+              {/* ORG.descriptor, with its subject marked. */}
+              Independent evaluation of <mark className="hl">AI character</mark>
+            </h1>
             <p className="lead wide-only">{ORG.statement.join(" ")}</p>
             <p className="lead narrow-only">{ORG.statement[0]}</p>
           </div>
@@ -58,7 +61,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="band wrap" aria-labelledby="results">
+      <section className="band wrap home-results" aria-labelledby="results">
         <h2 id="results">Results</h2>
         <Figure title="Leaderboard by constitution">
           <Leaderboard values={info} more={{ href: "/results/#leaderboard", label: "Full leaderboard" }} />
@@ -154,7 +157,7 @@ export default function Home() {
                   <span className="person-name">{a.name}</span>
                 </div>
               )}
-              <span className="person-role">Affiliate</span>
+              <span className="person-role">{a.role ?? "Affiliate"}</span>
             </li>
           ))}
         </ScrollRow>
