@@ -5158,3 +5158,212 @@ table,
     grid-row: 3;
   }
 }
+
+/* Heatmap crosshair: the tile under the pointer is outlined, its row and its column stay at
+   full strength, and its constitution's name is underlined. Everything else fades. */
+.matrix-cell {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .matrix-cell:hover {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .matrix:has(.matrix-cell:hover) thead th:not(.matrix-corner) .matrix-head span {
+    color: var(--ink-3);
+  }
+
+  .matrix:has(tbody td:nth-child(2):hover) tbody td:nth-child(2) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(2):hover) thead th:nth-child(2) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(3):hover) tbody td:nth-child(3) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(3):hover) thead th:nth-child(3) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(4):hover) tbody td:nth-child(4) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(4):hover) thead th:nth-child(4) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(5):hover) tbody td:nth-child(5) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(5):hover) thead th:nth-child(5) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(6):hover) tbody td:nth-child(6) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(6):hover) thead th:nth-child(6) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(7):hover) tbody td:nth-child(7) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(7):hover) thead th:nth-child(7) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(8):hover) tbody td:nth-child(8) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(8):hover) thead th:nth-child(8) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(9):hover) tbody td:nth-child(9) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(9):hover) thead th:nth-child(9) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(10):hover) tbody td:nth-child(10) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(10):hover) thead th:nth-child(10) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(11):hover) tbody td:nth-child(11) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(11):hover) thead th:nth-child(11) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(12):hover) tbody td:nth-child(12) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(12):hover) thead th:nth-child(12) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(13):hover) tbody td:nth-child(13) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(13):hover) thead th:nth-child(13) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(14):hover) tbody td:nth-child(14) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(14):hover) thead th:nth-child(14) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(15):hover) tbody td:nth-child(15) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(15):hover) thead th:nth-child(15) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(16):hover) tbody td:nth-child(16) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(16):hover) thead th:nth-child(16) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .matrix:has(tbody td:nth-child(17):hover) tbody td:nth-child(17) {
+    opacity: 1;
+  }
+
+  .matrix:has(tbody td:nth-child(17):hover) thead th:nth-child(17) .matrix-head span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+}
