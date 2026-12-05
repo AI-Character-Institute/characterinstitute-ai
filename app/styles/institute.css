@@ -2184,7 +2184,7 @@ main > .band:last-child {
 .glyph.vl-card-tile {
   flex: none;
   width: 2.5rem;
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-inner);
 }
 
 .vl-card-head strong {
@@ -2439,7 +2439,7 @@ main > .band:last-child {
 .vl-const-sheet {
   margin-top: var(--s-4);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
   background: var(--sheet);
   overflow: hidden;
 }
@@ -2540,7 +2540,7 @@ main > .band:last-child {
 .plate {
   padding: clamp(1rem, 2.2vw, 1.75rem);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
 }
 
 .plate + .plate {
@@ -2855,7 +2855,7 @@ img.glyph-art {
   gap: var(--s-2);
   padding: clamp(1.1rem, 2vw, 1.5rem);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
   background: var(--sheet);
 }
 
@@ -3084,7 +3084,7 @@ img.glyph-art {
   height: 100%;
   padding: var(--s-4);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
   background: var(--sheet);
   color: var(--ink);
   text-decoration: none;
@@ -3101,7 +3101,7 @@ img.glyph-art {
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-inner);
   background: color-mix(in srgb, var(--p-straw) 35%, var(--sheet));
 }
 
@@ -3164,7 +3164,7 @@ img.glyph-art {
   flex: none;
   display: inline-grid;
   place-items: center;
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-inner);
   object-fit: contain;
   background: var(--sheet);
   box-shadow: 0 0 0 1px var(--rule);
@@ -3345,7 +3345,7 @@ img.glyph-art {
 .carousel-track:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
 }
 
 @media (min-width: 48rem) {
@@ -3367,7 +3367,7 @@ img.glyph-art {
   min-height: 20rem;
   padding: clamp(1.25rem, 2.4vw, 1.75rem);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
   background: var(--sheet);
   scroll-snap-align: start;
   transition: border-color var(--t-fast) var(--ease);
@@ -3516,7 +3516,7 @@ img.glyph-art {
 .card .card-context {
   justify-self: start;
   padding: 0.3rem 0.7rem;
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-inner);
   background: rgb(251 250 246 / 0.7);
   font-size: 0.75rem !important;
   line-height: 1.35;
@@ -3570,7 +3570,7 @@ img.glyph-art {
 /* Values overview: each card wears its value's ground, the art set larger on it. */
 .vl-card {
   border: 0;
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
   background: color-mix(in oklab, var(--ground, var(--p-straw)) 20%, var(--sheet));
   transition:
     transform 0.25s var(--ease),
@@ -3585,7 +3585,7 @@ img.glyph-art {
 .glyph.vl-card-tile {
   width: 3.5rem;
   padding: 0.3rem;
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-inner);
   background: color-mix(in oklab, var(--ground, var(--p-straw)) 55%, var(--sheet));
 }
 
@@ -3622,7 +3622,7 @@ img.glyph-art {
 }
 
 .research-card img {
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-inner);
   background: rgb(251 250 246 / 0.55);
 }
 
@@ -3713,7 +3713,7 @@ img.glyph-art {
 
 .lab-name .lab-logo,
 .lab-title .lab-logo {
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-inner);
 }
 
 .lab-name .lab-logo.is-initial,
@@ -3739,11 +3739,11 @@ img.glyph-art {
 .research-card {
   gap: var(--s-1);
   padding: var(--s-2) var(--s-2) var(--s-3);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
 }
 
 .research-card img {
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-inner);
 }
 
 .research-card strong {
@@ -3776,7 +3776,7 @@ img.glyph-art {
 .card {
   gap: var(--s-2);
   padding: clamp(1.1rem, 2vw, 1.4rem);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
 }
 
 .card::before {
@@ -3805,7 +3805,7 @@ img.glyph-art {
   min-height: 0;
   gap: var(--s-2);
   padding: clamp(1.1rem, 2vw, 1.4rem);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
 }
 
 .carousel-kicker span {
@@ -3829,7 +3829,7 @@ img.glyph-art {
   padding: 0;
   list-style: none;
   border: 1px solid var(--rule);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
   background: var(--sheet);
   overflow: hidden;
 }
@@ -4028,7 +4028,7 @@ img.glyph-art {
 .vl-card,
 .research-cards li:nth-child(n) .research-card {
   border: 1px solid var(--rule);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
   background: var(--sheet);
   box-shadow: none;
   transform: none;
@@ -4377,7 +4377,7 @@ mark.hl,
   gap: 0.45rem;
   padding: 0.3rem 0.65rem;
   border: 1px solid var(--rule);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-inner);
   background: var(--sheet);
   font: 400 0.875rem/1.3 var(--font-sans);
   color: var(--ink);
@@ -4529,7 +4529,7 @@ mark.hl,
 }
 
 .research-card img {
-  border-radius: 0;
+  border-radius: var(--radius-inner);
   background: color-mix(in oklab, var(--p-straw) 38%, var(--sheet));
 }
 
@@ -4559,7 +4559,7 @@ mark.hl,
 
 /* Values overview: the value's ground stays on its tile. */
 .glyph.vl-card-tile {
-  border-radius: 0;
+  border-radius: var(--radius-inner);
 }
 
 /* About: five people to a row on a wide screen. */
@@ -4593,7 +4593,7 @@ mark.hl,
 
 /* Home figures: a ruled strip as wide as its contents, not the page. */
 .stats {
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-card);
 }
 
 .stats a:hover {
@@ -4817,4 +4817,33 @@ table,
   font-size: 1.375rem;
   line-height: 1.35;
   color: var(--ink);
+}
+
+/* Research: the figure is a small picture at the head of the card, not a poster. The art sits
+   on its ground in a short panel, and the title and line beneath carry the card. */
+.research-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  padding: var(--s-2) 0;
+}
+
+.research-card strong {
+  font-size: 1.25rem;
+}
+
+/* Publication cards: a shorter picture panel, in proportion to their few lines of text. */
+.cards .card {
+  --panel-h: 4.25rem;
+  --pad: var(--s-4);
+  padding: var(--s-4) var(--s-4) var(--s-5);
+}
+
+.cards .card .art-panel .dot-art {
+  height: 78%;
+}
+
+.cards .card h3 {
+  font-size: 1.25rem;
 }
