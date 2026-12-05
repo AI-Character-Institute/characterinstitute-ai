@@ -61,13 +61,15 @@ export function Trend({ compact = false }: { compact?: boolean }) {
   const base = height - m.bottom;
   const lastT = time(all[all.length - 1].released!);
 
-  // The chart plays once as it comes into view: a playhead walks from the first release to the
-  // last, each model appears on its release date, and the lines draw in behind it.
+  // The chart plays once as it comes into view: a playhead walks from the first release of a
+  // followed model, the first one with a logo, to the last. Each model appears on its release
+  // date, earlier ones are there from the start, and the lines draw in behind it.
   const [now, setNow] = useState(Infinity);
   const [playing, setPlaying] = useState(false);
   const frame = useRef(0);
   const box = useRef<HTMLDivElement>(null);
   const end = lastT + 30 * DAY;
+  const from = Math.min(...groups.flatMap((g) => g.rows.map((r) => time(r.released!)))) - 10 * DAY;
   const stop = useCallback(() => {
     cancelAnimationFrame(frame.current);
     setPlaying(false);
@@ -81,12 +83,12 @@ export function Trend({ compact = false }: { compact?: boolean }) {
     setPlaying(true);
     const step = (t: number) => {
       const p = Math.min(1, (t - start) / duration);
-      setNow(t0 + (end - t0) * p);
+      setNow(from + (end - from) * p);
       if (p < 1) frame.current = requestAnimationFrame(step);
       else stop();
     };
     frame.current = requestAnimationFrame(step);
-  }, [t0, end, stop]);
+  }, [from, end, stop]);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
