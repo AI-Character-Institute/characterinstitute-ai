@@ -6,7 +6,7 @@ import { SOURCES, WORK } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Research",
-  description: "The research behind the AI Character Institute's measurements, and the team's publications.",
+  description: "The research behind the AI Character Institute's measurements, and the prior work it builds on.",
 };
 
 /** Each publication gets a printed panel: a pigment ground and a dot diagram of its idea. */
@@ -71,8 +71,8 @@ export default function Research() {
           </ul>
         </section>
 
-        <section id="publications" aria-labelledby="h-publications">
-          <h2 id="h-publications">Team publications</h2>
+        <section id="prior-work" aria-labelledby="h-prior-work">
+          <h2 id="h-prior-work">Prior work</h2>
           <ul className="cards" data-count={2}>
             {WORK.map((w, i) => (
               <li key={w.title} className="card" style={{ "--tone": `var(${PANELS[i % PANELS.length][1]})` } as CSSProperties}>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Mark } from "@/components/mark";
 import { Case } from "@/components/case";
 import { Matrix, MatrixLegend } from "@/components/charts/matrix";
 import { Leaderboard } from "@/components/explorer/leaderboard";
@@ -59,6 +60,29 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="band wrap why" aria-labelledby="why">
+        <div className="why-panel">
+          <figure className="why-mark" aria-hidden="true">
+            <Mark size={132} />
+            <figcaption>
+              <span className="why-key is-fill">Character, as we measure it</span>
+              <span className="why-key is-line">Behavior where no test has looked</span>
+            </figcaption>
+          </figure>
+          <div className="why-body">
+            <h2 id="why">Why we measure character</h2>
+            <p className="why-line">
+              Where no evaluation has looked, a model falls back on its character, the values and priorities it brings
+              to every choice. Measuring them across models and releases shows what a model is disposed to do before the
+              case that matters arrives. How well the first predicts the second is what we test.
+            </p>
+            <p className="more">
+              <Link href="/about/#case">Read our case</Link>
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="band wrap home-results" aria-labelledby="results">
