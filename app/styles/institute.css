@@ -2920,21 +2920,6 @@ img.glyph-art {
   font-size: 0.8125rem;
 }
 
-/* ---------- Team portraits: initials until a photograph arrives ---------- */
-
-.portrait.is-initials {
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--ground) 70%, var(--sheet));
-}
-
-.portrait.is-initials span {
-  font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 4vw, 3.5rem);
-  letter-spacing: 0.02em;
-  color: var(--ink);
-}
-
 /* ---------- Compare: chart and table side by side only when the plate has room ----------
    The page can now hold the plate in a narrow column beside the intro, so the split follows
    the plate's own width rather than the window's. A model's name wraps under its key line
@@ -3914,345 +3899,6 @@ img.glyph-art {
   gap: 0.45rem;
 }
 
-/* ---------- Emblems ----------
-   Printed like the team portraits: the subject in ink on the full-strength ground, fading at
-   its foot, with its keyline out of register until the slide or card is in focus. */
-
-.emblem {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 2 / 1;
-  margin-bottom: var(--s-2);
-  overflow: hidden;
-  border-radius: 12px;
-  background: var(--tone, var(--p-straw));
-}
-
-.emblem svg {
-  height: 100%;
-  width: auto;
-}
-
-.emblem-ink {
-  fill: var(--ink);
-  opacity: 0.8;
-  mix-blend-mode: multiply;
-}
-
-.emblem-key {
-  transform: translate(9px, -7px);
-  transition: transform var(--t-slow) var(--ease);
-}
-
-.carousel-slide[data-active] .emblem-key,
-.card:hover .emblem-key {
-  transform: none;
-}
-
-.card.has-emblem::before {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .emblem-key {
-    transition: none;
-  }
-}
-
-/* ======================================================================
-   Card system, after the inspiration boards: white cards on the paper, a
-   small dot illustration, a mono kicker, a serif title, then the reading
-   text. Colour lives in the illustration, not the card.
-   ====================================================================== */
-
-.card,
-.carousel-slide,
-.research-card,
-.vl-card {
-  border: 0;
-  border-radius: 16px;
-  background: var(--sheet);
-  box-shadow: 0 1px 0 rgb(24 26 24 / 0.04), 0 0 0 1px rgb(24 26 24 / 0.05);
-}
-
-.card {
-  gap: var(--s-2);
-  padding: clamp(1.15rem, 2vw, 1.5rem);
-}
-
-.card::before {
-  display: none;
-}
-
-.card:hover,
-.vl-card:hover,
-.research-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px -20px rgb(24 26 24 / 0.35), 0 0 0 1px rgb(24 26 24 / 0.06);
-}
-
-.card-kicker,
-.carousel-kicker {
-  font: 500 0.75rem/1.2 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.card h3,
-.carousel-slide h3,
-.research-card strong {
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
-  font-weight: 400;
-  line-height: 1.18;
-  letter-spacing: -0.005em;
-}
-
-.card p:not(.card-kicker):not(.card-context),
-.carousel-slide p:last-child {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-
-.card .card-context {
-  justify-self: start;
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  font: 500 0.75rem/1.4 var(--font-mono) !important;
-  letter-spacing: 0.04em;
-  color: var(--ink-3) !important;
-  order: -1;
-}
-
-/* Dot illustrations */
-.dot-art {
-  display: block;
-  width: auto;
-  height: 5.25rem;
-  margin: 0 0 var(--s-3) -0.4rem;
-}
-
-.dot-off {
-  fill: color-mix(in oklab, var(--p-lapis) 22%, var(--sheet));
-}
-
-.dot-on {
-  fill: var(--p-lapis);
-}
-
-.dot-hl {
-  fill: var(--p-cinnabar);
-}
-
-.dot-line {
-  stroke: var(--p-lapis);
-}
-
-/* The carousel, smaller: four slides in view on a wide screen, no coloured grounds. */
-.carousel-slide {
-  gap: var(--s-2);
-  padding: 1.1rem 1.15rem 1.25rem;
-  box-shadow: 0 0 0 1px rgb(24 26 24 / 0.06);
-}
-
-.carousel-slide[data-active] {
-  box-shadow: 0 0 0 1.5px var(--ink);
-}
-
-.carousel-kicker {
-  display: flex;
-  justify-content: space-between;
-}
-
-.carousel-kicker span {
-  margin: 0;
-  font: inherit;
-  color: var(--p-cinnabar);
-}
-
-.carousel-slide h3 {
-  margin-top: 0;
-  font-size: 1.25rem;
-}
-
-.carousel-slide p:last-child {
-  font-size: 0.8125rem;
-}
-
-.carousel-slide .dot-art {
-  height: 4.5rem;
-}
-
-@media (min-width: 48rem) {
-  .carousel-track {
-    grid-auto-columns: calc((100% - 2 * var(--s-4)) / 2.6);
-  }
-}
-
-@media (min-width: 64rem) {
-  .carousel-track {
-    grid-auto-columns: calc((100% - 3 * var(--s-4)) / 3.6);
-  }
-}
-
-@media (min-width: 80rem) {
-  .carousel-track {
-    grid-auto-columns: calc((100% - 3 * var(--s-4)) / 4.25);
-  }
-}
-
-/* Section numbers, as in a printed report. */
-.sec-num {
-  margin-bottom: var(--s-2);
-  font: 500 0.8125rem/1 var(--font-mono);
-  color: var(--p-cinnabar);
-}
-
-.sec-num + h2 {
-  margin-top: 0;
-}
-
-/* The highlighter: a flat block of straw behind the words that carry the sentence. */
-mark.hl {
-  padding: 0 0.12em;
-  margin: 0 -0.04em;
-  background: var(--p-straw);
-  color: var(--ink);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.manifesto mark.hl {
-  background: var(--p-straw);
-  color: var(--ink);
-}
-
-/* Theory of change map */
-.toc-map {
-  margin: 0 0 var(--s-6);
-}
-
-.toc-map-wide {
-  display: none;
-  width: 100%;
-  height: auto;
-  border-radius: 16px;
-  background: var(--sheet);
-  box-shadow: 0 0 0 1px rgb(24 26 24 / 0.06);
-}
-
-.toc-grid-line {
-  stroke: color-mix(in oklab, var(--ink) 6%, transparent);
-  stroke-width: 1;
-}
-
-.toc-num {
-  font: 500 15px var(--font-mono);
-  fill: var(--p-cinnabar);
-  color: var(--p-cinnabar);
-}
-
-.toc-title {
-  font: 400 30px var(--font-serif);
-  fill: var(--ink);
-}
-
-.toc-edge {
-  fill: none;
-  stroke: color-mix(in oklab, var(--p-lapis) 25%, var(--sheet));
-  stroke-width: 1.3;
-}
-
-.toc-edge.is-route {
-  stroke: var(--p-cinnabar);
-  stroke-width: 2.2;
-}
-
-.toc-node rect {
-  fill: var(--sheet);
-  stroke: color-mix(in oklab, var(--ink) 22%, transparent);
-  stroke-width: 1.2;
-}
-
-.toc-node circle {
-  fill: var(--p-lapis);
-}
-
-.toc-node.is-route circle {
-  fill: var(--p-cinnabar);
-}
-
-.toc-node text {
-  font: 400 15.5px var(--font-sans);
-  fill: var(--ink);
-}
-
-.toc-map-narrow {
-  display: grid;
-  gap: var(--s-5);
-  margin: 0;
-  padding: 1.25rem;
-  list-style: none;
-  border-radius: 16px;
-  background: var(--sheet);
-  box-shadow: 0 0 0 1px rgb(24 26 24 / 0.06);
-}
-
-.toc-map-narrow h3 {
-  margin: 0.25rem 0 0.6rem;
-  font: 400 1.5rem/1.1 var(--font-serif);
-}
-
-.toc-map-narrow ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.toc-map-narrow ul li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid color-mix(in oklab, var(--ink) 20%, transparent);
-  border-radius: 999px;
-  font-size: 0.875rem;
-}
-
-.toc-map-narrow ul li::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--p-lapis);
-}
-
-.toc-map-narrow ul li.is-route::before {
-  background: var(--p-cinnabar);
-}
-
-.toc-map figcaption {
-  margin-top: var(--s-3);
-  font-size: 0.8125rem;
-  color: var(--ink-3);
-}
-
-@media (min-width: 64rem) {
-  .toc-map-wide {
-    display: block;
-  }
-
-  .toc-map-narrow {
-    display: none;
-  }
-}
-
 /* The matrix holds up to twelve constitutions inside its plate: narrower score columns, model
    names that wrap under their mark, and headings set a size down. */
 @media (min-width: 48rem) {
@@ -4282,83 +3928,6 @@ mark.hl {
 
   .matrix td {
     font-size: 0.75rem;
-  }
-}
-
-/* Dot art in slides sits left, as large as the card allows. */
-.carousel-slide .dot-art {
-  align-self: flex-start;
-  height: 5.25rem;
-}
-
-/* Research: white cards like the rest; the art panel keeps a light ground of its own. */
-.research-cards li .research-card,
-.research-cards li:nth-child(n) .research-card {
-  padding: 0.6rem 0.6rem 1rem;
-  background: var(--sheet);
-}
-
-.research-card img {
-  background: color-mix(in oklab, var(--p-straw) 38%, var(--sheet));
-}
-
-.research-cards li:nth-child(2) .research-card img {
-  background: color-mix(in oklab, var(--p-celadon) 45%, var(--sheet));
-}
-
-.research-cards li:nth-child(3) .research-card img {
-  background: color-mix(in oklab, var(--p-shell) 42%, var(--sheet));
-}
-
-.research-card .research-kicker,
-.research-card strong {
-  padding-inline: 0.5rem;
-}
-
-.research-card .research-kicker {
-  font: 500 0.6875rem/1.4 var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.research-card strong {
-  order: 0;
-  margin-top: 0.25rem;
-  font-size: 1.375rem;
-}
-
-.research-card .research-kicker {
-  order: -1;
-  margin-top: var(--s-3);
-}
-
-/* Values overview: white cards; the value's ground stays on its tile. */
-.vl-card {
-  background: var(--sheet);
-}
-
-/* The highlighter is drawn on, left to right, a moment after the page arrives. */
-mark.hl,
-.manifesto mark.hl {
-  background-color: transparent;
-  background-image: linear-gradient(var(--p-straw), var(--p-straw));
-  background-repeat: no-repeat;
-  background-position: 0 0;
-  background-size: 100% 100%;
-  animation: hl-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both;
-}
-
-@keyframes hl-draw {
-  from {
-    background-size: 0% 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  mark.hl,
-  .manifesto mark.hl {
-    animation: none;
   }
 }
 
@@ -4445,4 +4014,461 @@ mark.hl,
 .home-results .lb-table tbody th,
 .home-results .lb-table tbody td {
   padding-block: 0.3rem;
+}
+
+/* ======================================================================
+   Cards, slides and diagrams, in the house style. A card is a sheet with
+   a hairline rule and a 2 px corner, with no shadow. Labels are Public
+   Sans in sentence case. Pigment stays in pictures, and the diagrams use
+   the vocabulary of the mark: ink, accent and a keyline out of register.
+   ====================================================================== */
+
+.card,
+.carousel-slide,
+.research-card,
+.vl-card,
+.research-cards li:nth-child(n) .research-card {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-1);
+  background: var(--sheet);
+  box-shadow: none;
+  transform: none;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.card::before {
+  display: none;
+}
+
+.card:hover,
+.vl-card:hover,
+.research-card:hover,
+.carousel-slide[data-active] {
+  border-color: var(--ink);
+  box-shadow: none;
+  transform: none;
+}
+
+.card {
+  gap: var(--s-2);
+  padding: var(--s-5);
+}
+
+.card h3,
+.carousel-slide h3,
+.research-card strong {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.card h3 {
+  font-size: 1.375rem;
+}
+
+.card p:not(.card-context) {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.card .card-context,
+.carousel-kicker,
+.research-card .research-kicker,
+.manifesto-kicker,
+.article-kicker,
+.quote-band figcaption {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: 400 0.8125rem/1.4 var(--font-sans) !important;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3) !important;
+}
+
+.card .card-context {
+  order: -1;
+  justify-self: start;
+}
+
+/* Numbers that once sat in a monospace face use tabular Public Sans. */
+.vl-fit-head span,
+.vl-rank,
+.vl-card-list strong,
+.vl-const-head span + span,
+.vl-const-n,
+.lb-rank,
+.lb-score,
+.lb-axis span,
+.matrix-cell,
+.trend-now text,
+.carousel-count,
+.lab-logo.is-initial {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section numbers, quiet, above the heading. */
+.sec-num {
+  margin-bottom: var(--s-2);
+  font: 400 0.875rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.sec-num + h2 {
+  margin-top: 0;
+}
+
+/* The carousel: smaller slides, about five in view on a wide screen. */
+.carousel-slide {
+  gap: var(--s-2);
+  min-height: 0;
+  padding: var(--s-4) var(--s-4) var(--s-5);
+}
+
+.carousel-kicker {
+  display: flex;
+  justify-content: space-between;
+}
+
+.carousel-kicker span {
+  margin: 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.carousel-slide h3 {
+  margin-top: 0;
+  font-size: 1.1875rem;
+}
+
+.carousel-slide p:last-child {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.carousel-parts button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+.carousel-progress i {
+  background: var(--accent);
+}
+
+@media (min-width: 48rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 2 * var(--s-4)) / 2.8);
+  }
+}
+
+@media (min-width: 64rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 3 * var(--s-4)) / 3.8);
+  }
+}
+
+@media (min-width: 80rem) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 4 * var(--s-4)) / 4.6);
+  }
+}
+
+/* Dot diagrams: rule for the field, ink for what is measured, accent for what matters. The
+   accent dot carries a keyline out of register, which comes into register on the slide in
+   focus, as the mark does on hover. */
+.dot-art {
+  display: block;
+  align-self: flex-start;
+  width: auto;
+  height: 3.75rem;
+  margin: 0 0 var(--s-2) -0.3rem;
+}
+
+.dot-off {
+  fill: var(--rule);
+}
+
+.dot-on {
+  fill: var(--ink);
+}
+
+.dot-hl {
+  fill: var(--accent);
+}
+
+.dot-line {
+  stroke: var(--ink);
+}
+
+.dot-key {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  transform: translate(3px, -3px);
+  transform-box: fill-box;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.carousel-slide[data-active] .dot-key,
+.carousel-slide:hover .dot-key {
+  transform: none;
+}
+
+/* The highlighter: one flat block of accent-soft, drawn on left to right as the page arrives. */
+mark.hl,
+.manifesto mark.hl {
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  background-color: transparent;
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  color: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: hl-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both;
+}
+
+@keyframes hl-draw {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/* Theory of change: a ruled figure on the page, not a panel. */
+.toc-map {
+  margin: 0;
+}
+
+.toc-map-wide {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.toc-num {
+  font: 400 15px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink-3);
+  color: var(--ink-3);
+}
+
+.toc-title {
+  font: 400 28px var(--font-serif);
+  fill: var(--ink);
+}
+
+.toc-edge {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.3;
+}
+
+.toc-edge.is-route {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.toc-node rect {
+  fill: var(--sheet);
+  stroke: var(--rule);
+  stroke-width: 1.2;
+}
+
+.toc-node.is-route rect {
+  stroke: var(--ink);
+}
+
+.toc-node circle {
+  fill: var(--ink);
+}
+
+.toc-node.is-route circle {
+  fill: var(--accent);
+}
+
+.toc-node text {
+  font: 400 15px var(--font-sans);
+  fill: var(--ink);
+}
+
+.toc-map-narrow {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-map-narrow h3 {
+  margin: 0.25rem 0 0.6rem;
+  font: 400 1.5rem/1.1 var(--font-serif);
+}
+
+.toc-map-narrow ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-map-narrow ul li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-1);
+  background: var(--sheet);
+  font-size: 0.875rem;
+}
+
+.toc-map-narrow ul li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.toc-map-narrow ul li.is-route {
+  border-color: var(--ink);
+}
+
+.toc-map-narrow ul li.is-route::before {
+  background: var(--accent);
+}
+
+.toc-map figcaption {
+  margin-top: var(--s-3);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+@media (min-width: 64rem) {
+  .toc-map-wide {
+    display: block;
+  }
+
+  .toc-map-narrow {
+    display: none;
+  }
+}
+
+/* Research: the art keeps a light pigment ground, as a picture may. */
+.research-cards li .research-card,
+.research-cards li:nth-child(n) .research-card {
+  padding: var(--s-2) var(--s-2) var(--s-4);
+}
+
+.research-card img {
+  border-radius: 0;
+  background: color-mix(in oklab, var(--p-straw) 38%, var(--sheet));
+}
+
+.research-cards li:nth-child(2) .research-card img {
+  background: color-mix(in oklab, var(--p-celadon) 45%, var(--sheet));
+}
+
+.research-cards li:nth-child(3) .research-card img {
+  background: color-mix(in oklab, var(--p-shell) 42%, var(--sheet));
+}
+
+.research-card .research-kicker,
+.research-card strong {
+  padding-inline: var(--s-2);
+}
+
+.research-card .research-kicker {
+  order: -1;
+  margin-top: var(--s-3);
+}
+
+.research-card strong {
+  order: 0;
+  margin-top: var(--s-1);
+  font-size: 1.375rem;
+}
+
+/* Values overview: the value's ground stays on its tile. */
+.glyph.vl-card-tile {
+  border-radius: 0;
+}
+
+/* About: five people to a row on a wide screen. */
+@media (min-width: 64rem) {
+  .people.is-five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s-6) var(--s-5);
+  }
+
+  .people.is-five .person-name {
+    font-size: 1.1875rem;
+  }
+
+  .people.is-five .person-bio {
+    font-size: 0.875rem;
+  }
+}
+
+/* A person without a photograph: a figure in the vocabulary of the mark, a fill and a keyline
+   on their own ground. */
+.portrait.is-figure svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portrait-fill {
+  fill: color-mix(in oklab, var(--ink) 38%, var(--ground));
+}
+
+/* Home figures: a ruled strip as wide as its contents, not the page. */
+.stats {
+  border-radius: var(--radius-1);
+}
+
+.stats a:hover {
+  background: none;
+}
+
+.stats a:hover span {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 40rem) {
+  .stats {
+    grid-template-columns: repeat(4, auto);
+    width: fit-content;
+  }
+
+  .stats a {
+    padding: 0.8rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  mark.hl,
+  .manifesto mark.hl {
+    animation: none;
+  }
+
+  .dot-key {
+    transition: none;
+  }
 }

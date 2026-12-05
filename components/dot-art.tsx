@@ -1,7 +1,8 @@
 /**
- * Small illustrations made only of dots: quiet dots for the field, lapis dots for what is
- * measured, and one cinnabar dot for the thing that matters. Each is drawn on a 240 by 130
- * canvas and scales with its box.
+ * Small diagrams made only of dots, in the vocabulary of the mark: rule-colored dots for the
+ * field, ink dots for what is measured, and one accent dot for the thing that matters, with a
+ * keyline out of register that comes into register when its slide is in focus. Each is drawn
+ * on a 240 by 130 canvas and scales with its box.
  */
 
 type Dot = [x: number, y: number, kind: "off" | "on" | "hl"];
@@ -141,10 +142,15 @@ export function DotArt({ name }: { name: DotArtName }) {
   const { dots, extra } = ART[name]();
   return (
     <svg className="dot-art" viewBox="0 0 240 130" aria-hidden="true" focusable="false">
-      {extra === "frame" && <rect x="50" y="16" width="126" height="98" rx="12" fill="none" className="dot-line" strokeWidth="2.6" />}
+      {extra === "frame" && <rect x="50" y="16" width="126" height="98" rx="2" fill="none" className="dot-line" strokeWidth="2.6" />}
       {dots.map(([x, y, kind], i) => (
         <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r={R[kind]} className={`dot-${kind}`} />
       ))}
+      {dots
+        .filter(([, , kind]) => kind === "hl")
+        .map(([x, y], i) => (
+          <circle key={`k${i}`} cx={x.toFixed(1)} cy={y.toFixed(1)} r={R.hl + 1.6} className="dot-key" />
+        ))}
       {extra === "lens" && (
         <>
           <circle cx="104" cy="58" r="33" fill="none" className="dot-line" strokeWidth="2.6" />

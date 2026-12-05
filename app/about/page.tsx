@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Carousel, type Slide } from "@/components/carousel";
-import { DotArt } from "@/components/dot-art";
 import { Ext } from "@/components/ext";
 import { Portrait } from "@/components/portrait";
 import { TheoryOfChange } from "@/components/theory-of-change";
@@ -108,46 +107,12 @@ export default function About() {
         <p className="sec-num">02</p>
         <h2 id="change">Theory of change</h2>
         <TheoryOfChange />
-        <ul className="cards" data-count={3}>
-          <li className="card">
-            <DotArt name="converge" />
-            <p className="card-kicker">Developers</p>
-            <h3>A concrete target for character training</h3>
-            <p>
-              For developers, evidence about which traits predict misalignment offers a concrete target for character
-              training and a reason to invest in it. Stress-test results point to specific gaps, such as traits that
-              erode under multi-agent pressure or drift across training generations, that a developer can then work to
-              close.
-            </p>
-          </li>
-          <li className="card">
-            <DotArt name="list" />
-            <p className="card-kicker">Evaluators and safety researchers</p>
-            <h3>Evaluations that carry real information</h3>
-            <p>
-              For evaluators and safety researchers, our validity results indicate which character evaluations carry
-              real information about behavior. A validated character profile could then serve as one line of evidence
-              in a safety case, and it would be most useful for situations that direct misalignment evaluations do not
-              reach.
-            </p>
-          </li>
-          <li className="card">
-            <DotArt name="crowd" />
-            <p className="card-kicker">Policymakers and the public</p>
-            <h3>A basis for comparing developers</h3>
-            <p>
-              For policymakers and the public, character is easier to reason about than technical threat models. We
-              publish reproducible reports that track each model&rsquo;s character across versions and under pressure,
-              which gives outside observers a basis for comparing developers and for asking them to improve.
-            </p>
-          </li>
-        </ul>
       </section>
 
       <section className="band wrap" id="team" aria-labelledby="h-team">
         <p className="sec-num">03</p>
         <h2 id="h-team">Team</h2>
-        <ul className="people">
+        <ul className="people is-five">
           {TEAM.map((person) => (
             <li key={person.slug}>
               <Portrait person={person} />
@@ -167,7 +132,7 @@ export default function About() {
             <li key={a.slug}>
               <Portrait person={a} photo={hasPhoto(a.slug)} />
               <h3 className="person-name">{a.name}</h3>
-              <p className="person-role">Affiliate</p>
+              <p className="person-role">{a.role ?? "Affiliate"}</p>
               {a.href && (
                 <p className="person-links">
                   <Ext href={a.href}>Website</Ext>

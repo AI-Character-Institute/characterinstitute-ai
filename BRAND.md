@@ -148,13 +148,16 @@ Headings are set in regular weight with tight leading and slight negative tracki
 
 - **Passages.** To show a value, quote its constitution. Set one criterion as a quotation in the serif, with its source beneath: the constitution's name and the number of the criterion. Choose lines that read as complete sentences and show three traditions at a time, so no single outlook stands for the Institute.
 - **Ledgers.** Lists of things with a status, such as the three parts of the approach, are set as ruled rows: the term in the serif, its definition beside it, and its status at the end of the row.
-- **Figures.** Every chart or table sits on a `sheet` plate with a hairline border and a title. At most one line beneath it gives the panel, the scenarios and any real caveat. The method page holds everything else.
+- **Figures.** Every chart or table sits on a `sheet` plate with a hairline border and a title. At most one line beneath it gives the panel, the scenarios and any real caveat. The paper behind the panel holds everything else.
 - **Tiles.** Every constitution has one glyph, drawn on a 48-unit square from discs, bars, arcs and wedges (`lib/glyphs.ts`) and printed in one of twelve colorways: a pigment ground, a solid form and a keyline of the form out of register. The case in the opening of the home page holds all of them. In the leaderboard the tiles pick the constitution, and a small tile sits beside a constitution's name in tables, the matrix, the values library and the passages. A new constitution needs a glyph and a colorway before it is published.
-- **Diagrams for the approach.** Measurement, validation and stress-testing each have a small diagram in the vocabulary of the mark, a solid disc and a keyline in `ink` and `accent`. Audiences and other lists are not given icons.
+- **Dot diagrams.** Each step of the argument on the About page has a small diagram drawn only in dots, in the vocabulary of the mark (`components/dot-art.tsx`): `rule` dots for the field, `ink` dots for what is measured, and one `accent` dot for the point that matters. That dot carries a keyline out of register, which comes into register when its slide is in focus. Diagrams never use pigment. Audiences and other lists are not given icons.
+- **Cards and slides.** A card is a `sheet` with a 1 px `rule` border and a 2 px corner. It has no shadow and does not lift on hover. Its border turns `ink` instead. Above the serif title sits a short label in Public Sans at `ink-3`, in sentence case. A long argument reads as slides in one carousel, grouped by parts that the reader can jump between. A carousel shows about five slides at once on a wide screen.
+- **Theory of change.** The theory of change is drawn as a map of four stages joined by curves. Edges are `rule`, nodes are `sheet` with an `ink` dot, and one route through the map is traced in `accent` with its nodes outlined in `ink`. The map makes the same point as any list of audiences, so the page does not repeat it in cards.
+- **Highlighter.** One phrase in a statement, such as the hero or the About manifesto, can sit on a flat block of `accent-soft`. Use it once per view, on the words that carry the sentence.
 
 ## Portraits
 
-A cutout photograph is set in gray on a pigment ground with `mix-blend-mode: multiply`, and a keyline traced from the person's silhouette, in `ink`, sits out of register by 4%. Each person has their own tint (`way` in `TEAM`), chosen from the five tints so that neighbors differ. Use portraits at 300 px or smaller until higher-resolution photographs are available.
+A cutout photograph is set in gray on a pigment ground with `mix-blend-mode: multiply`, and a keyline traced from the person's silhouette, in `ink`, sits out of register by 4%. Each person has their own tint (`way` in `TEAM`), chosen from the five tints so that neighbors differ. Use portraits at 300 px or smaller until higher-resolution photographs are available. Until a person's photograph arrives, their tile carries a figure, a head and shoulders printed the same way: a gray fill on their tint, with its keyline out of register. Initials are not used. On the About page the team sits five to a row on a wide screen.
 
 ## Data
 
@@ -169,9 +172,9 @@ A cutout photograph is set in gray on a pigment ground with `mix-blend-mode: mul
 ## Layout and motion
 
 - Pages are 1296 px wide at most, on an 8 px module. Sections open with a hairline rule and a serif heading, and the heading stands alone.
-- The home page opens with the statement beside the case of tiles, then four counts, then results. Everything else about the Institute follows the figures.
-- Corners are square or 2 px. There are no shadows and no gradients.
+- The home page opens with the statement beside the case of tiles, then four counts in a ruled strip only as wide as its contents, then results. Everything else about the Institute follows the figures.
+- Corners are square or 2 px. The one exception is a control that switches a view, such as a tab, a carousel part or a filter, which is a pill. There are no shadows and no gradients.
 - On a phone a page shows fewer things at once. Figures lose their box, rows of buttons become native pickers, tables become ranked lists with the plot dropped, the home page shows one passage and leaves the matrix to the results page.
 - Nothing depends on hover. Controls are plain buttons and radio groups that work by keyboard, and every chart has a table beside or beneath it.
-- Motion is limited to color changes on links, the keyline, and one moment on arrival, when the tiles settle into the case. On hover, the keyline of the mark, a tile or a portrait moves into register with its fill, and the whole outline travels together.
+- Motion is limited to color changes on links, the keyline, and one moment on arrival, when the tiles settle into the case and the highlighter is drawn on from left to right. On hover, the keyline of the mark, a tile or a portrait moves into register with its fill, and the whole outline travels together.
 - Links carry navigation. Where a page needs a button, there is one per view, solid `ink`.
