@@ -2,8 +2,9 @@ import { useId } from "react";
 
 /**
  * The idea behind the mark, labeled. The disc is a model's character as we measure it, and the
- * keyline out of register is its behavior where no test has looked. The two stay apart here,
- * because the distance between them is the question, and each part carries its own label.
+ * keyline out of register is its behavior where no test has looked. Each part carries its own
+ * label. On hover the keyline moves into register with the disc, as the mark does: the first
+ * predicting the second is what the Institute tests.
  */
 export function WhyMark() {
   const clip = useId();
@@ -14,10 +15,10 @@ export function WhyMark() {
           <circle cx="92" cy="126" r="54" />
         </clipPath>
       </defs>
-      <circle cx="128" cy="90" r="54" fill="none" stroke="var(--accent)" strokeWidth="3" />
+      <circle className="why-keyline" cx="128" cy="90" r="54" fill="none" stroke="var(--accent)" strokeWidth="3" />
       <circle cx="92" cy="126" r="54" fill="var(--ink)" />
       <g clipPath={`url(#${clip})`}>
-        <circle cx="128" cy="90" r="54" fill="none" stroke="var(--sheet)" strokeWidth="3" />
+        <circle className="why-keyline" cx="128" cy="90" r="54" fill="none" stroke="var(--sheet)" strokeWidth="3" />
       </g>
 
       <path d="M168 50 L184 36" className="why-leader" />

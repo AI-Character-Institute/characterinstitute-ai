@@ -4933,6 +4933,21 @@ table,
   stroke-width: 1;
 }
 
+.why-keyline {
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.why-panel:hover .why-keyline,
+.why-panel:focus-within .why-keyline {
+  transform: translate(-36px, 36px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-keyline {
+    transition: none;
+  }
+}
+
 .why-mark figcaption {
   display: grid;
   gap: var(--s-2);
