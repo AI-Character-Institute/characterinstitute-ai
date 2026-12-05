@@ -102,3 +102,13 @@ export function inline(id: string) {
   const label = value(id).label;
   return PROPER.test(label) ? label : label.charAt(0).toLowerCase() + label.slice(1);
 }
+
+/**
+ * Constitutions that describe a risk, such as sycophancy or power-seeking. A score is always a fit to
+ * the constitution, so on these a higher score means more of the risky trait.
+ */
+export function isRisk(id: string) {
+  return BY_ID.get(id)?.group === "risk";
+}
+
+export const RISK_NOTE = "Constitutions marked Risk describe a risky trait, so a higher score on them means more of that risk.";

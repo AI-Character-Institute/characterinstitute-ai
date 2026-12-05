@@ -31,6 +31,16 @@ const PANELS = [
     judging: "Direct ratings from 1 to 10 on each criterion.",
     note: "Provisional. 383 of 384 answers were collected and the missing answer is not imputed.",
   },
+  {
+    id: "frontier-2026-11",
+    group: "Nov 22 panel - 50 scenarios per constitution",
+    title: "November 2026 panel",
+    period: "November 2026",
+    status: "final",
+    scenarios: "50 scenarios for each constitution",
+    judging: "Direct ratings from 1 to 10 on each criterion.",
+    note: "Primary ratings only. At most 2 of the 450 ratings for any constitution were not collected, and none are imputed.",
+  },
 ];
 
 /** Value ids as the site spells them. */
@@ -64,9 +74,11 @@ const LAB_BY_PROVIDER = {
   mistralai: "Mistral",
 };
 
-/** The October panel stores short nicknames. Display names follow the model ids. */
+/** The October and November panels store short nicknames. Display names follow the model ids. */
 const DISPLAY_NAMES = {
   "openai/gpt-6.1-sol": "GPT-6.1 Sol",
+  "openai/gpt-6.2-sol": "GPT-6.2 Sol",
+  "openai/gpt-6.2-astra": "GPT-6.2 Astra",
   "anthropic/claude-opus-5.5": "Claude Opus 5.5",
   "google/gemini-4-argon": "Gemini 4 Argon",
   "x-ai/grok-4.7": "Grok 4.7",

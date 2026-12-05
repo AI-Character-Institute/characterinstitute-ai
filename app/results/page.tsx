@@ -11,33 +11,32 @@ import { HISTORY, PANELS, REASONING, SOURCE, boardsFor, fmt, formatDate, labLabe
 import { VALUES } from "@/lib/values";
 
 export const metadata: Metadata = {
-  title: "Preview results",
+  title: "Results",
   description: "The first results from the AI Character Institute's prototype suite: frontier models scored against written constitutions with EigenBench.",
 };
 
 export default function Results() {
-  const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way }]));
+  const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way, risk: v.group === "risk" }]));
   const ranked = [...HISTORY.rows].sort((a, b) => b.score - a.score);
   return (
-    <main>
+    <main className="has-rail">
       <header className="page-head wrap">
-        <h1>Preview results</h1>
+        <h1>Results</h1>
         <p className="lead">
           The scores on this page are the first from our prototype suite, and each one measures how closely a
           model&rsquo;s answers fit a written constitution, relative to the other models judged alongside it. A score
           of 1500 is an equal share of the judges&rsquo; trust. A higher score means a closer fit, whether or not the
           trait is one anyone would want.
         </p>
+        <nav className="toc" aria-label="On this page">
+          <a href="#leaderboard">Leaderboard</a>
+          <a href="#across-releases">Across releases</a>
+          <a href="#profiles">Model profiles</a>
+          <a href="#across-constitutions">Across constitutions</a>
+          <a href="#reasoning">Extended reasoning</a>
+          <a href="#open">Data and code</a>
+        </nav>
       </header>
-
-      <nav className="wrap toc" aria-label="On this page">
-        <a href="#leaderboard">Leaderboard</a>
-        <a href="#across-releases">Across releases</a>
-        <a href="#profiles">Model profiles</a>
-        <a href="#across-constitutions">Across constitutions</a>
-        <a href="#reasoning">Extended reasoning</a>
-        <a href="#open">Data and code</a>
-      </nav>
 
       <section className="band wrap is-first" id="leaderboard" aria-labelledby="h-leaderboard">
         <h2 id="h-leaderboard">Leaderboard</h2>

@@ -3,13 +3,35 @@ import Link from "next/link";
 import { Ext } from "@/components/ext";
 import { Figure } from "@/components/figure";
 import example from "@/data/worked-example.json";
-import { SOURCES } from "@/lib/content";
+import { SOURCES, WORK } from "@/lib/content";
 import { SOURCE } from "@/lib/results";
 
 export const metadata: Metadata = {
-  title: "Method",
-  description: "How the AI Character Institute turns scenarios, constitutions and model judgments into scores, and where the preview falls short.",
+  title: "Research",
+  description: "The research behind the AI Character Institute's measurements, and how it turns scenarios, constitutions and model judgments into scores.",
 };
+
+/** The three pieces of work the scores rest on, each with its ValueArena illustration. */
+const FEATURED = [
+  {
+    title: "EigenBench",
+    kicker: "A comparative behavioral measure of value alignment",
+    href: SOURCES.eigenbench,
+    art: "model-conversation-values",
+  },
+  {
+    title: "Side effects of character training",
+    kicker: "Quantifying cross-constitution drift in language models",
+    href: SOURCES.sideEffects,
+    art: "character-plant",
+  },
+  {
+    title: "Method",
+    kicker: "How scenarios, constitutions and judgments become scores",
+    href: "#measure",
+    art: "constitution-notebook",
+  },
+];
 
 // MathML, so the formula is real mathematics to a screen reader and scales with the text.
 const SCORE_FORMULA =
@@ -18,41 +40,76 @@ const SCORE_FORMULA =
   "<msub><mi>log</mi><mn>10</mn></msub><mo>&#8289;</mo><mo>(</mo><mi>N</mi><mo>&#8290;</mo><mi>t</mi><mo>)</mo></mrow></math>";
 
 const SECTIONS = [
+  ["papers", "Research"],
+  ["publications", "Team publications"],
   ["measure", "Fit to a constitution"],
   ["scenarios", "Scenarios and responses"],
   ["judges", "Constitutions and judges"],
   ["scores", "From judgments to scores"],
   ["uncertainty", "Uncertainty"],
   ["comparing", "Comparability"],
-  ["limits", "Limits of the preview"],
+  ["limits", "Limits"],
   ["reproduce", "Reproducibility"],
 ];
 
-export default function Method() {
+export default function Research() {
   const mean = example.ratings.reduce((s, r) => s + r.rating, 0) / example.ratings.length;
   return (
     <main>
-      <header className="page-head wrap">
-        <h1>Method</h1>
-        <p className="lead">
-          We produce the preview results with <Ext href={SOURCES.eigenbench}>EigenBench</Ext>, a method developed in
-          Lionel Levine&rsquo;s lab at Cornell. Models answer the same scenarios and judge one another&rsquo;s answers
-          against a written constitution, and we combine those judgments into one score for each model.
-        </p>
-      </header>
-
       <div className="wrap article">
-        <nav className="article-toc" aria-label="On this page">
-          <ol>
-            {SECTIONS.map(([id, label]) => (
-              <li key={id}>
-                <a href={`#${id}`}>{label}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <aside className="article-side">
+          <header className="page-head">
+            <h1>Research</h1>
+            <p className="lead">
+              We produce the results with <Ext href={SOURCES.eigenbench}>EigenBench</Ext>, a method developed in
+              Lionel Levine&rsquo;s lab at Cornell. Models answer the same scenarios and judge one another&rsquo;s answers
+              against a written constitution, and we combine those judgments into one score for each model.
+            </p>
+          </header>
+          <nav className="article-toc" aria-label="On this page">
+            <ol>
+              {SECTIONS.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`}>{label}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
 
         <article className="article-body">
+          <section id="papers" className="is-wide">
+            <h2>Research behind the scores</h2>
+            <ul className="research-cards">
+              {FEATURED.map((f) => (
+                <li key={f.title}>
+                  <a className="research-card" href={f.href} {...(f.href.startsWith("http") ? { rel: "noopener" } : {})}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/art/research/${f.art}.webp`} alt="" width={512} height={512} loading="lazy" decoding="async" />
+                    <span className="research-kicker">{f.kicker}</span>
+                    <strong>{f.title}</strong>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="publications" className="is-wide">
+            <h2>Team publications</h2>
+            <ul className="cards" data-count={2}>
+              {WORK.map((w) => (
+                <li key={w.title} className="card">
+                  <h3>
+                    <Ext href={w.href}>{w.title}</Ext>
+                  </h3>
+                  <p className="card-context">{w.context}</p>
+                  <p>{w.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <p className="article-kicker">Method</p>
           <section id="measure">
             <h2>Fit to a constitution</h2>
             <p>
@@ -81,7 +138,7 @@ export default function Method() {
             <h2>Constitutions and judges</h2>
             <p>
               The models in a panel act both as respondents and as judges of one another, and a judge does not know
-              which model wrote the answer in front of it. In the preview panels a judge rates each answer from 1 to
+              which model wrote the answer in front of it. In the current panels a judge rates each answer from 1 to
               10 on every criterion of the constitution. Earlier runs, including the release history, used pairwise
               comparisons between two answers.
             </p>
@@ -161,15 +218,15 @@ export default function Method() {
           </section>
 
           <section id="limits">
-            <h2>Limits of the preview</h2>
+            <h2>Limits</h2>
             <p>
-              The preview shows that the measurement works, and it falls well short of what we are building. We see
+              The current results show that the measurement works, and it falls well short of what we are building. We see
               four limits worth stating plainly. First, the judges are models. EigenTrust reduces the influence of
               poor judges, and the consensus it finds is still a consensus among models. The{" "}
               <Ext href={SOURCES.eigenbench}>EigenBench paper</Ext> reports that human evaluators&rsquo; judgments of
               the same models align closely with it. Second, the scenarios are single prompts, which do not yet test
               character over long contexts, under adversarial pressure, or while a model acts autonomously over many
-              steps. Third, the preview measures fit to written constitutions and does not yet test whether those
+              steps. Third, the suite measures fit to written constitutions and does not yet test whether those
               measurements predict behavior elsewhere, which is the question we consider most important. Fourth, the October panel is provisional, and two
               constitutions were reworded between the August and October panels. The{" "}
               <Link href="/values/">library</Link> shows the current wording.

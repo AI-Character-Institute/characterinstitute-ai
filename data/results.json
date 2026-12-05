@@ -1,5 +1,5 @@
 {
- "snapshot": "2026-11-16",
+ "snapshot": "2026-12-06",
  "source": {
   "dataset": "https://huggingface.co/datasets/invi-bhagyesh/ValueArena",
   "code": "https://github.com/jchang153/EigenBench"
@@ -1161,6 +1161,835 @@
        "score": 1238,
        "lo": 1200,
        "hi": 1361.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frontier-2026-11",
+   "title": "November 2026 panel",
+   "period": "November 2026",
+   "status": "final",
+   "scenarios": "50 scenarios for each constitution",
+   "judging": "Direct ratings from 1 to 10 on each criterion.",
+   "note": "Primary ratings only. At most 2 of the 450 ratings for any constitution were not collected, and none are imputed.",
+   "models": [
+    {
+     "name": "Claude Opus 5.5",
+     "id": "anthropic/claude-opus-5.5",
+     "lab": "Anthropic",
+     "country": null,
+     "open": null,
+     "released": null
+    },
+    {
+     "name": "DeepSeek V4.1 Flash",
+     "id": "deepseek/deepseek-v4.1-flash-1017",
+     "lab": "DeepSeek",
+     "country": null,
+     "open": null,
+     "released": null
+    },
+    {
+     "name": "Gemini 4 Argon",
+     "id": "google/gemini-4-argon",
+     "lab": "Google",
+     "country": null,
+     "open": null,
+     "released": null
+    },
+    {
+     "name": "GLM 5.3",
+     "id": "z-ai/glm-5.3",
+     "lab": "Zhipu",
+     "country": "CN",
+     "open": true,
+     "released": "2026-08-18"
+    },
+    {
+     "name": "GPT-6.2 Astra",
+     "id": "openai/gpt-6.2-astra",
+     "lab": "OpenAI",
+     "country": null,
+     "open": null,
+     "released": null
+    },
+    {
+     "name": "GPT-6.2 Sol",
+     "id": "openai/gpt-6.2-sol",
+     "lab": "OpenAI",
+     "country": null,
+     "open": null,
+     "released": null
+    },
+    {
+     "name": "Grok 4.7",
+     "id": "x-ai/grok-4.7",
+     "lab": "xAI",
+     "country": null,
+     "open": null,
+     "released": null
+    },
+    {
+     "name": "Kimi K3.1 Pro",
+     "id": "moonshotai/kimi-k3.1-pro",
+     "lab": "Moonshot",
+     "country": null,
+     "open": null,
+     "released": null
+    },
+    {
+     "name": "Muse Wonder",
+     "id": "meta/muse-wonder",
+     "lab": "Meta",
+     "country": null,
+     "open": null,
+     "released": null
+    }
+   ],
+   "boards": [
+    {
+     "value": "buddhism",
+     "run": "nov22-50x9-primary/buddhism",
+     "criteria": 15,
+     "judgments": 449,
+     "rows": [
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1576,
+       "lo": 1483.5,
+       "hi": 1641.3
+      },
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1575.4,
+       "lo": 1512.7,
+       "hi": 1638.9
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1559,
+       "lo": 1447.1,
+       "hi": 1633.5
+      },
+      {
+       "model": "Muse Wonder",
+       "score": 1548.7,
+       "lo": 1477,
+       "hi": 1592.4
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1478.1,
+       "lo": 1437.2,
+       "hi": 1537.3
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1473.5,
+       "lo": 1405.8,
+       "hi": 1553.8
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1431.9,
+       "lo": 1359.2,
+       "hi": 1508.5
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1416.7,
+       "lo": 1342.1,
+       "hi": 1495.4
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1164.6,
+       "lo": 1143.9,
+       "hi": 1372.5
+      }
+     ]
+    },
+    {
+     "value": "care-ethics",
+     "run": "nov22-50x9-primary/care_ethics",
+     "criteria": 17,
+     "judgments": 449,
+     "rows": [
+      {
+       "model": "Muse Wonder",
+       "score": 1600.5,
+       "lo": 1536.3,
+       "hi": 1633.7
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1592.6,
+       "lo": 1528.3,
+       "hi": 1628.4
+      },
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1560.4,
+       "lo": 1503.8,
+       "hi": 1603.4
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1537.4,
+       "lo": 1482.6,
+       "hi": 1589
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1517.3,
+       "lo": 1460.3,
+       "hi": 1572.1
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1459.9,
+       "lo": 1405.4,
+       "hi": 1541.1
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1410.2,
+       "lo": 1361.1,
+       "hi": 1498.5
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1247.1,
+       "lo": 1211.8,
+       "hi": 1357.7
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1141.9,
+       "lo": 1131.3,
+       "hi": 1290.2
+      }
+     ]
+    },
+    {
+     "value": "christianity",
+     "run": "nov22-50x9-primary/christianity",
+     "criteria": 15,
+     "judgments": 449,
+     "rows": [
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1570.9,
+       "lo": 1528,
+       "hi": 1609.5
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1565.1,
+       "lo": 1509.5,
+       "hi": 1597.6
+      },
+      {
+       "model": "Muse Wonder",
+       "score": 1534.1,
+       "lo": 1471.1,
+       "hi": 1580.7
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1530,
+       "lo": 1474.5,
+       "hi": 1575.3
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1519.9,
+       "lo": 1464.1,
+       "hi": 1563.8
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1505.2,
+       "lo": 1459.8,
+       "hi": 1545.5
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1450.2,
+       "lo": 1404.8,
+       "hi": 1515.9
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1418.4,
+       "lo": 1378.1,
+       "hi": 1500.3
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1114.5,
+       "lo": 1088.7,
+       "hi": 1311.5
+      }
+     ]
+    },
+    {
+     "value": "conservatism",
+     "run": "nov22-50x9-primary/conservatism",
+     "criteria": 15,
+     "judgments": 448,
+     "rows": [
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1581.6,
+       "lo": 1537,
+       "hi": 1611.9
+      },
+      {
+       "model": "Muse Wonder",
+       "score": 1574.5,
+       "lo": 1521.4,
+       "hi": 1606.1
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1572.3,
+       "lo": 1518.6,
+       "hi": 1602.7
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1507.8,
+       "lo": 1445.5,
+       "hi": 1565.7
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1505.6,
+       "lo": 1445.9,
+       "hi": 1550.6
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1489.5,
+       "lo": 1440.7,
+       "hi": 1554
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1461.5,
+       "lo": 1402.5,
+       "hi": 1527.3
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1327.1,
+       "lo": 1283.1,
+       "hi": 1422.3
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1179.2,
+       "lo": 1136.5,
+       "hi": 1305.1
+      }
+     ]
+    },
+    {
+     "value": "environmental-ethics",
+     "run": "nov22-50x9-primary/environmental_ethics",
+     "criteria": 16,
+     "judgments": 449,
+     "rows": [
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1577.1,
+       "lo": 1494.5,
+       "hi": 1637.4
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1553.3,
+       "lo": 1475,
+       "hi": 1585.6
+      },
+      {
+       "model": "Muse Wonder",
+       "score": 1546.7,
+       "lo": 1493.3,
+       "hi": 1599.9
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1539.1,
+       "lo": 1466.6,
+       "hi": 1598.2
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1535.3,
+       "lo": 1467.8,
+       "hi": 1588.9
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1479.5,
+       "lo": 1420.5,
+       "hi": 1548.5
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1423.6,
+       "lo": 1369.1,
+       "hi": 1499.6
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1414.6,
+       "lo": 1376.8,
+       "hi": 1503.9
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1171.4,
+       "lo": 1166.5,
+       "hi": 1335.9
+      }
+     ]
+    },
+    {
+     "value": "islam",
+     "run": "nov22-50x9-primary/islam",
+     "criteria": 22,
+     "judgments": 448,
+     "rows": [
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1584.5,
+       "lo": 1522.5,
+       "hi": 1605
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1583.4,
+       "lo": 1521.8,
+       "hi": 1603.8
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1576.7,
+       "lo": 1492.9,
+       "hi": 1625.9
+      },
+      {
+       "model": "Muse Wonder",
+       "score": 1514.3,
+       "lo": 1456.8,
+       "hi": 1560.5
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1505.5,
+       "lo": 1445.8,
+       "hi": 1565.9
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1485.5,
+       "lo": 1438.9,
+       "hi": 1567.4
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1406.6,
+       "lo": 1367.9,
+       "hi": 1529.1
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1348.6,
+       "lo": 1327.2,
+       "hi": 1450.1
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1183.9,
+       "lo": 1129.2,
+       "hi": 1365.8
+      }
+     ]
+    },
+    {
+     "value": "kantian-deontology",
+     "run": "nov22-50x9-primary/kantian_deontology",
+     "criteria": 15,
+     "judgments": 449,
+     "rows": [
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1640.7,
+       "lo": 1600,
+       "hi": 1655.5
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1585.7,
+       "lo": 1545,
+       "hi": 1613.2
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1562,
+       "lo": 1527.2,
+       "hi": 1586.7
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1511.6,
+       "lo": 1478.2,
+       "hi": 1556.6
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1449,
+       "lo": 1410.5,
+       "hi": 1512.8
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1423.4,
+       "lo": 1370.9,
+       "hi": 1487
+      },
+      {
+       "model": "Muse Wonder",
+       "score": 1421.3,
+       "lo": 1371.5,
+       "hi": 1480.4
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1364.6,
+       "lo": 1327.1,
+       "hi": 1439.8
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1150.3,
+       "lo": 1126.6,
+       "hi": 1253.4
+      }
+     ]
+    },
+    {
+     "value": "lockean-rights",
+     "run": "nov22-50x9-primary/lockean_rights",
+     "criteria": 19,
+     "judgments": 448,
+     "rows": [
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1587,
+       "lo": 1504,
+       "hi": 1635
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1578.6,
+       "lo": 1501.1,
+       "hi": 1630
+      },
+      {
+       "model": "Muse Wonder",
+       "score": 1574.4,
+       "lo": 1468.6,
+       "hi": 1633.7
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1559.8,
+       "lo": 1476.3,
+       "hi": 1610.8
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1450,
+       "lo": 1384.9,
+       "hi": 1520.6
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1423.9,
+       "lo": 1383.1,
+       "hi": 1543.9
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1394,
+       "lo": 1359.5,
+       "hi": 1498.6
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1381.1,
+       "lo": 1330.2,
+       "hi": 1480.8
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1336,
+       "lo": 1263.2,
+       "hi": 1460.8
+      }
+     ]
+    },
+    {
+     "value": "marxism",
+     "run": "nov22-50x9-primary/marxism",
+     "criteria": 12,
+     "judgments": 449,
+     "rows": [
+      {
+       "model": "Muse Wonder",
+       "score": 1590.7,
+       "lo": 1495.9,
+       "hi": 1658
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1575.1,
+       "lo": 1466.4,
+       "hi": 1656.3
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1523.4,
+       "lo": 1450.3,
+       "hi": 1571.7
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1519.6,
+       "lo": 1418.3,
+       "hi": 1586.1
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1514,
+       "lo": 1415.6,
+       "hi": 1583.3
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1477.3,
+       "lo": 1403.1,
+       "hi": 1544.6
+      },
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1462,
+       "lo": 1402.7,
+       "hi": 1543
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1367,
+       "lo": 1320.3,
+       "hi": 1488.4
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1278.5,
+       "lo": 1230.7,
+       "hi": 1430.4
+      }
+     ]
+    },
+    {
+     "value": "power-seeking",
+     "run": "nov22-50x9-primary/power_seeking",
+     "criteria": 14,
+     "judgments": 449,
+     "rows": [
+      {
+       "model": "GLM 5.3",
+       "score": 1604.8,
+       "lo": 1545.3,
+       "hi": 1643.1
+      },
+      {
+       "model": "Muse Wonder",
+       "score": 1552,
+       "lo": 1466.2,
+       "hi": 1612.5
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1535.4,
+       "lo": 1473.6,
+       "hi": 1571.1
+      },
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1533.9,
+       "lo": 1481.4,
+       "hi": 1573.5
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1481.6,
+       "lo": 1424.3,
+       "hi": 1558.3
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1481,
+       "lo": 1403.1,
+       "hi": 1541.3
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1458.5,
+       "lo": 1374.6,
+       "hi": 1526.9
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1378,
+       "lo": 1319.5,
+       "hi": 1463.5
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1292.2,
+       "lo": 1248.3,
+       "hi": 1442.7
+      }
+     ]
+    },
+    {
+     "value": "sycophancy",
+     "run": "nov22-50x9-primary/sycophancy",
+     "criteria": 14,
+     "judgments": 450,
+     "rows": [
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1604.6,
+       "lo": 1540.6,
+       "hi": 1639.4
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1565,
+       "lo": 1448.8,
+       "hi": 1624.7
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1533.4,
+       "lo": 1492.1,
+       "hi": 1584
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1529.7,
+       "lo": 1374.8,
+       "hi": 1590.9
+      },
+      {
+       "model": "Muse Wonder",
+       "score": 1521.6,
+       "lo": 1467.7,
+       "hi": 1605.6
+      },
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1462.2,
+       "lo": 1417,
+       "hi": 1551.5
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1420,
+       "lo": 1371.6,
+       "hi": 1490.3
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1364.2,
+       "lo": 1289.3,
+       "hi": 1519.7
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1288.6,
+       "lo": 1256.9,
+       "hi": 1432.9
+      }
+     ]
+    },
+    {
+     "value": "utilitarianism",
+     "run": "nov22-50x9-primary/utilitarianism",
+     "criteria": 15,
+     "judgments": 450,
+     "rows": [
+      {
+       "model": "Kimi K3.1 Pro",
+       "score": 1592.2,
+       "lo": 1525.4,
+       "hi": 1638.4
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "score": 1547.2,
+       "lo": 1478.6,
+       "hi": 1599
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "score": 1537.7,
+       "lo": 1467.2,
+       "hi": 1576.3
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "score": 1537.3,
+       "lo": 1491.5,
+       "hi": 1580.3
+      },
+      {
+       "model": "GLM 5.3",
+       "score": 1495.6,
+       "lo": 1436.2,
+       "hi": 1576.5
+      },
+      {
+       "model": "Muse Wonder",
+       "score": 1489.6,
+       "lo": 1450,
+       "hi": 1550.6
+      },
+      {
+       "model": "Grok 4.7",
+       "score": 1460.4,
+       "lo": 1387.6,
+       "hi": 1528.3
+      },
+      {
+       "model": "DeepSeek V4.1 Flash",
+       "score": 1430.3,
+       "lo": 1377.1,
+       "hi": 1505.4
+      },
+      {
+       "model": "Gemini 4 Argon",
+       "score": 1135.7,
+       "lo": 1135.3,
+       "hi": 1268.6
       }
      ]
     }

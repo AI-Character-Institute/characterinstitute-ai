@@ -20,8 +20,8 @@ const PASSAGES: [string, number][] = [
 ];
 
 export default function Home() {
-  const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way }]));
-  const panel = PANELS.find((p) => p.status === "final") ?? PANELS[0];
+  const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way, risk: v.group === "risk" }]));
+  const panel = PANELS.findLast((p) => p.status === "final") ?? PANELS[PANELS.length - 1];
   return (
     <main>
       <section className="hero wrap">
@@ -61,10 +61,27 @@ export default function Home() {
         </dl>
       </section>
 
+      <section className="band wrap why" aria-labelledby="why">
+        <div className="split">
+          <h2 id="why">Why we measure values</h2>
+          <div className="prose">
+            <p className="lead">
+              We believe that as AI models act with more autonomy, more of their behavior will fall in situations that
+              no evaluation has checked, and that what guides a model there is its character, the values and priorities
+              it falls back on. Measuring those values across models and releases shows what a model is disposed to do
+              before the case that matters arrives, and whether a new release has changed it.
+            </p>
+            <p className="more">
+              <Link href="/research/#measure">Read the method</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="band wrap" aria-labelledby="results">
-        <h2 id="results">Preview results</h2>
+        <h2 id="results">Results</h2>
         <Figure title="Leaderboard by constitution">
-          <Leaderboard values={info} />
+          <Leaderboard values={info} more={{ href: "/results/#leaderboard", label: "Full leaderboard" }} />
         </Figure>
         <Figure title="Kindness across two years of releases">
           <Trend compact />

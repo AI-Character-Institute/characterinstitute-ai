@@ -196,20 +196,6 @@ a.tile:focus-visible .glyph-key {
   margin-bottom: var(--s-5);
 }
 
-/* ---------- The library of values ---------- */
-
-.value-list .value {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  column-gap: var(--s-5);
-  align-items: start;
-}
-
-.value-list .value > .value-tile {
-  width: 100%;
-  margin-top: 0.2rem;
-}
-
 /* ---------- The three parts of the work ---------- */
 
 .strand-icon {
@@ -251,11 +237,6 @@ a.tile:focus-visible .glyph-key {
 
   .lb-subject-name {
     font-size: var(--text-h4);
-  }
-
-  .value-list .value {
-    grid-template-columns: 3.25rem minmax(0, 1fr);
-    column-gap: var(--s-4);
   }
 
   .passages .value-tile {

@@ -1,5 +1,6 @@
 import { REASONING, labLabel, signed } from "@/lib/results";
-import { value } from "@/lib/values";
+import { RISK_NOTE, isRisk, value } from "@/lib/values";
+import { RiskMark } from "../risk-mark";
 import { ValueTile } from "../value-tile";
 
 /**
@@ -27,6 +28,7 @@ export function ReasoningChange() {
                 <span className="with-tile">
                   <ValueTile id={b.value} size={28} />
                   {value(b.value).label}
+                  <RiskMark show={isRisk(b.value)} />
                 </span>
               </th>
             ))}
@@ -63,6 +65,7 @@ export function ReasoningChange() {
           ))}
         </tbody>
       </table>
+      {boards.some((b) => isRisk(b.value)) && <p className="risk-note">{RISK_NOTE}</p>}
     </div>
   );
 }

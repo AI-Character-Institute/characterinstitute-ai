@@ -29,7 +29,7 @@ function Spark({ report }: { report: LabReport }) {
 
 export default function Reports() {
   return (
-    <main>
+    <main className="has-rail">
       <header className="page-head wrap">
         <h1>Lab reports</h1>
         <p className="lead">

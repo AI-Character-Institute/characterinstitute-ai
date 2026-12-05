@@ -29,7 +29,7 @@ export const NAV: LinkItem[] = [
   { label: "Results", href: "/results/" },
   { label: "Reports", href: "/reports/" },
   { label: "Values", href: "/values/" },
-  { label: "Method", href: "/method/" },
+  { label: "Research", href: "/research/" },
   { label: "About", href: "/about/" },
 ];
 
@@ -43,7 +43,7 @@ export const SOURCES = {
   airisk: "https://arxiv.org/abs/2505.14633",
 };
 
-/** The three parts of the work. `status` says how much of each is in the preview today. */
+/** The three parts of the work. `status` says how much of each is published today. */
 export type Strand = {
   id: "measurement" | "validation" | "stress";
   term: string;
@@ -59,7 +59,7 @@ export const APPROACH: Strand[] = [
     term: "Measurement",
     gloss: "We assemble existing character and value evaluations into one open suite and audit them for reliability.",
     status: "partial",
-    statusLabel: "First results in the preview",
+    statusLabel: "First results published",
   },
   {
     id: "validation",
@@ -251,4 +251,21 @@ export const WORK: WorkItem[] = [
       },
     ],
   },
+];
+
+export type Affiliate = { slug: string; name: string; href?: string; way: ColorwayName };
+
+/**
+ * People who work with the Institute without being on the core team, in alphabetical order.
+ * A portrait appears once public/team/<slug>.webp exists. Until then the card shows initials.
+ */
+export const AFFILIATES: Affiliate[] = [
+  { slug: "anand-shanker", name: "Anand Shanker", way: "cinnabar" },
+  { slug: "ananya-sutradhar", name: "Ananya Sutradhar", way: "blush" },
+  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", href: "https://invi-bhagyesh.github.io/", way: "celadon" },
+  { slug: "jash-vira", name: "Jash Vira", href: "https://jashvira.com", way: "sky" },
+  { slug: "jasmine-li", name: "Jasmine Li", way: "shell" },
+  { slug: "jonathn-chang", name: "Jonathn Chang", way: "straw" },
+  { slug: "juan-cadile", name: "Juan Cadile", way: "lapis" },
+  { slug: "suvadip-sana", name: "Suvadip Sana", way: "ochre" },
 ];

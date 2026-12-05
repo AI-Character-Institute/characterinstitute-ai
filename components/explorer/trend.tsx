@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { EQUAL_SHARE, HISTORY, formatDate, labLabel, type HistoryRow } from "@/lib/results";
 import { Picker } from "./picker";
 import { round, ticks, useWidth } from "./util";
@@ -42,6 +42,7 @@ export function Trend({ compact = false }: { compact?: boolean }) {
   const [lens, setLens] = useState<Lens>("labs");
   const [active, setActive] = useState<string | null>(null);
   const [ref, width] = useWidth<HTMLDivElement>(1040);
+  const clip = useId();
   const narrow = width < 640;
   const height = narrow ? 300 : compact ? 420 : 480;
   const m = { top: 20, right: narrow ? 16 : 132, bottom: 40, left: 52 };
@@ -58,6 +59,53 @@ export function Trend({ compact = false }: { compact?: boolean }) {
   const right = width - m.right;
   const base = height - m.bottom;
   const lastT = time(all[all.length - 1].released!);
+
+  // The chart plays once as it comes into view: a playhead walks from the first release to the
+  // last, each model appears on its release date, and the lines draw in behind it.
+  const [now, setNow] = useState(Infinity);
+  const [playing, setPlaying] = useState(false);
+  const frame = useRef(0);
+  const box = useRef<HTMLDivElement>(null);
+  const end = lastT + 30 * DAY;
+  const stop = useCallback(() => {
+    cancelAnimationFrame(frame.current);
+    setPlaying(false);
+    setNow(Infinity);
+  }, []);
+  const play = useCallback(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    cancelAnimationFrame(frame.current);
+    const start = performance.now();
+    const duration = 9000;
+    setPlaying(true);
+    const step = (t: number) => {
+      const p = Math.min(1, (t - start) / duration);
+      setNow(t0 + (end - t0) * p);
+      if (p < 1) frame.current = requestAnimationFrame(step);
+      else stop();
+    };
+    frame.current = requestAnimationFrame(step);
+  }, [t0, end, stop]);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          io.disconnect();
+          play();
+        }
+      },
+      { threshold: 0.45 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame.current);
+    };
+  }, [play]);
+  const shown = (r: HistoryRow) => time(r.released!) <= now;
+  const nowX = Math.min(x(Math.min(now, end)), right);
 
   const lines = groups.map((g, i) => {
     const sorted = [...g.rows].sort((a, b) => a.released!.localeCompare(b.released!) || a.score - b.score);
@@ -93,7 +141,7 @@ export function Trend({ compact = false }: { compact?: boolean }) {
   const years = [2024, 2025, 2026];
 
   return (
-    <div className="trend">
+    <div className="trend" ref={box}>
       <div className="trend-bar">
         <fieldset className="seg wide-only">
           <legend>Follow</legend>
@@ -107,6 +155,9 @@ export function Trend({ compact = false }: { compact?: boolean }) {
         <div className="narrow-only">
           <Picker label="Follow" value={lens} onChange={(id) => setLens(id as Lens)} options={LENSES.map((l) => ({ id: l.id, label: l.label }))} />
         </div>
+        <button type="button" className="pill-link trend-play" onClick={playing ? stop : play}>
+          {playing ? "Skip" : "Replay"}
+        </button>
         <ul className="trend-key">
           {lines.map((l) => (
             <li key={l.id}>
@@ -151,20 +202,34 @@ export function Trend({ compact = false }: { compact?: boolean }) {
             </g>
           ))}
 
+          <defs>
+            <clipPath id={clip}>
+              <rect x="0" y="0" width={playing ? nowX : width} height={height} />
+            </clipPath>
+          </defs>
+          {playing && (
+            <g className="trend-now" aria-hidden="true">
+              <line x1={nowX} x2={nowX} y1={m.top} y2={base} />
+              <text x={nowX} y={m.top + 4} dx="8" dy="0.7em">
+                {formatDate(new Date(Math.min(now, lastT)).toISOString().slice(0, 10), "month")}
+              </text>
+            </g>
+          )}
           {all
-            .filter((r) => !colorOf(r))
+            .filter((r) => !colorOf(r) && shown(r))
             .map((r) => (
               <circle key={r.name} cx={x(time(r.released!))} cy={y(r.score)} r={active === r.name ? 6.5 : 4.5} className="trend-rest" />
             ))}
           {lines.map((l) => (
-            <path key={l.id} d={l.d} fill="none" stroke={l.color} strokeDasharray={l.dash} className="trend-line" />
+            <path key={l.id} d={l.d} fill="none" stroke={l.color} strokeDasharray={l.dash} className="trend-line" clipPath={`url(#${clip})`} />
           ))}
           {all
-            .filter((r) => colorOf(r))
+            .filter((r) => colorOf(r) && shown(r))
             .map((r) => (
               <circle key={r.name} cx={x(time(r.released!))} cy={y(r.score)} r={active === r.name ? 7.5 : 5.5} fill={colorOf(r)} className="trend-dot" />
             ))}
           {!narrow &&
+            !playing &&
             labels.map((l) => (
               <text key={l.id} x={right + 14} y={l.y} dy="0.35em" className="trend-end">
                 {l.label}

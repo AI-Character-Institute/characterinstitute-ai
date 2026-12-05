@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EQUAL_SHARE, fmt, type Row } from "@/lib/results";
-import { value } from "@/lib/values";
+import { isRisk, value } from "@/lib/values";
+import { RiskMark } from "../risk-mark";
 import { ValueTile } from "../value-tile";
 
 /** One model across the constitutions of a panel, on the same axis and in the same form as the leaderboard. */
@@ -55,6 +56,7 @@ export function Profile({
                 <Link className="lb-model" href={`/results/?panel=${panelId}&value=${id}#leaderboard`}>
                   {value(id).label}
                 </Link>
+                <RiskMark show={isRisk(id)} />
               </span>
             </th>
             <td className="num lb-score">{fmt(row.score)}</td>

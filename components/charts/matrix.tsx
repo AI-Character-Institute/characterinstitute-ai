@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { EQUAL_SHARE, fmt, labLabel, type Panel } from "@/lib/results";
-import { value } from "@/lib/values";
+import { RISK_NOTE, isRisk, value } from "@/lib/values";
+import { LabLogo } from "../lab-logo";
+import { RiskMark } from "../risk-mark";
 import { ValueTile } from "../value-tile";
 
 /** Seven steps either side of an equal share. Step 0 is the neutral middle. */
@@ -26,7 +28,7 @@ export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[
   const models = [...panel.models].sort((a, b) => a.name.localeCompare(b.name));
   return (
     <div className="matrix-scroll">
-      <table className="matrix">
+      <table className="matrix" style={{ minWidth: `${10.5 + values.length * 5.75}rem` }}>
         <caption className="visually-hidden">
           {panel.title}: EigenBench score of each model on each constitution.
         </caption>
@@ -40,6 +42,7 @@ export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[
                 <Link href={`/results/?panel=${panel.id}&value=${id}#leaderboard`} className="matrix-head">
                   <ValueTile id={id} size={28} />
                   <span>{value(id).label}</span>
+                  <RiskMark show={isRisk(id)} />
                 </Link>
               </th>
             ))}
@@ -49,8 +52,13 @@ export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[
           {models.map((model) => (
             <tr key={model.name} className={highlight?.includes(model.name) ? "is-picked" : undefined}>
               <th scope="row">
-                {model.name}
-                <span className="matrix-lab">{labLabel(model.lab)}</span>
+                <span className="matrix-name">
+                  <LabLogo lab={model.lab} size={20} />
+                  <span>
+                    {model.name}
+                    <span className="matrix-lab">{labLabel(model.lab)}</span>
+                  </span>
+                </span>
               </th>
               {panel.boards.map((board) => {
                 const row = board.rows.find((r) => r.model === model.name);
@@ -70,6 +78,7 @@ export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[
           ))}
         </tbody>
       </table>
+      {values.some(isRisk) && <p className="risk-note">{RISK_NOTE}</p>}
     </div>
   );
 }
