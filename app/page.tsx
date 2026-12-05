@@ -6,9 +6,11 @@ import { Trend } from "@/components/explorer/trend";
 import { Ext } from "@/components/ext";
 import { Figure } from "@/components/figure";
 import { Portrait } from "@/components/portrait";
+import { ScrollRow } from "@/components/scroll-row";
 import { StrandIcon } from "@/components/strand-icon";
 import { ValueTile } from "@/components/value-tile";
-import { APPROACH, CONTACT_EMAIL, IMPACT, ORG, TEAM, WORK } from "@/lib/content";
+import { AFFILIATES, APPROACH, CONTACT_EMAIL, IMPACT, ORG, TEAM, WORK } from "@/lib/content";
+import { hasPhoto } from "@/lib/photos";
 import { COUNTS, PANELS, boardsFor } from "@/lib/results";
 import { VALUES, value } from "@/lib/values";
 
@@ -134,7 +136,7 @@ export default function Home() {
 
       <section className="band wrap" aria-labelledby="team">
         <h2 id="team">Team</h2>
-        <ul className="people is-compact">
+        <ScrollRow label="Team" className="people is-compact is-rows">
           {TEAM.map((person) => (
             <li key={person.slug}>
               <Ext href={person.href} className="person-link">
@@ -144,7 +146,23 @@ export default function Home() {
               <span className="person-role">{person.affiliation}</span>
             </li>
           ))}
-        </ul>
+          {AFFILIATES.map((a) => (
+            <li key={a.slug}>
+              {a.href ? (
+                <Ext href={a.href} className="person-link">
+                  <Portrait person={a} photo={hasPhoto(a.slug)} />
+                  <span className="person-name">{a.name}</span>
+                </Ext>
+              ) : (
+                <div className="person-link">
+                  <Portrait person={a} photo={hasPhoto(a.slug)} />
+                  <span className="person-name">{a.name}</span>
+                </div>
+              )}
+              <span className="person-role">Affiliate</span>
+            </li>
+          ))}
+        </ScrollRow>
         <p className="more">
           <Link href="/about/">About the Institute</Link>
         </p>

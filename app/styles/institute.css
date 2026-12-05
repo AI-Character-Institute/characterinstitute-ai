@@ -3478,7 +3478,258 @@ img.glyph-art {
 }
 
 @media (min-width: 48rem) {
-  .research-cards[data-count="2"] {
+  .research-cards[data-count="2"],
+  .research-cards[data-count="4"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Cards with character ----------
+   Cards take a ground from the palette in turn, like the portraits and value tiles, carry a
+   large serif number, and lift a little under the pointer. */
+
+.cards {
+  counter-reset: card;
+}
+
+.card {
+  --tone: var(--p-straw);
+  position: relative;
+  gap: var(--s-3);
+  padding: clamp(1.35rem, 2.4vw, 1.85rem);
+  border: 0;
+  border-radius: 22px;
+  background: color-mix(in oklab, var(--tone) 52%, var(--sheet));
+  counter-increment: card;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.card:nth-child(5n + 2) {
+  --tone: var(--p-celadon);
+}
+
+.card:nth-child(5n + 3) {
+  --tone: var(--p-sky);
+}
+
+.card:nth-child(5n + 4) {
+  --tone: var(--p-shell);
+}
+
+.card:nth-child(5n + 5) {
+  --tone: var(--p-blush);
+}
+
+.card::before {
+  content: counter(card, decimal-leading-zero);
+  font: 400 2.5rem/1 var(--font-serif);
+  color: color-mix(in oklab, var(--ink) 40%, var(--tone));
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -22px rgb(24 26 24 / 0.45);
+}
+
+.card h3 {
+  font-size: clamp(1.1875rem, 1.05rem + 0.4vw, 1.375rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+}
+
+.card p {
+  color: color-mix(in oklab, var(--ink) 82%, var(--tone));
+}
+
+.card .card-context {
+  justify-self: start;
+  padding: 0.3rem 0.7rem;
+  border-radius: 10px;
+  background: rgb(251 250 246 / 0.7);
+  font-size: 0.75rem !important;
+  line-height: 1.35;
+  color: var(--ink-2) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Carousel slides: each part of the argument on its own ground, the slide number set large. */
+.carousel-slide {
+  border: 0;
+  border-radius: 22px;
+  background: color-mix(in oklab, var(--tone, var(--p-straw)) 52%, var(--sheet));
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition: box-shadow 0.25s var(--ease);
+}
+
+.carousel-slide[data-active] {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.carousel-kicker {
+  justify-content: space-between;
+  align-items: flex-start;
+  color: color-mix(in oklab, var(--ink) 65%, var(--tone, var(--p-straw)));
+}
+
+.carousel-kicker span {
+  margin-top: -0.35rem;
+  font: 400 3rem/0.8 var(--font-serif);
+  letter-spacing: 0;
+  color: color-mix(in oklab, var(--ink) 40%, var(--tone, var(--p-straw)));
+}
+
+.carousel-slide h3 {
+  margin-top: auto;
+  padding-top: var(--s-5);
+  font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+}
+
+.carousel-slide p:last-child {
+  color: color-mix(in oklab, var(--ink) 82%, var(--tone, var(--p-straw)));
+}
+
+/* Values overview: each card wears its value's ground, the art set larger on it. */
+.vl-card {
+  border: 0;
+  border-radius: 20px;
+  background: color-mix(in oklab, var(--ground, var(--p-straw)) 20%, var(--sheet));
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.vl-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -24px rgb(24 26 24 / 0.45);
+}
+
+.glyph.vl-card-tile {
+  width: 3.5rem;
+  padding: 0.3rem;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--ground, var(--p-straw)) 55%, var(--sheet));
+}
+
+.vl-card-foot {
+  border-top-color: color-mix(in oklab, var(--ink) 14%, transparent) !important;
+}
+
+/* Research: each featured piece on its own ground, the art filling the top. */
+.research-card {
+  border: 0;
+  border-radius: 22px;
+  padding: var(--s-3) var(--s-3) var(--s-5);
+  background: color-mix(in oklab, var(--p-straw) 45%, var(--sheet));
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.research-cards li:nth-child(2) .research-card {
+  background: color-mix(in oklab, var(--p-celadon) 55%, var(--sheet));
+}
+
+.research-cards li:nth-child(3) .research-card {
+  background: color-mix(in oklab, var(--p-shell) 50%, var(--sheet));
+}
+
+.research-cards li:nth-child(4) .research-card {
+  background: color-mix(in oklab, var(--p-sky) 55%, var(--sheet));
+}
+
+.research-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px -24px rgb(24 26 24 / 0.45);
+}
+
+.research-card img {
+  border-radius: 16px;
+  background: rgb(251 250 246 / 0.55);
+}
+
+.research-card .research-kicker,
+.research-card strong {
+  padding-inline: var(--s-2);
+}
+
+.research-card strong {
+  font: 400 1.75rem/1.1 var(--font-serif);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-card,
+  .vl-card:hover,
+  .research-card,
+  .research-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Team in two rows ----------
+   On the home page everyone sits in two rows that scroll sideways, the next column always
+   peeking in so it is clear there is more. */
+
+.scroll-row {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.scroll-row-nav {
+  justify-self: end;
+}
+
+@media (min-width: 48rem) {
+  .scroll-row-nav {
+    margin-top: calc(-1 * var(--s-8) - 1.25rem);
+  }
+}
+
+.people.is-rows {
+  grid-template-columns: none;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--s-4)) / 2.35);
+  gap: var(--s-6) var(--s-4);
+  margin: 0;
+  padding: 0 0 var(--s-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.people.is-rows::-webkit-scrollbar {
+  display: none;
+}
+
+.people.is-rows > li {
+  scroll-snap-align: start;
+}
+
+.people.is-rows:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (min-width: 48rem) {
+  .people.is-rows {
+    grid-auto-columns: calc((100% - 3 * var(--s-5)) / 4.35);
+    column-gap: var(--s-5);
+  }
+}
+
+@media (min-width: 72rem) {
+  .people.is-rows {
+    grid-auto-columns: calc((100% - 4 * var(--s-5)) / 5.35);
   }
 }

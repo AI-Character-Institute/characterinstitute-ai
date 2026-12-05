@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 export type Slide = { part: string; title: string; body: string };
+
+/** Each part of the argument gets its own ground from the palette, so the parts read as chapters. */
+const TONES = ["--p-straw", "--p-celadon", "--p-sky", "--p-shell", "--p-blush"];
 
 /**
  * A long argument as slides read left to right. The track scrolls natively, so it swipes on a
@@ -85,10 +88,11 @@ export function Carousel({ slides, label }: { slides: Slide[]; label: string }) 
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${slides.length}`}
             data-active={i === at || undefined}
+            style={{ "--tone": `var(${TONES[parts.indexOf(s.part) % TONES.length]})` } as CSSProperties}
           >
             <p className="carousel-kicker">
-              <span>{pad(i + 1)}</span>
               {s.part}
+              <span>{pad(i + 1)}</span>
             </p>
             <h3>{s.title}</h3>
             <p>{s.body}</p>

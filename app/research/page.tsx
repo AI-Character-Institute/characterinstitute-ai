@@ -21,6 +21,18 @@ const FEATURED = [
     href: "https://valuearena.github.io",
     art: "constitution-notebook",
   },
+  {
+    title: "Side effects of character training",
+    kicker: "Quantifying cross-constitution drift in language models",
+    href: SOURCES.sideEffects,
+    art: "character-plant",
+  },
+  {
+    title: "Method",
+    kicker: "How scenarios, constitutions and judgments become scores",
+    href: "/method/",
+    art: "experiment-archive",
+  },
 ];
 
 export default function Research() {
@@ -41,7 +53,7 @@ export default function Research() {
           <ul className="research-cards" data-count={FEATURED.length}>
             {FEATURED.map((f) => (
               <li key={f.title}>
-                <a className="research-card" href={f.href} rel="noopener">
+                <a className="research-card" href={f.href} {...(f.href.startsWith("http") ? { rel: "noopener" } : {})}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/art/research/${f.art}.webp`} alt="" width={512} height={512} loading="lazy" decoding="async" />
                   <span className="research-kicker">{f.kicker}</span>

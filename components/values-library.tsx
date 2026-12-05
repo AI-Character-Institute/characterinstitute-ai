@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Glyph } from "@/components/glyph";
-import type { ColorwayName } from "@/lib/glyphs";
+import { COLORWAYS, type ColorwayName } from "@/lib/glyphs";
 import { labLabel } from "@/lib/results";
 import { LabLogo } from "./lab-logo";
 import { RiskMark } from "./risk-mark";
@@ -274,7 +274,7 @@ function Card({ chapter: c, equalShare, onOpen }: { chapter: Chapter; equalShare
   const pct = (n: number) => ((n - lo) / (hi - lo)) * 100;
   const ref = pct(equalShare);
   return (
-    <article id={c.id} className="vl-card">
+    <article id={c.id} className="vl-card" style={{ "--ground": COLORWAYS[c.way].ground } as CSSProperties}>
       <button type="button" className="vl-card-head" onClick={onOpen}>
         <Glyph id={c.id} way={c.way} className="vl-card-tile" />
         <span>

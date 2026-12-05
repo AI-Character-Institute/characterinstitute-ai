@@ -1,18 +1,15 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
 import { Carousel, type Slide } from "@/components/carousel";
 import { Ext } from "@/components/ext";
 import { Portrait } from "@/components/portrait";
 import { AFFILIATES, CONTACT_EMAIL, ORG, TEAM, WORK } from "@/lib/content";
+import { hasPhoto } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "About",
   description: ORG.boilerplate,
 };
 
-/** Whether a portrait has been added for this person yet. Checked when the site is built. */
-const hasPhoto = (slug: string) => existsSync(path.join(process.cwd(), "public", "team", `${slug}.webp`));
 
 /** The argument, read left to right: what is missing, what we expect, and how we test it. */
 const CASE: Slide[] = [
