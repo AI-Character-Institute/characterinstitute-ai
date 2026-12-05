@@ -38,7 +38,7 @@ const FEATURED = [
     title: "Side effects of character training",
     kicker: "Quantifying cross-constitution drift in language models",
     href: SOURCES.sideEffects,
-    art: "character-plant",
+    art: "character-side-effects",
   },
 ];
 

@@ -142,7 +142,7 @@ export function DotArt({ name }: { name: DotArtName }) {
   const { dots, extra } = ART[name]();
   return (
     <svg className="dot-art" viewBox="0 0 240 130" aria-hidden="true" focusable="false">
-      {extra === "frame" && <rect x="50" y="16" width="126" height="98" rx="2" fill="none" className="dot-line" strokeWidth="2.6" />}
+      {extra === "frame" && <rect x="50" y="16" width="126" height="98" rx="10" fill="none" className="dot-line" strokeWidth="2.6" />}
       {dots.map(([x, y, kind], i) => (
         <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r={R[kind]} className={`dot-${kind}`} />
       ))}
