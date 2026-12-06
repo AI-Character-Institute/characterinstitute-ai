@@ -23,9 +23,8 @@ const PASSAGES: [string, number][] = [
   ["lockean-rights", 0],
 ];
 
-/** The home rows read left to right: co-founders in this order, then everyone else by name. */
-const FOUNDER_ORDER = ["lionel-levine", "sergei-smirnov", "jinzhou-wu", "avani-gupta"];
-const FOUNDERS = FOUNDER_ORDER.map((slug) => TEAM.find((p) => p.slug === slug)!).filter(Boolean);
+/** The home rows read left to right: co-founders in the About page's order, then everyone else by name. */
+const FOUNDERS = TEAM;
 const BY_NAME = [...AFFILIATES].sort((a, b) => a.name.localeCompare(b.name));
 
 export default function Home() {
