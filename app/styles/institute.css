@@ -2674,7 +2674,7 @@ main > .band:last-child {
 }
 
 /* ---------- Value art ----------
-   Each value is drawn as its ValueArena pixel-art piece on a clear ground. */
+   Each value is drawn as its picture on a clear ground (scripts/art/STYLE.md). */
 
 img.glyph-art {
   height: auto;

@@ -32,7 +32,7 @@ const FEATURED = [
     title: "ValueArena",
     kicker: "An open leaderboard of how models rank under each constitution",
     href: "https://valuearena.github.io",
-    art: "constitution-notebook",
+    art: "valuearena-review",
   },
   {
     title: "Side effects of character training",

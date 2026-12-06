@@ -48,3 +48,9 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 .claude/settings.local.json
+
+# art scripts
+/scripts/art/toon/node_modules/
+/scripts/art/toon/out/
+/scripts/art/**/__pycache__/
+/scripts/art/gpt-image/out/

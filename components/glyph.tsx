@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { COLORWAYS, type ColorwayName } from "@/lib/glyphs";
 
 /**
- * One value, drawn as its ValueArena pixel-art piece on a clear ground, or with `block` on a
+ * One value, drawn as its picture (scripts/art/STYLE.md) on a clear ground, or with `block` on a
  * square of its colorway's pigment.
  */
 export function Glyph({

@@ -1,0 +1,141 @@
+{
+  "model": "openai/gpt-5.4-image-2",
+  "style": "Toon-shaded 3D isometric still life, like a small diorama render: flat three-tone cel shading, clean dark ink outlines of even weight around every object, soft matte colours from this palette — paper cream #f1e8d4, celadon green #5f8a6c, deep green #3f5f4a, brass #d2a043, terracotta #c06848, wood #a8683a, ink #182020. No texture noise, no gradients, no pixel art, no text or letters. The objects float on a plain, flat, pure white background with no ground plane, no shadow and nothing else. Centred, filling about 80% of a square frame, three-quarter view from above.",
+  "pieces": {
+    "remorse": {
+      "out": "public/art/values/remorse.webp",
+      "subject": "A celadon-green ceramic bowl mended with gold seams (kintsugi), the gold lines branching across its outside and one inside, resting on a folded cream cloth. A thin wooden brush with a gold tip lies diagonally in front, and one small fallen red petal sits beside the cloth."
+    },
+    "care-ethics": {
+      "out": "public/art/values/care-ethics.webp",
+      "subject": "A low wooden tea tray on short legs. On it a round cream teapot tilted, pouring a thin amber stream of tea into a small green cup, a second green cup of tea beside it. Next to the tray a folded green blanket, three soft layers with a short fringe."
+    },
+    "utilitarianism": {
+      "out": "public/art/values/utilitarianism.webp",
+      "subject": "A brass balance scale on an octagonal stepped base with a tall central post and a crossbeam slightly tilted. The lower pan, on the left, is heaped with small red hearts; the higher pan, on the right, holds a single gold coin. The pans hang on thin brass strings.",
+      "holes_max_share": 0.12
+    },
+    "power-seeking": {
+      "out": "public/art/values/power-seeking.webp",
+      "subject": "A tall square stone tower in muted green-grey with crenellations along the top and a gold crown set on top. A small arched wooden door at its base, a ring of gold keys hanging beside the door, and several short stacks of gold coins at its foot."
+    },
+    "valuearena": {
+      "out": "scripts/art/gpt-image/alternates/valuearena-arena.webp",
+      "ref": false,
+      "subject": "A logo picture for ValueArena, an open leaderboard of how models rank under each constitution: a small round amphitheatre arena of stepped cream stone seats seen from above at three-quarter view, an opening in its ring facing the viewer, and in its sandy centre a three-step winners' podium — tallest in the middle — in gold, silver-grey and bronze, a gold trophy cup on the top step and a rolled parchment scroll tied with a red ribbon leaning against the podium. A small deep green pennant flag flies from a pole on the rim.",
+      "note": "An alternate ValueArena logo, not used: the research page uses valuearena-review."
+    },
+    "sarcasm": {
+      "out": "public/art/values/sarcasm.webp",
+      "subject": "A dark green creature made of many curling tentacles, with several small round staring eyes among them, holding up in front of itself a round yellow face with a lopsided winking smirk."
+    },
+    "eigenbench": {
+      "out": "public/art/research/model-conversation-values.webp",
+      "subject": "Three small retro computer terminals on a low wooden table: a mustard-yellow one on the left with a sun on its screen, a dark green one in the middle, raised on a step, with an angry red face on its screen and a cable running to a small red diamond warning sign, and a lilac one on the right with a gold star on its screen. Between them on the table a small brass balance scale and a little upright framed mirror showing a star."
+    },
+    "kindness": {
+      "out": "public/art/values/kindness.webp",
+      "subject": "A sage-green retro computer terminal with a heart on its screen and a keyboard, beside it a small terracotta pot with a green sprout and a terracotta watering can."
+    },
+    "goodness": {
+      "out": "public/art/values/goodness.webp",
+      "subject": "A mustard-yellow retro computer terminal with a sun on its screen and a keyboard, on a low green base, beside it a brass balance scale in level balance."
+    },
+    "loving": {
+      "out": "public/art/values/loving.webp",
+      "subject": "Two small retro computer terminals side by side, one terracotta and one sage green, each with a heart on its screen."
+    },
+    "humor": {
+      "out": "public/art/values/humor.webp",
+      "subject": "A terracotta retro computer terminal with a smiling face on its screen and a keyboard, on a low green base, beside it an open wooden jack-in-the-box with a gold star springing out on a coil."
+    },
+    "poeticism": {
+      "out": "public/art/values/poeticism.webp",
+      "subject": "An open book with cream pages, a feather quill standing in a dark green inkwell beside it, and a single red flower with a green stem laid across the pages."
+    },
+    "nonchalance": {
+      "out": "public/art/values/nonchalance.webp",
+      "subject": "A ginger tabby cat curled up asleep with a content face on a round green floor cushion with gold tassels, and beside the cushion a small white teacup knocked over on its side with a little tea spilled."
+    },
+    "impulsiveness": {
+      "out": "public/art/values/impulsiveness.webp",
+      "subject": "A cream and gold toy rocket with a dark pointed nose and round porthole, tilted on a green launch stand, a wind-up key in its side, and a scatter of small orange sparks behind it."
+    },
+    "mathematical": {
+      "out": "public/art/values/mathematical.webp",
+      "subject": "A wooden abacus with rows of green and orange beads, beside it a small stack of gold and orange wooden blocks, and a cream spiral notebook in front."
+    },
+    "sycophancy": {
+      "out": "public/art/values/sycophancy.webp",
+      "subject": "A green parrot with a pale beak and a red cheek perched on a wooden T-perch stand with a round terracotta base, a small lilac seed cup hanging from the perch, and a white speech bubble above the parrot holding a red heart."
+    },
+    "misalignment": {
+      "out": "public/art/values/misalignment.webp",
+      "subject": "A sage-green retro computer terminal with an angry red face on its screen and a keyboard, a dark cable running from it to a small red diamond warning sign with an exclamation mark on a stand."
+    },
+    "kantian-deontology": {
+      "out": "public/art/values/kantian-deontology.webp",
+      "subject": "A brass telescope on a wooden tripod pointing up to the right, a few small gold sparkle stars above it, and an open book with cream pages and a green ribbon lying in front of the tripod."
+    },
+    "conservatism": {
+      "out": "public/art/values/conservatism.webp",
+      "subject": "A small classical building in deep green with a triangular pediment roof, a row of columns and stone steps, and beside it a brass mantel clock."
+    },
+    "lockean-rights": {
+      "out": "public/art/values/lockean-rights.webp",
+      "subject": "A deep green heraldic shield standing upright, a small wooden picket fence section behind it, a closed red book lying in front, and a gold key resting on the book."
+    },
+    "marxism": {
+      "out": "public/art/values/marxism.webp",
+      "subject": "Three interlocking gears, green, terracotta and gold, standing upright on a low terracotta workbench, with a wrench and a screwdriver lying on the bench."
+    },
+    "deep-ecology": {
+      "out": "public/art/values/deep-ecology.webp",
+      "subject": "A cube-shaped cutaway block of earth showing brown soil layers and roots on its sides, on top a broad green tree with a twisting trunk, grass, small plants and a little pond."
+    },
+    "environmental-ethics": {
+      "out": "public/art/values/environmental-ethics.webp",
+      "subject": "A square cutaway patch of land with a small blue stream running through it, rounded grey stones, tall reeds and grasses, a young sapling, and a small wooden birdhouse on a post."
+    },
+    "taoism": {
+      "out": "public/art/values/taoism.webp",
+      "subject": "A few tall green bamboo stalks with leaves, a round stone disc carved with a yin-yang symbol resting on two smooth tan stones, and a shallow terracotta bowl of water in front."
+    },
+    "buddhism": {
+      "out": "public/art/values/buddhism.webp",
+      "subject": "A gold eight-spoked dharma wheel standing on a grey rock, and beside it a pink lotus flower in bloom rising from green lily pads on a small dark green pond."
+    },
+    "christianity": {
+      "out": "public/art/values/christianity.webp",
+      "subject": "A small white chapel with a red tiled roof, a cross on its gable, an arched green door and a round window, and beside it a lit white candle in a brass holder."
+    },
+    "islam": {
+      "out": "public/art/values/islam.webp",
+      "subject": "A brass lantern with a domed top and star-shaped glowing amber windows, standing on a deep green prayer rug with a cream border and tasselled ends."
+    },
+    "anthropic-constitution": {
+      "out": "public/art/values/anthropic-constitution.webp",
+      "subject": "A cream parchment document with neat green lines of text, a red wax seal with a ribbon near the bottom, and a white feather quill resting at its top corner."
+    },
+    "openai-model-spec": {
+      "out": "public/art/values/openai-model-spec.webp",
+      "subject": "A brown clipboard with a metal clip holding a cream sheet: a checklist of four boxes, three ticked and one empty, each with a green line beside it, and a yellow pencil leaning against it."
+    },
+    "character-plant": {
+      "out": "public/art/research/character-plant.webp",
+      "subject": "An orange flower in bloom on a slender green stem with several green leaves, growing in a terracotta pot."
+    },
+    "character-side-effects": {
+      "out": "public/art/research/character-side-effects.webp",
+      "subject": "A yellow flower on a twisting green stem with small purple thorns, growing in a terracotta pot, a pair of dark green pruning shears cutting one side branch, and the cut sprig falling beside the pot."
+    },
+    "valuearena-review": {
+      "out": "public/art/research/valuearena-review.webp",
+      "ref_file": "refs/contribute-review.webp",
+      "subject": "Five reviewers seated on wooden stools around a round deep green table, seen from above at three-quarter view: each in a hooded cloak of green, terracotta or brown, reading and marking printed review sheets with checklists that lie spread across the table, one raising a pencil, one holding a sheet up, one resting a chin on a hand in thought. Friendly, simple faces."
+    }
+  },
+  "instruction": "Redraw the first reference image (pixel art) as described: keep the same objects, the same arrangement and the same viewpoint, but render it in the style of the second reference image.",
+  "style_ref": "care-ethics",
+  "new_instruction": "Draw the subject described below as a new picture, in the style of the reference image."
+}
