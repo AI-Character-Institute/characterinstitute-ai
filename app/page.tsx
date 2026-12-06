@@ -184,7 +184,7 @@ export default function Home() {
                   <span className="person-name">{a.name}</span>
                 </div>
               )}
-              <span className="person-role">{a.role ?? "Affiliate"}</span>
+              <span className="person-role person-aff">{a.role ?? "Affiliate"}</span>
             </li>
           ))}
         </ScrollRow>
