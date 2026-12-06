@@ -58,7 +58,20 @@ export function ValuesLibrary({ chapters, groups, equalShare }: { chapters: Chap
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     if (site) ro.observe(site);
-    return () => ro.disconnect();
+    // Chapter heights depend on these measures, so a link that arrives with a hash (from the
+    // home page, say) is scrolled again once they are in place. Otherwise the jump made on
+    // arrival, against the unmeasured heights, overshoots as the chapters settle.
+    measure();
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (id) document.getElementById(id)?.scrollIntoView({ block: "start" });
+      });
+    });
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   // In chapters, the active constitution is the last one whose top has passed a reading line.
