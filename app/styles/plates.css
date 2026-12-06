@@ -106,14 +106,8 @@ a.tile:focus-visible .glyph-key {
     grid-template-columns: repeat(7, 1fr);
   }
 
-  .case-empty:nth-last-child(-n + 2) {
-    display: none;
-  }
-
   /* Names in the right-hand columns open leftward, so none leaves the page. */
-  .case li:nth-child(7n) .tile-label,
-  .case li:nth-child(7n - 1) .tile-label,
-  .case li:nth-child(7n - 2) .tile-label {
+  .case li.opens-left .tile-label {
     left: auto;
     right: 0;
   }

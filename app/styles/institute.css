@@ -6133,3 +6133,29 @@ body:has(main.home) {
   color: var(--ink-3);
   font-size: 0.6875rem;
 }
+
+/* The feature tile takes the top-left corner of the case, two columns by two rows. */
+.case .case-feature {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.case .case-feature .tile,
+.case .case-feature .glyph-block {
+  height: 100%;
+}
+
+.case .case-feature .glyph-block img {
+  padding: 7%;
+}
+
+.case .case-feature .tile-label {
+  font-size: 0.8125rem;
+}
+
+/* With the feature at four times the size, the six-column case is already a full rectangle. */
+@media (max-width: 39.99rem) {
+  .case .case-empty {
+    display: none;
+  }
+}
