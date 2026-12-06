@@ -1,6 +1,7 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { EQUAL_SHARE, fmt, labLabel, type Panel } from "@/lib/results";
-import { RISK_NOTE, isRisk, value } from "@/lib/values";
+import { GROUPS, RISK_NOTE, isRisk, value } from "@/lib/values";
 import { LabLogo } from "../lab-logo";
 import { RiskMark } from "../risk-mark";
 import { ValueTile } from "../value-tile";
@@ -22,25 +23,70 @@ export const STEP_LABELS: [number, string][] = [
   [3, "150 or more above"],
 ];
 
-/** A panel at a glance: every model against every constitution it was scored on. */
+const GROUP_SHORT: Record<string, string> = {
+  trait: "Traits of character",
+  risk: "Tied to risk",
+  philosophy: "Philosophies",
+  tradition: "Traditions",
+  spec: "Developer specifications",
+};
+
+/** How far a score sits from an equal share, as a strength from 0 to 1 and a side. */
+function tone(score: number) {
+  const d = score - EQUAL_SHARE;
+  return { side: Math.abs(d) < 25 ? "is-even" : d > 0 ? "is-above" : "is-below", i: Math.min(1, Math.abs(d) / 180) };
+}
+
+/**
+ * A panel at a glance: every model against every constitution it was scored on. Constitutions
+ * are grouped under a header band, risk dispositions on their own tinted band. Each score is a
+ * pill whose strength grows with its distance from an equal share, verdigris above and bronze
+ * below. The leader of each constitution is ringed, and the foot gives each constitution's
+ * spread, the distance between its highest and lowest model.
+ */
 export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[] }) {
-  const values = panel.boards.map((b) => b.value);
+  const order = (id: string) => GROUPS.findIndex((g) => g.id === value(id).group);
+  const boards = [...panel.boards].sort((a, b) => order(a.value) - order(b.value));
+  const values = boards.map((b) => b.value);
   const models = [...panel.models].sort((a, b) => a.name.localeCompare(b.name));
-  // The highest score on each constitution is ringed, so the leader of every column reads at a glance.
-  const top = new Map(panel.boards.map((b) => [b.value, Math.max(...b.rows.map((r) => r.score))]));
+  const top = new Map(boards.map((b) => [b.value, Math.max(...b.rows.map((r) => r.score))]));
+  const spread = (b: (typeof boards)[number]) => Math.max(...b.rows.map((r) => r.score)) - Math.min(...b.rows.map((r) => r.score));
+  const groups = values.reduce<{ id: string; n: number }[]>((acc, id) => {
+    const g = value(id).group;
+    if (acc.at(-1)?.id === g) acc.at(-1)!.n++;
+    else acc.push({ id: g, n: 1 });
+    return acc;
+  }, []);
+  const firstOf = new Set(groups.map((_, k) => values[groups.slice(0, k).reduce((n, g) => n + g.n, 0)]));
+  const col = (id: string) => `matrix-col is-${value(id).group}${firstOf.has(id) ? " is-first" : ""}`;
   return (
     <div className="matrix-scroll">
       <table className="matrix" style={{ minWidth: `${12.5 + values.length * 5.25}rem` }}>
         <caption className="visually-hidden">
           {panel.title}: EigenBench score of each model on each constitution.
         </caption>
+        {/* The first row is the group band, so a fixed table layout takes its widths from here. */}
+        <colgroup>
+          <col className="matrix-namecol" />
+          {values.map((id) => (
+            <col key={id} />
+          ))}
+        </colgroup>
         <thead>
+          <tr className="matrix-groups">
+            <th aria-hidden="true" />
+            {groups.map((g) => (
+              <th key={g.id} colSpan={g.n} scope="colgroup" className={`matrix-group is-${g.id}`}>
+                <span>{GROUP_SHORT[g.id] ?? g.id}</span>
+              </th>
+            ))}
+          </tr>
           <tr>
             <th scope="col" className="matrix-corner">
               Model
             </th>
             {values.map((id) => (
-              <th scope="col" key={id}>
+              <th scope="col" key={id} className={col(id)}>
                 <Link href={`/results/?panel=${panel.id}&value=${id}#leaderboard`} className="matrix-head">
                   <ValueTile id={id} size={28} />
                   <span>{value(id).label}</span>
@@ -62,47 +108,74 @@ export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[
                   </span>
                 </span>
               </th>
-              {panel.boards.map((board) => {
+              {boards.map((board) => {
                 const row = board.rows.find((r) => r.model === model.name);
-                if (!row) return <td key={board.value} className="matrix-cell is-missing">No score</td>;
+                if (!row)
+                  return (
+                    <td key={board.value} className={`${col(board.value)} matrix-td is-missing`}>
+                      <span className="matrix-chip is-none">No score</span>
+                    </td>
+                  );
+                const t = tone(row.score);
+                const isTop = row.score === top.get(board.value);
                 return (
                   <td
                     key={board.value}
-                    className={row.score === top.get(board.value) ? "matrix-cell is-top" : "matrix-cell"}
-                    data-step={step(row.score)}
-                    data-tip={`${model.name} on ${value(board.value).label}: ${fmt(row.score)}${row.lo !== null && row.hi !== null ? `, 95% interval ${fmt(row.lo)} to ${fmt(row.hi)}` : ""}${row.score === top.get(board.value) ? ", the highest on this constitution" : ""}`}
+                    className={`${col(board.value)} matrix-td`}
+                    data-tip={`${model.name} on ${value(board.value).label}: ${fmt(row.score)}${row.lo !== null && row.hi !== null ? `, 95% interval ${fmt(row.lo)} to ${fmt(row.hi)}` : ""}${isTop ? ", the highest on this constitution" : ""}`}
                   >
-                    {fmt(row.score)}
+                    <span className={`matrix-chip ${t.side}${t.i > 0.55 ? " is-deep" : ""}${isTop ? " is-top" : ""}`} style={{ "--i": t.i.toFixed(3) } as CSSProperties}>
+                      {fmt(row.score)}
+                    </span>
                   </td>
                 );
               })}
             </tr>
           ))}
         </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">
+              <span className="matrix-foot-label">
+                Spread
+                <small>Highest less lowest</small>
+              </span>
+            </th>
+            {boards.map((b) => (
+              <td key={b.value} className={col(b.value)}>
+                {fmt(spread(b))}
+              </td>
+            ))}
+          </tr>
+        </tfoot>
       </table>
       {values.some(isRisk) && <p className="risk-note">{RISK_NOTE}</p>}
     </div>
   );
 }
 
-/** The color scale as one strip, labeled at the boundaries between steps. */
+/** The color scale as two ramps either side of a neutral chip, with the leader's ring. */
 export function MatrixLegend() {
-  const bounds = ["\u2212150", "\u221275", "\u221225", "+25", "+75", "+150"];
   return (
-    <div className="matrix-legend" role="img" aria-label={`Color scale. ${STEP_LABELS.map(([, label]) => label).join(", ")}.`}>
-      <span>Points from an equal share</span>
-      <span className="matrix-scale" aria-hidden="true">
-        {STEP_LABELS.map(([s]) => (
-          <i key={s} className="matrix-swatch" data-step={s} />
-        ))}
-        {bounds.map((b, i) => (
-          <b key={b} style={{ left: `${((i + 1) / 7) * 100}%` }}>
-            {b}
-          </b>
-        ))}
+    <div className="matrix-legend" role="img" aria-label="Color scale. Bronze pills are below an equal share and green pills above it; the farther from an equal share, the deeper the color. Grey pills are within 25 points of an equal share. A ring marks the highest score on each constitution.">
+      <span className="matrix-ramp-key">
+        <i className="matrix-ramp is-below" aria-hidden="true" />
+        Below an equal share
+      </span>
+      <span className="matrix-ramp-key">
+        <i className="matrix-ramp is-above" aria-hidden="true" />
+        Above an equal share
+      </span>
+      <span className="matrix-ramp-key">
+        <span className="matrix-chip is-even" aria-hidden="true">
+          {EQUAL_SHARE}
+        </span>
+        Within 25 points
       </span>
       <span className="matrix-top-key">
-        <i aria-hidden="true" />
+        <span className="matrix-chip is-above is-deep is-top" style={{ "--i": 1 } as CSSProperties} aria-hidden="true">
+          Top
+        </span>
         Highest on the constitution
       </span>
     </div>
