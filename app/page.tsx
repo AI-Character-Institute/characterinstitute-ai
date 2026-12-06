@@ -22,6 +22,11 @@ const PASSAGES: [string, number][] = [
   ["lockean-rights", 0],
 ];
 
+/** The home row: co-founders in this order, then everyone else by name. */
+const FOUNDER_ORDER = ["lionel-levine", "sergei-smirnov", "jinzhou-wu", "avani-gupta"];
+const FOUNDERS = FOUNDER_ORDER.map((slug) => TEAM.find((p) => p.slug === slug)!).filter(Boolean);
+const BY_NAME = [...AFFILIATES].sort((a, b) => a.name.localeCompare(b.name));
+
 export default function Home() {
   const info = Object.fromEntries(VALUES.filter((v) => boardsFor(v.id).length > 0).map((v) => [v.id, { label: v.label, summary: v.summary, way: v.way, risk: v.group === "risk" }]));
   const panel = PANELS.findLast((p) => p.status === "final") ?? PANELS[PANELS.length - 1];
@@ -156,16 +161,16 @@ export default function Home() {
       <section className="band wrap" aria-labelledby="team">
         <h2 id="team">Team</h2>
         <ScrollRow label="Team" className="people is-compact is-rows">
-          {TEAM.map((person) => (
+          {FOUNDERS.map((person) => (
             <li key={person.slug}>
               <Ext href={person.href} className="person-link">
                 <Portrait person={person} />
                 <span className="person-name">{person.name}</span>
               </Ext>
-              <span className="person-role">{person.affiliation}</span>
+              <span className="person-role">{person.role}</span>
             </li>
           ))}
-          {AFFILIATES.map((a) => (
+          {BY_NAME.map((a) => (
             <li key={a.slug}>
               {a.href ? (
                 <Ext href={a.href} className="person-link">
