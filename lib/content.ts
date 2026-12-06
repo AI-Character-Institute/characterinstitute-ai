@@ -269,7 +269,7 @@ export type Affiliate = { slug: string; name: string; role?: string; href?: stri
 export const AFFILIATES: Affiliate[] = [
   { slug: "anand-shanker", name: "Anand Shanker", role: "SPAR Fellow, undergraduate at Purdue University", way: "blush" },
   { slug: "ananya-sutradhar", name: "Ananya Sutradhar", role: "MATS Fellow, former Anthropic Fellow", way: "blush" },
-  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Affiliate, student researcher @ LAISR Lab, Cornell, SPAR Fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon" },
+  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Affiliate, student researcher @LAISR Lab, Cornell, SPAR Fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon" },
   { slug: "jash-vira", name: "Jash Vira", role: "Master's at Cornell University", href: "https://jashvira.com", way: "sky" },
   { slug: "jasmine-li", name: "Jasmine Li", role: "Research Affiliate at SaferAI", way: "shell" },
   { slug: "jonathn-chang", name: "Jonathn Chang", role: "MATS Scholar, PhD at Cornell University", way: "straw" },
