@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { WhyMark } from "@/components/why-mark";
 import { Case } from "@/components/case";
 import { Matrix, MatrixLegend } from "@/components/charts/matrix";
@@ -22,7 +23,7 @@ const PASSAGES: [string, number][] = [
   ["lockean-rights", 0],
 ];
 
-/** The home row: co-founders in this order, then everyone else by name. */
+/** The home rows read left to right: co-founders in this order, then everyone else by name. */
 const FOUNDER_ORDER = ["lionel-levine", "sergei-smirnov", "jinzhou-wu", "avani-gupta"];
 const FOUNDERS = FOUNDER_ORDER.map((slug) => TEAM.find((p) => p.slug === slug)!).filter(Boolean);
 const BY_NAME = [...AFFILIATES].sort((a, b) => a.name.localeCompare(b.name));
@@ -160,7 +161,7 @@ export default function Home() {
 
       <section className="band wrap" aria-labelledby="team">
         <h2 id="team">Team</h2>
-        <ScrollRow label="Team" className="people is-compact is-rows">
+        <ScrollRow label="Team" className="people is-compact is-rows" style={{ "--cols": Math.ceil((FOUNDERS.length + BY_NAME.length) / 2) } as CSSProperties}>
           {FOUNDERS.map((person) => (
             <li key={person.slug}>
               <Ext href={person.href} className="person-link">
@@ -168,6 +169,7 @@ export default function Home() {
                 <span className="person-name">{person.name}</span>
               </Ext>
               <span className="person-role">{person.role}</span>
+              <span className="person-role person-aff">{person.affiliation}</span>
             </li>
           ))}
           {BY_NAME.map((a) => (

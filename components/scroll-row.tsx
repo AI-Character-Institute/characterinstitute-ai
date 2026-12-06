@@ -1,12 +1,22 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 
 /**
  * A row that scrolls sideways when it holds more than fits, with arrows beside its heading.
  * The arrows only appear when there is somewhere to go.
  */
-export function ScrollRow({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
+export function ScrollRow({
+  label,
+  className,
+  style,
+  children,
+}: {
+  label: string;
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+}) {
   const track = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: true });
 
@@ -44,7 +54,7 @@ export function ScrollRow({ label, className, children }: { label: string; class
           </button>
         </div>
       )}
-      <ul className={className} ref={track} aria-label={label} tabIndex={0}>
+      <ul className={className} style={style} ref={track} aria-label={label} tabIndex={0}>
         {children}
       </ul>
     </div>

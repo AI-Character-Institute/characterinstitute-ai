@@ -3663,11 +3663,12 @@ img.glyph-art {
   }
 }
 
+/* Two rows that read left to right: --cols, set by the page, is half the people rounded up. */
 .people.is-rows {
-  grid-template-columns: none;
+  --col: calc((100% - var(--s-4)) / 2.35);
+  grid-template-columns: repeat(var(--cols, 6), var(--col));
   grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - var(--s-4)) / 2.35);
+  grid-auto-flow: row;
   gap: var(--s-6) var(--s-4);
   margin: 0;
   padding: 0 0 var(--s-2);
@@ -3685,6 +3686,11 @@ img.glyph-art {
   scroll-snap-align: start;
 }
 
+.people .person-aff {
+  margin-top: 0.15rem;
+  color: var(--ink-3);
+}
+
 .people.is-rows:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -3692,14 +3698,14 @@ img.glyph-art {
 
 @media (min-width: 48rem) {
   .people.is-rows {
-    grid-auto-columns: calc((100% - 3 * var(--s-5)) / 4.35);
+    --col: calc((100% - 3 * var(--s-5)) / 4.35);
     column-gap: var(--s-5);
   }
 }
 
 @media (min-width: 72rem) {
   .people.is-rows {
-    grid-auto-columns: calc((100% - 4 * var(--s-5)) / 5.35);
+    --col: calc((100% - 4 * var(--s-5)) / 5.35);
   }
 }
 
