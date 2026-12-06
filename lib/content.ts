@@ -127,9 +127,10 @@ export const TEAM: Person[] = [
     name: "Sergei Smirnov",
     role: "Co-founder",
     affiliation: "PhD student, University of Helsinki",
-    href: "https://www.linkedin.com/in/seriozh1/",
+    href: "https://sergeismirnov.com",
     bio: "PhD student at the University of Helsinki working on the evaluation of AI values, with five years of industry experience in machine learning. He built CivAI's AI Values demo and is a graduate of MARS, SPAR and ARENA.",
     links: [
+      { label: "Website", href: "https://sergeismirnov.com" },
       { label: "LinkedIn", href: "https://linkedin.com/in/seriozh1" },
       { label: "GitHub", href: "https://github.com/seriozh1" },
       { label: "X", href: "https://x.com/seriozh1" },
