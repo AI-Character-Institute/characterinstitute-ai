@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { EQUAL_SHARE, fmt, labLabel, type Panel } from "@/lib/results";
+import { EQUAL_SHARE, fmt, labLabel, signed, type Panel } from "@/lib/results";
 import { GROUPS, RISK_NOTE, isRisk, value } from "@/lib/values";
 import { LabLogo } from "../lab-logo";
 import { RiskMark } from "../risk-mark";
@@ -127,6 +127,17 @@ export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[
                     <span className={`matrix-chip ${t.side}${t.i > 0.55 ? " is-deep" : ""}${isTop ? " is-top" : ""}`} style={{ "--i": t.i.toFixed(3) } as CSSProperties}>
                       {fmt(row.score)}
                     </span>
+                    <TipCard
+                      model={model.name}
+                      lab={model.lab}
+                      valueId={board.value}
+                      score={row.score}
+                      lo={row.lo}
+                      hi={row.hi}
+                      rank={[...board.rows].sort((x, y) => y.score - x.score).findIndex((r) => r.model === model.name) + 1}
+                      of={board.rows.length}
+                      domain={domainOf(board)}
+                    />
                   </td>
                 );
               })}
@@ -151,6 +162,65 @@ export function Matrix({ panel, highlight }: { panel: Panel; highlight?: string[
       </table>
       {values.some(isRisk) && <p className="risk-note">{RISK_NOTE}</p>}
     </div>
+  );
+}
+
+/** The span every interval on a constitution falls within, padded, with an equal share always inside. */
+function domainOf(board: Panel["boards"][number]): [number, number] {
+  const lo = Math.min(EQUAL_SHARE, ...board.rows.map((r) => r.lo ?? r.score));
+  const hi = Math.max(EQUAL_SHARE, ...board.rows.map((r) => r.hi ?? r.score));
+  return [lo - 20, hi + 20];
+}
+
+const ordinal = (n: number) => `${n}${["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]}`;
+
+/**
+ * The card shown on hover or focus. It is printed hidden inside the cell, and public/enhance.js
+ * copies it into the tooltip; without scripts the cell still has its plain data-tip text.
+ */
+function TipCard({ model, lab, valueId, score, lo, hi, rank, of, domain }: { model: string; lab: string; valueId: string; score: number; lo: number | null; hi: number | null; rank: number; of: number; domain: [number, number] }) {
+  const [d0, d1] = domain;
+  const at = (n: number) => `${(((n - d0) / (d1 - d0)) * 100).toFixed(2)}%`;
+  const t = tone(score);
+  const risk = isRisk(valueId);
+  return (
+    <span className="tip-rich" hidden>
+      <span className="tip-head">
+        <LabLogo lab={lab} size={20} />
+        <span>
+          <b>{model}</b>
+          <small>{labLabel(lab)}</small>
+        </span>
+      </span>
+      <span className="tip-value">
+        <ValueTile id={valueId} size={22} />
+        {value(valueId).label}
+        {risk && <span className="tip-risk">Risk</span>}
+      </span>
+      <span className="tip-score">
+        <strong>{fmt(score)}</strong>
+        <span className={`tip-delta ${t.side}`}>{t.side === "is-even" ? "About an equal share" : `${signed(score - EQUAL_SHARE)} from an equal share`}</span>
+      </span>
+      {lo !== null && hi !== null && (
+        <span className="tip-ci">
+          <span className="tip-ci-track">
+            <i className="tip-ci-ref" style={{ left: at(EQUAL_SHARE) }} />
+            <i className={`tip-ci-band ${score >= EQUAL_SHARE ? "is-above" : "is-below"}`} style={{ left: at(lo), width: `${(((hi - lo) / (d1 - d0)) * 100).toFixed(2)}%` }} />
+            <i className="tip-ci-dot" style={{ left: at(score) }} />
+          </span>
+          <span className="tip-ci-labels">
+            <span>95% interval</span>
+            <span>
+              {fmt(lo)} to {fmt(hi)}
+            </span>
+          </span>
+        </span>
+      )}
+      <span className="tip-rank">
+        {rank === 1 ? <b>Highest of {of} models</b> : `${ordinal(rank)} of ${of} models`}
+        {risk && rank === 1 && <small>A higher score means more of this risk</small>}
+      </span>
+    </span>
   );
 }
 

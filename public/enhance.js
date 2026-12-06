@@ -4,7 +4,15 @@
   var tip = document.getElementById("tip");
   if (!tip) return;
   function show(el) {
-    tip.textContent = el.getAttribute("data-tip");
+    // A mark may carry a fuller card, printed hidden inside it; otherwise the plain text is shown.
+    var rich = el.querySelector(".tip-rich");
+    if (rich) {
+      tip.innerHTML = rich.innerHTML;
+      tip.classList.add("is-rich");
+    } else {
+      tip.textContent = el.getAttribute("data-tip");
+      tip.classList.remove("is-rich");
+    }
     tip.hidden = false;
     var r = el.getBoundingClientRect();
     var w = tip.offsetWidth;

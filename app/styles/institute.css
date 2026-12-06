@@ -5973,3 +5973,163 @@ body:has(main.home) {
     opacity: 1;
   }
 }
+
+/* The heatmap's hover card: a small sheet rather than a black label. Model, constitution, the
+   score and how far it sits from an equal share, the interval drawn as in the leaderboard, and
+   the rank. */
+#tip.is-rich {
+  display: grid;
+  gap: 0.6rem;
+  width: 16.5rem;
+  max-width: 16.5rem;
+  padding: 0.85rem 0.95rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  box-shadow: 0 10px 28px -12px rgb(24 26 24 / 0.28), 0 2px 6px -2px rgb(24 26 24 / 0.12);
+}
+
+#tip.is-rich[hidden] {
+  display: none;
+}
+
+#tip .tip-head,
+#tip .tip-value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#tip .tip-head > span {
+  display: grid;
+}
+
+#tip .tip-head b {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+#tip .tip-head small {
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
+
+#tip .tip-value {
+  padding-top: 0.55rem;
+  border-top: 1px solid color-mix(in oklab, var(--rule) 70%, transparent);
+  color: var(--ink-2);
+}
+
+#tip .tip-value .value-tile {
+  flex: none;
+}
+
+#tip .tip-risk {
+  margin-left: auto;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid color-mix(in oklab, var(--bronze) 45%, transparent);
+  border-radius: 999px;
+  color: color-mix(in oklab, var(--bronze) 75%, var(--ink));
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+#tip .tip-score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+#tip .tip-score strong {
+  font: 400 1.75rem/1 var(--font-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+#tip .tip-delta {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+#tip .tip-delta.is-above {
+  color: var(--accent);
+}
+
+#tip .tip-delta.is-below {
+  color: color-mix(in oklab, var(--bronze) 80%, var(--ink));
+}
+
+#tip .tip-delta.is-even {
+  color: var(--ink-3);
+}
+
+#tip .tip-ci {
+  display: grid;
+  gap: 0.3rem;
+}
+
+#tip .tip-ci-track {
+  position: relative;
+  height: 12px;
+}
+
+#tip .tip-ci-track i {
+  position: absolute;
+  top: 50%;
+}
+
+#tip .tip-ci-ref {
+  top: 0 !important;
+  bottom: 0;
+  border-left: 1px dashed var(--accent);
+}
+
+#tip .tip-ci-band {
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+#tip .tip-ci-band.is-below {
+  background: var(--bronze-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bronze) 35%, transparent);
+}
+
+#tip .tip-ci-dot {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--sheet);
+}
+
+#tip .tip-ci-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#tip .tip-rank {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid color-mix(in oklab, var(--rule) 70%, transparent);
+  color: var(--ink-2);
+  font-size: 0.75rem;
+}
+
+#tip .tip-rank b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+#tip .tip-rank small {
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
