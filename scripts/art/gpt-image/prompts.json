@@ -115,11 +115,13 @@
     },
     "anthropic-constitution": {
       "out": "public/art/values/anthropic-constitution.webp",
-      "subject": "A cream parchment document with neat green lines of text, a red wax seal with a ribbon near the bottom, and a white feather quill resting at its top corner."
+      "subject": "Anthropic's constitution, recognisable at a glance by the Claude spark. Only two objects. The centrepiece, large and in front, is a chunky sculpted Claude spark in terracotta orange (#d97757): an organic, hand-drawn starburst of about eleven rays radiating from a small solid centre, each ray a slim tapered spoke that is wider at the centre and narrows to a soft rounded point, the rays of uneven lengths and slightly uneven angles so the shape feels drawn by hand rather than a regular asterisk. Behind it, a single upright cream parchment page with neat deep-green lines of text and a small terracotta wax seal at its lower corner. No desk, no tray, no pen, no book, no ink pot.",
+      "ref": false
     },
     "openai-model-spec": {
       "out": "public/art/values/openai-model-spec.webp",
-      "subject": "A brown clipboard with a metal clip holding a cream sheet: a checklist of four boxes, three ticked and one empty, each with a green line beside it, and a yellow pencil leaning against it."
+      "subject": "OpenAI's model spec, recognisable at a glance by the OpenAI logo. A large, chunky, sculpted OpenAI blossom stands upright as the centrepiece: the hexagonal knot of six identical interlocking rounded loops woven into a flower-like rosette with a hexagonal hole in the middle, in ink black (#182020) with lighter grey cel highlights. Behind it, a brown clipboard with a metal clip holding a cream checklist of four boxes, three ticked with green and one empty, and a yellow pencil leaning against the clipboard.",
+      "ref": false
     },
     "character-plant": {
       "out": "public/art/research/character-plant.webp",

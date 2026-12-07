@@ -64,6 +64,8 @@ def generate(pid):
     res = json.loads(resp.read_text())
     req.unlink()
     resp.unlink()
+    if "choices" not in res:
+        sys.exit(f"{pid}: no image returned: {json.dumps(res.get('error', res))[:500]}")
     msg = res["choices"][0]["message"]
     url = msg["images"][0]["image_url"]["url"]
     raw = Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGBA")
