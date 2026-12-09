@@ -6303,6 +6303,28 @@ body:has(main.home) {
   color: var(--ink);
 }
 
+.member-work {
+  padding-bottom: var(--s-8);
+}
+
+.member-work h2 {
+  font-size: var(--text-h3);
+}
+
+/* On a wide screen the heading sits under the portrait and the list under the bio. */
+@media (min-width: 48rem) {
+  .member-work {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+
+  .member-work .shelf {
+    margin-top: 0;
+  }
+}
+
 .member-nav {
   display: flex;
   justify-content: space-between;

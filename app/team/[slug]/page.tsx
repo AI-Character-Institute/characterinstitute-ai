@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LinkIcon } from "@/components/link-icon";
 import { Portrait } from "@/components/portrait";
-import { AFFILIATES, TEAM, linkLabel } from "@/lib/content";
+import { WorkList, workBy } from "@/components/work-list";
+import { AFFILIATES, TEAM, WORK, linkLabel } from "@/lib/content";
 import { COLORWAYS } from "@/lib/glyphs";
 import { hasPhoto } from "@/lib/photos";
 
@@ -44,6 +45,7 @@ export default async function Member({ params }: Params) {
   const m = MEMBERS[i];
   const prev = MEMBERS[(i - 1 + MEMBERS.length) % MEMBERS.length];
   const next = MEMBERS[(i + 1) % MEMBERS.length];
+  const work = workBy(m.slug, WORK);
 
   return (
     <main className="member">
@@ -75,6 +77,12 @@ export default async function Member({ params }: Params) {
           )}
         </div>
       </div>
+      {work.length > 0 && (
+        <section className="wrap member-work" aria-labelledby="h-work">
+          <h2 id="h-work">Work</h2>
+          <WorkList work={work} />
+        </section>
+      )}
       <nav className="wrap member-nav" aria-label="More of the team">
         <Link href={`/team/${prev.slug}/`}>
           <span aria-hidden="true">&larr;</span> {prev.name}

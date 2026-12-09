@@ -1,20 +1,7 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { Ext } from "@/components/ext";
-import { COLORWAYS } from "@/lib/glyphs";
-import { AFFILIATES, SOURCES, TEAM, WORK } from "@/lib/content";
-
-/** Team members among a publication's authors, by name, so their names open their pages. */
-const MEMBER: Record<string, string> = Object.fromEntries([...TEAM, ...AFFILIATES].map((p) => [p.name, p.slug]));
-MEMBER["Lionel Levine's lab"] = "lionel-levine";
-
-/** Team members among the authors, with the tint behind their small portrait. */
-const WEB_PEOPLE: Record<string, { slug: string; ground: string }> = Object.fromEntries(
-  Object.entries(MEMBER).map(([name, slug]) => {
-    const p = [...TEAM, ...AFFILIATES].find((x) => x.slug === slug)!;
-    return [name, { slug, ground: COLORWAYS[p.way].ground }];
-  }),
-);
+import { WorkList } from "@/components/work-list";
+import { SOURCES, WORK } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -74,33 +61,7 @@ export default function Research() {
 
         <section id="prior-work" aria-labelledby="h-prior-work">
           <h2 id="h-prior-work">Prior work</h2>
-          <ol className="shelf">
-            {WORK.map((w) => (
-              <li key={w.title} className="shelf-item">
-                {w.venue && <p className="shelf-venue">{w.venue.join(", ")}</p>}
-                <h3 className="shelf-title">
-                  <Ext href={w.href}>{w.title}</Ext>
-                </h3>
-                <p className="shelf-summary">{w.summary}</p>
-                <p className="shelf-by">
-                  {w.by.filter((t) => WEB_PEOPLE[t]).map((t) => (
-                    <a key={t} href={`/team/${WEB_PEOPLE[t].slug}/`} className="shelf-face" style={{ "--ground": WEB_PEOPLE[t].ground } as CSSProperties} title={t}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/team/${WEB_PEOPLE[t].slug}.webp`} alt={t} width={40} height={40} loading="lazy" decoding="async" />
-                    </a>
-                  ))}
-                  <span className="shelf-names">{w.by.join(", ")}</span>
-                </p>
-                <p className="shelf-links">
-                  {w.links.map((l) => (
-                    <Ext key={l.label} href={l.href}>
-                      {l.label}
-                    </Ext>
-                  ))}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <WorkList work={WORK} />
         </section>
       </div>
     </main>
