@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Ext } from "@/components/ext";
-import { ScrollRow } from "@/components/scroll-row";
 import { COLORWAYS } from "@/lib/glyphs";
 import { AFFILIATES, SOURCES, TEAM, WORK } from "@/lib/content";
 
@@ -20,18 +19,6 @@ const WEB_PEOPLE: Record<string, { slug: string; ground: string }> = Object.from
 export const metadata: Metadata = {
   title: "Research",
   description: "The research behind the AI Character Institute's measurements, and the prior work it builds on.",
-};
-
-/** Each piece of prior work has a toon picture on a tint of its own, set like the tiles of the case. */
-const TINTS = ["--p-sky", "--p-celadon", "--p-straw", "--p-shell", "--p-blush"];
-const WORK_ART: Record<string, string> = {
-  EigenBench: "model-conversation-values",
-  "Side effects of character training": "character-side-effects",
-  "AI Values demo": "ai-values-demo",
-  "Agentic misalignment evaluation": "agentic-misalignment",
-  "Pluralistic preference alignment via sortition-weighted RLHF": "sortition-rlhf",
-  "AI Deception: Risks, Dynamics, and Controls": "ai-deception",
-  "Concept distillation": "concept-distillation",
 };
 
 /** The work the scores rest on, each with its ValueArena illustration. */
@@ -87,13 +74,9 @@ export default function Research() {
 
         <section id="prior-work" aria-labelledby="h-prior-work">
           <h2 id="h-prior-work">Prior work</h2>
-          <ScrollRow label="Prior work" className="shelf">
-            {WORK.map((w, i) => (
+          <ol className="shelf">
+            {WORK.map((w) => (
               <li key={w.title} className="shelf-item">
-                <a className="shelf-tile" href={w.href} rel="noopener" style={{ "--ground": `var(${TINTS[i % TINTS.length]})` } as CSSProperties} tabIndex={-1} aria-hidden="true">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/art/research/${WORK_ART[w.title]}.webp`} alt="" width={512} height={512} loading="lazy" decoding="async" />
-                </a>
                 {w.venue && <p className="shelf-venue">{w.venue.join(", ")}</p>}
                 <h3 className="shelf-title">
                   <Ext href={w.href}>{w.title}</Ext>
@@ -117,7 +100,7 @@ export default function Research() {
                 </p>
               </li>
             ))}
-          </ScrollRow>
+          </ol>
         </section>
       </div>
     </main>
