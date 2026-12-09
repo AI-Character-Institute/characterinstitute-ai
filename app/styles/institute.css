@@ -6284,23 +6284,12 @@ body:has(main.home) {
   transform: rotate(-4deg) scale(1.04);
 }
 
-.member-showcase-label {
-  font: 400 1rem var(--font-serif);
-}
-
-.member-showcase:hover .member-showcase-label {
-  color: var(--ink);
-}
-
 @media (max-width: 47.99rem) {
   .member-showcase {
     top: -4.5rem;
     width: 6rem;
   }
 
-  .member-showcase-label {
-    display: none;
-  }
 }
 
 .member-grid {

@@ -59,12 +59,11 @@ export default async function Member({ params }: Params) {
       </div>
       {m.showcase && (
         <div className="wrap member-showcase-wrap">
-          <Link href={`/values/#${m.value}`} className="member-showcase" style={{ "--ground": COLORWAYS[value(m.value).way].ground } as CSSProperties}>
+          <Link href={`/values/#${m.value}`} className="member-showcase" aria-label={value(m.value).label} title={value(m.value).label} style={{ "--ground": COLORWAYS[value(m.value).way].ground } as CSSProperties}>
             <span className="member-showcase-disc">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/art/values/${m.value}.webp`} alt="" width={512} height={512} decoding="async" />
             </span>
-            <span className="member-showcase-label">{value(m.value).label}</span>
           </Link>
         </div>
       )}
