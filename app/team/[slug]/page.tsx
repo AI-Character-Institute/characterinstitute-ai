@@ -29,6 +29,25 @@ const MEMBERS = [
     })),
 ];
 
+/** A bio with its [text](url) links made into links. */
+function Bio({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        return link ? (
+          <a key={i} href={link[2]} rel="noopener">
+            {link[1]}
+          </a>
+        ) : (
+          part
+        );
+      })}
+    </>
+  );
+}
+
 export function generateStaticParams() {
   return MEMBERS.map((m) => ({ slug: m.slug }));
 }
@@ -71,7 +90,7 @@ export default async function Member({ params }: Params) {
         <div className="member-text">
           <h1 className="member-name">{m.name}</h1>
           <p className="member-role">{m.role}</p>
-          <p className="member-bio">{m.bio ?? m.line}</p>
+          <p className="member-bio">{m.bio ? <Bio text={m.bio} /> : m.line}</p>
           {m.links.length > 0 && (
             <p className="member-icons">
               {m.links.map((link) => (
