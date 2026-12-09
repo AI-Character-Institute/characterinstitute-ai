@@ -3731,7 +3731,7 @@ img.glyph-art {
   box-shadow: 0 0 0 1px var(--ink-3);
 }
 
-/* Research behind the scores: four small pieces in a row, quiet titles. */
+/* Research foundations: four small pieces in a row, quiet titles. */
 @media (min-width: 64rem) {
   .research-cards[data-count="4"] {
     grid-template-columns: repeat(4, minmax(0, 1fr));

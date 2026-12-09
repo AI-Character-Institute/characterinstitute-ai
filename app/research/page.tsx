@@ -44,7 +44,7 @@ export default function Research() {
 
       <div className="research wrap">
         <section id="papers" aria-labelledby="h-papers">
-          <h2 id="h-papers">Research behind the scores</h2>
+          <h2 id="h-papers">Research foundations</h2>
           <ul className="research-cards" data-count={FEATURED.length}>
             {FEATURED.map((f) => (
               <li key={f.title}>
