@@ -4,7 +4,7 @@ import { Carousel, type Slide } from "@/components/carousel";
 import { LinkIcon } from "@/components/link-icon";
 import { Portrait } from "@/components/portrait";
 import { TheoryOfChange } from "@/components/theory-of-change";
-import { AFFILIATES, CONTACT_EMAIL, ORG, TEAM, linkLabel } from "@/lib/content";
+import { AFFILIATES, CONTACT_EMAIL, ORG, TEAM, affiliateLinks } from "@/lib/content";
 import { hasPhoto } from "@/lib/photos";
 
 export const metadata: Metadata = {
@@ -139,11 +139,13 @@ export default function About() {
               </Link>
               <p className="person-role">Research affiliate</p>
               {a.role && <p className="person-bio">{a.role}</p>}
-              {a.href && (
+              {affiliateLinks(a).length > 0 && (
                 <p className="person-icons">
-                  <a className="person-icon" href={a.href} rel="noopener" aria-label={`${a.name} on ${linkLabel(a.href)}`} title={linkLabel(a.href)}>
-                    <LinkIcon label={linkLabel(a.href)} />
-                  </a>
+                  {affiliateLinks(a).map((link) => (
+                    <a key={link.label} className="person-icon" href={link.href} rel="noopener" aria-label={`${a.name} on ${link.label}`} title={link.label}>
+                      <LinkIcon label={link.label} />
+                    </a>
+                  ))}
                 </p>
               )}
             </li>

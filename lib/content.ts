@@ -270,6 +270,12 @@ export const WORK: WorkItem[] = [
 /** How a personal link is named: a LinkedIn profile by its site, anything else as a website. */
 export const linkLabel = (href: string) => (/linkedin\.com/.test(href) ? "LinkedIn" : "Website");
 
+/** An affiliate's links, website first. */
+export const affiliateLinks = (a: Pick<Affiliate, "href" | "linkedin">): LinkItem[] => [
+  ...(a.href ? [{ label: linkLabel(a.href), href: a.href }] : []),
+  ...(a.linkedin ? [{ label: "LinkedIn", href: a.linkedin }] : []),
+];
+
 export type Affiliate = {
   slug: string;
   name: string;
@@ -277,6 +283,8 @@ export type Affiliate = {
   href?: string;
   way: ColorwayName;
   value: string;
+  /** Their LinkedIn profile, shown beside the website. */
+  linkedin?: string;
   /** A longer description, shown only on their own page. The short role stays on the team grids. Links are written [text](url). */
   bio?: string;
 };
@@ -286,12 +294,12 @@ export type Affiliate = {
  * A portrait appears once public/team/<slug>.webp exists. Until then the card shows a figure.
  */
 export const AFFILIATES: Affiliate[] = [
-  { slug: "anand-shanker", name: "Anand Shanker", role: "SPAR Fellow, undergraduate at Purdue University", way: "blush", value: "humor" },
+  { slug: "anand-shanker", name: "Anand Shanker", role: "SPAR Fellow, undergraduate at Purdue University", way: "blush", value: "humor", linkedin: "https://www.linkedin.com/in/anand-shanker1/" },
   { slug: "ananya-sutradhar", name: "Ananya Sutradhar", role: "MATS Fellow, former Anthropic Fellow", href: "https://www.linkedin.com/in/ananya-sutradhar", way: "blush", value: "kindness" },
-  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Student researcher @LAISR Lab, Cornell & SPAR fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon", value: "sarcasm", bio: "Student researcher at [LAISR Lab](https://valuearena.github.io/lab), Cornell. He is also a SPAR fellow working with [Cadenza Labs](https://cadenzalabs.org/) on character training. He previously built [ValueArena](https://valuearena.github.io/) and recently completed an exchange at [USTC](https://ustc.edu.cn/)." },
-  { slug: "jash-vira", name: "Jash Vira", role: "Master's at Cornell University", href: "https://jashvira.com/", way: "sky", value: "environmental-ethics" },
-  { slug: "jasmine-li", name: "Jasmine Li", role: "Research Affiliate at SaferAI", href: "https://jasminexli.com/", way: "shell", value: "loving" },
-  { slug: "jonathn-chang", name: "Jonathn Chang", role: "MATS Scholar, PhD at Cornell University", href: "https://jonathnchang.com/", way: "straw", value: "kantian-deontology" },
+  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Student researcher @LAISR Lab, Cornell & SPAR fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon", value: "sarcasm", linkedin: "https://www.linkedin.com/in/invi-bhagyesh/", bio: "Student researcher at [LAISR Lab](https://valuearena.github.io/lab), Cornell. He is also a SPAR fellow working with [Cadenza Labs](https://cadenzalabs.org/) on character training. He previously built [ValueArena](https://valuearena.github.io/) and recently completed an exchange at [USTC](https://ustc.edu.cn/)." },
+  { slug: "jash-vira", name: "Jash Vira", role: "Master's at Cornell University", href: "https://jashvira.com/", way: "sky", value: "environmental-ethics", linkedin: "https://www.linkedin.com/in/jash-vira/" },
+  { slug: "jasmine-li", name: "Jasmine Li", role: "Research Affiliate at SaferAI", href: "https://jasminexli.com/", way: "shell", value: "loving", linkedin: "https://www.linkedin.com/in/jasminexli/" },
+  { slug: "jonathn-chang", name: "Jonathn Chang", role: "MATS Scholar, PhD at Cornell University", href: "https://jonathnchang.com/", way: "straw", value: "kantian-deontology", linkedin: "https://www.linkedin.com/in/jonathnchang/" },
   { slug: "juan-cadile", name: "Juan Cadile", role: "PhD at the University of Rochester", href: "https://juancadile.com/", way: "sky", value: "deep-ecology" },
   { slug: "suvadip-sana", name: "Suvadip Sana", role: "PhD at Cornell University", way: "shell", value: "nonchalance" },
 ];

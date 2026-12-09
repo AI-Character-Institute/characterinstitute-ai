@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { LinkIcon } from "@/components/link-icon";
 import { Portrait } from "@/components/portrait";
 import { WorkList, workBy } from "@/components/work-list";
-import { AFFILIATES, TEAM, WORK, linkLabel } from "@/lib/content";
+import { AFFILIATES, TEAM, WORK, affiliateLinks } from "@/lib/content";
 import { COLORWAYS } from "@/lib/glyphs";
 import { hasPhoto } from "@/lib/photos";
 import { value } from "@/lib/values";
@@ -25,7 +25,7 @@ const MEMBERS = [
       role: "Research affiliate",
       line: a.role,
       bio: a.bio,
-      links: a.href ? [{ label: linkLabel(a.href), href: a.href }] : [],
+      links: affiliateLinks(a),
     })),
 ];
 
