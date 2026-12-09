@@ -14,7 +14,7 @@ type Params = { params: Promise<{ slug: string }> };
 
 /** Everyone on the team, co-founders first, each with what their page shows. */
 const MEMBERS = [
-  ...TEAM.map((p) => ({ slug: p.slug, name: p.name, way: p.way, value: p.value, showcase: false as boolean | undefined, role: p.role, line: p.affiliation, bio: p.bio, links: p.links })),
+  ...TEAM.map((p) => ({ slug: p.slug, name: p.name, way: p.way, value: p.value, role: p.role, line: p.affiliation, bio: p.bio, links: p.links })),
   ...[...AFFILIATES]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((a) => ({
@@ -22,7 +22,6 @@ const MEMBERS = [
       name: a.name,
       way: a.way,
       value: a.value,
-      showcase: a.showcase,
       role: "Research affiliate",
       line: a.role,
       bio: undefined,
@@ -51,22 +50,15 @@ export default async function Member({ params }: Params) {
 
   return (
     <main className="member">
-      <div className="member-banner" style={{ "--ground": COLORWAYS[m.way].ground } as CSSProperties} aria-hidden="true">
-        {!m.showcase && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={`/art/values/${m.value}.webp`} alt="" width={512} height={512} decoding="async" />
-        )}
+      <div className="member-banner" style={{ "--ground": COLORWAYS[m.way].ground } as CSSProperties} aria-hidden="true" />
+      <div className="wrap member-showcase-wrap">
+        <Link href={`/values/#${m.value}`} className="member-showcase" aria-label={value(m.value).label} title={value(m.value).label} style={{ "--ground": COLORWAYS[value(m.value).way].ground } as CSSProperties}>
+          <span className="member-showcase-disc">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/art/values/${m.value}.webp`} alt="" width={512} height={512} decoding="async" />
+          </span>
+        </Link>
       </div>
-      {m.showcase && (
-        <div className="wrap member-showcase-wrap">
-          <Link href={`/values/#${m.value}`} className="member-showcase" aria-label={value(m.value).label} title={value(m.value).label} style={{ "--ground": COLORWAYS[value(m.value).way].ground } as CSSProperties}>
-            <span className="member-showcase-disc">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/art/values/${m.value}.webp`} alt="" width={512} height={512} decoding="async" />
-            </span>
-          </Link>
-        </div>
-      )}
       <div className="wrap member-grid">
         <aside className="member-side">
           <div className="member-photo">

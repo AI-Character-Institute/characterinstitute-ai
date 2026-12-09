@@ -104,7 +104,7 @@ export type Person = {
   links: LinkItem[];
   /** The pigment behind the portrait. */
   way: ColorwayName;
-  /** The constitution whose picture sits in the banner of their page. Each person has a different one. */
+  /** The constitution whose picture sits on the disc at the head of their page. Each person has a different one. */
   value: string;
 };
 
@@ -277,8 +277,6 @@ export type Affiliate = {
   href?: string;
   way: ColorwayName;
   value: string;
-  /** Show the banner's picture large, on a disc of its own tint, instead of small in the corner. */
-  showcase?: boolean;
 };
 
 /**
@@ -288,7 +286,7 @@ export type Affiliate = {
 export const AFFILIATES: Affiliate[] = [
   { slug: "anand-shanker", name: "Anand Shanker", role: "SPAR Fellow, undergraduate at Purdue University", way: "blush", value: "humor" },
   { slug: "ananya-sutradhar", name: "Ananya Sutradhar", role: "MATS Fellow, former Anthropic Fellow", href: "https://www.linkedin.com/in/ananya-sutradhar", way: "blush", value: "kindness" },
-  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Student researcher @LAISR Lab, Cornell & SPAR fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon", value: "sarcasm", showcase: true },
+  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Student researcher @LAISR Lab, Cornell & SPAR fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon", value: "sarcasm" },
   { slug: "jash-vira", name: "Jash Vira", role: "Master's at Cornell University", href: "https://jashvira.com/", way: "sky", value: "environmental-ethics" },
   { slug: "jasmine-li", name: "Jasmine Li", role: "Research Affiliate at SaferAI", href: "https://jasminexli.com/", way: "shell", value: "loving" },
   { slug: "jonathn-chang", name: "Jonathn Chang", role: "MATS Scholar, PhD at Cornell University", href: "https://jonathnchang.com/", way: "straw", value: "kantian-deontology" },
