@@ -39,7 +39,7 @@ export const SOURCES = {
   constitution: "https://www.anthropic.com/news/claude-new-constitution",
   forethought: "https://www.forethought.org/research/the-importance-of-ai-character",
   eigenbench: "https://arxiv.org/abs/2509.01938",
-  sideEffects: "https://lionellevine.github.io/side-effects-of-character-training.pdf",
+  sideEffects: "https://icml.cc/virtual/2026/75634",
   airisk: "https://arxiv.org/abs/2505.14633",
 };
 
