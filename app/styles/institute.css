@@ -6238,12 +6238,12 @@ body:has(main.home) {
 .member-showcase {
   position: absolute;
   z-index: 2;
-  top: clamp(-7.5rem, -9vw, -5.5rem);
+  top: clamp(-6rem, -7vw, -4.5rem);
   right: var(--gutter);
   display: grid;
   justify-items: center;
   gap: var(--s-2);
-  width: clamp(11rem, 17vw, 15.5rem);
+  width: clamp(8rem, 12vw, 10.5rem);
   text-decoration: none;
   color: var(--ink-2);
 }
@@ -6285,7 +6285,7 @@ body:has(main.home) {
 }
 
 .member-showcase-label {
-  font: 400 1.125rem var(--font-serif);
+  font: 400 1rem var(--font-serif);
 }
 
 .member-showcase:hover .member-showcase-label {
@@ -6294,8 +6294,8 @@ body:has(main.home) {
 
 @media (max-width: 47.99rem) {
   .member-showcase {
-    top: -5.25rem;
-    width: 7.5rem;
+    top: -4.5rem;
+    width: 6rem;
   }
 
   .member-showcase-label {
