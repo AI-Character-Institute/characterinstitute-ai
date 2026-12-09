@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Ext } from "@/components/ext";
+import { LinkIcon } from "@/components/link-icon";
 import { Portrait } from "@/components/portrait";
 import { AFFILIATES, TEAM, linkLabel } from "@/lib/content";
+import { COLORWAYS } from "@/lib/glyphs";
 import { hasPhoto } from "@/lib/photos";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -17,7 +19,7 @@ const MEMBERS = [
       slug: a.slug,
       name: a.name,
       way: a.way,
-      role: "Affiliate",
+      role: "Research affiliate",
       line: a.role,
       bio: undefined,
       links: a.href ? [{ label: linkLabel(a.href), href: a.href }] : [],
@@ -31,7 +33,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const m = MEMBERS.find((x) => x.slug === slug);
-  return m ? { title: m.name, description: `${m.name}, ${m.role.toLowerCase()} of the AI Character Institute.` } : {};
+  return m ? { title: m.name, description: `${m.name}, ${m.role.toLowerCase()} at the AI Character Institute.` } : {};
 }
 
 export default async function Member({ params }: Params) {
@@ -43,38 +45,40 @@ export default async function Member({ params }: Params) {
   const next = MEMBERS[(i + 1) % MEMBERS.length];
 
   return (
-    <main>
-      <section className="wrap member">
-        <p className="crumb">
-          <Link href="/about/#team">Team</Link>
-        </p>
-        <div className="member-body">
-          <Portrait person={m} photo={hasPhoto(m.slug)} />
-          <div className="member-text">
-            <h1 className="member-name">{m.name}</h1>
-            <p className="member-role">{m.role}</p>
-            {m.line && <p className="member-line">{m.line}</p>}
-            {m.bio && <p className="member-bio">{m.bio}</p>}
-            {m.links.length > 0 && (
-              <p className="person-links">
-                {m.links.map((link) => (
-                  <Ext key={link.label} href={link.href}>
-                    {link.label}
-                  </Ext>
-                ))}
-              </p>
-            )}
+    <main className="member">
+      <div className="member-banner" style={{ "--ground": COLORWAYS[m.way].ground } as CSSProperties} aria-hidden="true" />
+      <div className="wrap member-grid">
+        <aside className="member-side">
+          <div className="member-photo">
+            <Portrait person={m} photo={hasPhoto(m.slug)} />
           </div>
+          <Link href="/about/#team" className="button member-back">
+            Back to team
+          </Link>
+        </aside>
+        <div className="member-text">
+          <h1 className="member-name">{m.name}</h1>
+          <p className="member-role">{m.role}</p>
+          <p className="member-bio">{m.bio ?? m.line}</p>
+          {m.links.length > 0 && (
+            <p className="member-icons">
+              {m.links.map((link) => (
+                <a key={link.label} href={link.href} rel="noopener" aria-label={`${m.name} on ${link.label}`} title={link.label}>
+                  <LinkIcon label={link.label} />
+                </a>
+              ))}
+            </p>
+          )}
         </div>
-        <nav className="member-nav" aria-label="More of the team">
-          <Link href={`/team/${prev.slug}/`}>
-            <span aria-hidden="true">&larr;</span> {prev.name}
-          </Link>
-          <Link href={`/team/${next.slug}/`}>
-            {next.name} <span aria-hidden="true">&rarr;</span>
-          </Link>
-        </nav>
-      </section>
+      </div>
+      <nav className="wrap member-nav" aria-label="More of the team">
+        <Link href={`/team/${prev.slug}/`}>
+          <span aria-hidden="true">&larr;</span> {prev.name}
+        </Link>
+        <Link href={`/team/${next.slug}/`}>
+          {next.name} <span aria-hidden="true">&rarr;</span>
+        </Link>
+      </nav>
     </main>
   );
 }

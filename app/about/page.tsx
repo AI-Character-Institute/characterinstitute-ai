@@ -137,7 +137,7 @@ export default function About() {
                 <Portrait person={a} photo={hasPhoto(a.slug)} />
                 <h3 className="person-name">{a.name}</h3>
               </Link>
-              <p className="person-role">Affiliate</p>
+              <p className="person-role">Research affiliate</p>
               {a.role && <p className="person-bio">{a.role}</p>}
               {a.href && (
                 <p className="person-links">

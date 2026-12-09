@@ -177,7 +177,7 @@ export default function Home() {
                 <Portrait person={a} photo={hasPhoto(a.slug)} />
                 <span className="person-name">{a.name}</span>
               </Link>
-              <span className="person-role person-aff">{a.role ?? "Affiliate"}</span>
+              <span className="person-role person-aff">{a.role ?? "Research affiliate"}</span>
             </li>
           ))}
         </ScrollRow>
