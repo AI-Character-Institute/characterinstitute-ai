@@ -277,6 +277,8 @@ export type Affiliate = {
   href?: string;
   way: ColorwayName;
   value: string;
+  /** A longer description, shown only on their own page. The short role stays on the team grids. */
+  bio?: string;
 };
 
 /**
@@ -286,7 +288,7 @@ export type Affiliate = {
 export const AFFILIATES: Affiliate[] = [
   { slug: "anand-shanker", name: "Anand Shanker", role: "SPAR Fellow, undergraduate at Purdue University", way: "blush", value: "humor" },
   { slug: "ananya-sutradhar", name: "Ananya Sutradhar", role: "MATS Fellow, former Anthropic Fellow", href: "https://www.linkedin.com/in/ananya-sutradhar", way: "blush", value: "kindness" },
-  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Student researcher @LAISR Lab, Cornell & SPAR fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon", value: "sarcasm" },
+  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Student researcher @LAISR Lab, Cornell & SPAR fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon", value: "sarcasm", bio: "Student researcher at LAISR Lab, Cornell. He is also a SPAR fellow working with Cadenza Labs on character training. He previously built ValueArena and recently completed an exchange at USTC." },
   { slug: "jash-vira", name: "Jash Vira", role: "Master's at Cornell University", href: "https://jashvira.com/", way: "sky", value: "environmental-ethics" },
   { slug: "jasmine-li", name: "Jasmine Li", role: "Research Affiliate at SaferAI", href: "https://jasminexli.com/", way: "shell", value: "loving" },
   { slug: "jonathn-chang", name: "Jonathn Chang", role: "MATS Scholar, PhD at Cornell University", href: "https://jonathnchang.com/", way: "straw", value: "kantian-deontology" },

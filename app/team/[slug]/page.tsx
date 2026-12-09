@@ -24,7 +24,7 @@ const MEMBERS = [
       value: a.value,
       role: "Research affiliate",
       line: a.role,
-      bio: undefined,
+      bio: a.bio,
       links: a.href ? [{ label: linkLabel(a.href), href: a.href }] : [],
     })),
 ];
