@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ext } from "@/components/ext";
+import { PriorWeb, type WebPerson } from "@/components/prior-web";
+import { COLORWAYS } from "@/lib/glyphs";
+import { hasPhoto } from "@/lib/photos";
 import { AFFILIATES, SOURCES, TEAM, WORK } from "@/lib/content";
 
 /** Team members among a publication's authors, by name, so their names open their pages. */
 const MEMBER: Record<string, string> = Object.fromEntries([...TEAM, ...AFFILIATES].map((p) => [p.name, p.slug]));
+MEMBER["Lionel Levine's lab"] = "lionel-levine";
+
+/** The same people as nodes of the web: their page, their tint and their portrait. */
+const WEB_PEOPLE: Record<string, WebPerson> = Object.fromEntries(
+  Object.entries(MEMBER).map(([name, slug]) => {
+    const p = [...TEAM, ...AFFILIATES].find((x) => x.slug === slug)!;
+    return [name, { name, slug, ground: COLORWAYS[p.way].ground, photo: hasPhoto(slug) }];
+  }),
+);
 
 export const metadata: Metadata = {
   title: "Research",
@@ -64,6 +76,7 @@ export default function Research() {
 
         <section id="prior-work" aria-labelledby="h-prior-work">
           <h2 id="h-prior-work">Prior work</h2>
+          <PriorWeb work={WORK} people={WEB_PEOPLE} />
           <ol className="pubs">
             {WORK.map((w) => (
               <li key={w.title} className="pub">

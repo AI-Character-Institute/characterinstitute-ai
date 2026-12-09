@@ -6328,3 +6328,197 @@ body:has(main.home) {
   margin-top: var(--s-3);
   font-size: var(--text-small);
 }
+
+/* Prior work as a spider web: publications at the ends of the spokes, the team nearer the
+   centre, a thread from each author to their work. Silk in rule, ties in ink, the chosen work
+   in accent with its keyline out of register. The list below stands in on narrow screens. */
+.prior-web {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .prior-web {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: var(--s-6);
+    align-items: center;
+    margin-top: var(--s-5);
+  }
+
+  .prior-web + .pubs {
+    display: none;
+  }
+}
+
+.web {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.web-silk line,
+.web-silk path {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.web-ties path {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.25;
+  opacity: 0.35;
+  transition: opacity 0.2s, stroke 0.2s;
+}
+
+.web-ties path.is-lit {
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 1;
+}
+
+.web-core {
+  fill: var(--ink);
+}
+
+.web-core-key {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+.web-work {
+  cursor: pointer;
+  outline: none;
+}
+
+.web-hit {
+  fill: transparent;
+}
+
+.web-dot {
+  fill: var(--ink);
+  transition: fill 0.2s;
+}
+
+.web-work.is-lit .web-dot,
+.web-work.is-sel .web-dot {
+  fill: var(--accent);
+}
+
+.web-dot-key {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+.web-label {
+  font: 400 25px/1 var(--font-serif);
+  fill: var(--ink-2);
+  transition: fill 0.2s;
+}
+
+.web-work.is-lit .web-label,
+.web-work.is-sel .web-label {
+  fill: var(--ink);
+}
+
+.web-work:focus-visible .web-hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.web-person {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.web-face {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+
+.web-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.web-person.is-lit .web-ring {
+  opacity: 1;
+}
+
+.web-name {
+  font: 400 19px var(--font-sans);
+  fill: var(--ink-3);
+}
+
+.web-person.is-lit .web-name,
+.web-person:hover .web-name {
+  fill: var(--ink);
+}
+
+.web-person:focus-visible circle:first-of-type {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.web-panel {
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--rule);
+}
+
+.web-venue {
+  font-size: var(--text-small);
+  font-style: italic;
+  color: var(--accent-deep);
+}
+
+.web-title {
+  margin-top: var(--s-2);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.web-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.web-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.web-by {
+  margin-top: var(--s-3);
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
+
+.web-by a {
+  color: var(--ink);
+}
+
+.web-summary {
+  margin-top: var(--s-3);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+.web-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+  font-size: var(--text-small);
+}
+
+.web-hint {
+  margin-top: var(--s-6);
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+}
