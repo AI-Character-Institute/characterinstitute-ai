@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Carousel, type Slide } from "@/components/carousel";
-import { Ext } from "@/components/ext";
+import { LinkIcon } from "@/components/link-icon";
 import { Portrait } from "@/components/portrait";
 import { TheoryOfChange } from "@/components/theory-of-change";
 import { AFFILIATES, CONTACT_EMAIL, ORG, TEAM, linkLabel } from "@/lib/content";
@@ -122,11 +122,11 @@ export default function About() {
               </Link>
               <p className="person-role">{person.role}</p>
               <p className="person-bio">{person.bio}</p>
-              <p className="person-links">
+              <p className="person-icons">
                 {person.links.map((link) => (
-                  <Ext key={link.label} href={link.href}>
-                    {link.label}
-                  </Ext>
+                  <a key={link.label} className="person-icon" href={link.href} rel="noopener" aria-label={`${person.name} on ${link.label}`} title={link.label}>
+                    <LinkIcon label={link.label} />
+                  </a>
                 ))}
               </p>
             </li>
@@ -140,8 +140,10 @@ export default function About() {
               <p className="person-role">Research affiliate</p>
               {a.role && <p className="person-bio">{a.role}</p>}
               {a.href && (
-                <p className="person-links">
-                  <Ext href={a.href}>{linkLabel(a.href)}</Ext>
+                <p className="person-icons">
+                  <a className="person-icon" href={a.href} rel="noopener" aria-label={`${a.name} on ${linkLabel(a.href)}`} title={linkLabel(a.href)}>
+                    <LinkIcon label={linkLabel(a.href)} />
+                  </a>
                 </p>
               )}
             </li>

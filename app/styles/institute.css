@@ -6499,3 +6499,27 @@ body:has(main.home) {
   margin-top: var(--s-3);
   font-size: var(--text-small);
 }
+
+/* A person's links as icons, on the About page as on their own page. */
+.person-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+}
+
+.person-icon {
+  display: inline-grid;
+  place-items: center;
+  color: var(--accent);
+  transition: color var(--t-fast);
+}
+
+.person-icon:hover {
+  color: var(--ink);
+}
+
+.person-icon svg {
+  width: 18px;
+  height: 18px;
+}
