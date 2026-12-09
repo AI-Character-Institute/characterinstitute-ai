@@ -6197,11 +6197,34 @@ body:has(main.home) {
    the framed portrait overlapping it with the way back beneath, and beside it the name, the role
    in the accent serif, the bio and the links as icons. */
 .member-banner {
+  position: relative;
+  overflow: hidden;
   height: clamp(10rem, 22vw, 16rem);
   margin-top: -72px;
   background-color: var(--ground);
   background-image: radial-gradient(color-mix(in oklab, var(--ink) 22%, transparent) 1.1px, transparent 1.5px);
   background-size: 14px 14px;
+}
+
+/* Each person's own constitution picture, large at the right of the banner. */
+.member-banner img {
+  position: absolute;
+  right: max(var(--gutter), calc((100% - var(--page)) / 2));
+  bottom: -6%;
+  height: calc(100% - 64px);
+  width: auto;
+  pointer-events: none;
+}
+
+@media (max-width: 47.99rem) {
+  .member-banner img {
+    height: 106%;
+  }
+}
+
+/* The keyline comes into register over the portrait, as it does on the team grids. */
+.member-photo:hover .portrait-key {
+  transform: none;
 }
 
 .member-grid {

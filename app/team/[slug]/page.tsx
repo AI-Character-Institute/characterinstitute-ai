@@ -12,13 +12,14 @@ type Params = { params: Promise<{ slug: string }> };
 
 /** Everyone on the team, co-founders first, each with what their page shows. */
 const MEMBERS = [
-  ...TEAM.map((p) => ({ slug: p.slug, name: p.name, way: p.way, role: p.role, line: p.affiliation, bio: p.bio, links: p.links })),
+  ...TEAM.map((p) => ({ slug: p.slug, name: p.name, way: p.way, value: p.value, role: p.role, line: p.affiliation, bio: p.bio, links: p.links })),
   ...[...AFFILIATES]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((a) => ({
       slug: a.slug,
       name: a.name,
       way: a.way,
+      value: a.value,
       role: "Research affiliate",
       line: a.role,
       bio: undefined,
@@ -46,7 +47,10 @@ export default async function Member({ params }: Params) {
 
   return (
     <main className="member">
-      <div className="member-banner" style={{ "--ground": COLORWAYS[m.way].ground } as CSSProperties} aria-hidden="true" />
+      <div className="member-banner" style={{ "--ground": COLORWAYS[m.way].ground } as CSSProperties} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/art/values/${m.value}.webp`} alt="" width={512} height={512} decoding="async" />
+      </div>
       <div className="wrap member-grid">
         <aside className="member-side">
           <div className="member-photo">
