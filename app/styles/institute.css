@@ -6227,6 +6227,82 @@ body:has(main.home) {
   transform: none;
 }
 
+/* A showcased picture: large, on a disc of its constitution's own tint with the keyline out of
+   register, hanging from the banner into the empty space beside the bio. It links to the
+   constitution. On narrower screens it sits small in the banner like the others. */
+.member-showcase-wrap {
+  position: relative;
+  height: 0;
+}
+
+.member-showcase {
+  position: absolute;
+  z-index: 2;
+  top: clamp(-7.5rem, -9vw, -5.5rem);
+  right: var(--gutter);
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  width: clamp(11rem, 17vw, 15.5rem);
+  text-decoration: none;
+  color: var(--ink-2);
+}
+
+.member-showcase-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ground);
+  box-shadow: 0 0 0 6px var(--paper);
+}
+
+.member-showcase-disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--key-weight, 1.5px) solid var(--ink);
+  border-radius: 50%;
+  transform: translate(4%, -4%);
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.member-showcase:hover .member-showcase-disc::after {
+  transform: none;
+}
+
+.member-showcase-disc img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.member-showcase:hover .member-showcase-disc img {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.member-showcase-label {
+  font: 400 1.125rem var(--font-serif);
+}
+
+.member-showcase:hover .member-showcase-label {
+  color: var(--ink);
+}
+
+@media (max-width: 47.99rem) {
+  .member-showcase {
+    top: -5.25rem;
+    width: 7.5rem;
+  }
+
+  .member-showcase-label {
+    display: none;
+  }
+}
+
 .member-grid {
   display: grid;
   align-items: start;

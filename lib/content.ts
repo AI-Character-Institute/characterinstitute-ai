@@ -270,7 +270,16 @@ export const WORK: WorkItem[] = [
 /** How a personal link is named: a LinkedIn profile by its site, anything else as a website. */
 export const linkLabel = (href: string) => (/linkedin\.com/.test(href) ? "LinkedIn" : "Website");
 
-export type Affiliate = { slug: string; name: string; role?: string; href?: string; way: ColorwayName; value: string };
+export type Affiliate = {
+  slug: string;
+  name: string;
+  role?: string;
+  href?: string;
+  way: ColorwayName;
+  value: string;
+  /** Show the banner's picture large, on a disc of its own tint, instead of small in the corner. */
+  showcase?: boolean;
+};
 
 /**
  * People who work with the Institute without being on the core team, in alphabetical order.
@@ -279,7 +288,7 @@ export type Affiliate = { slug: string; name: string; role?: string; href?: stri
 export const AFFILIATES: Affiliate[] = [
   { slug: "anand-shanker", name: "Anand Shanker", role: "SPAR Fellow, undergraduate at Purdue University", way: "blush", value: "humor" },
   { slug: "ananya-sutradhar", name: "Ananya Sutradhar", role: "MATS Fellow, former Anthropic Fellow", href: "https://www.linkedin.com/in/ananya-sutradhar", way: "blush", value: "kindness" },
-  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Student researcher @LAISR Lab, Cornell & SPAR fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon", value: "sarcasm" },
+  { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Student researcher @LAISR Lab, Cornell & SPAR fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon", value: "sarcasm", showcase: true },
   { slug: "jash-vira", name: "Jash Vira", role: "Master's at Cornell University", href: "https://jashvira.com/", way: "sky", value: "environmental-ethics" },
   { slug: "jasmine-li", name: "Jasmine Li", role: "Research Affiliate at SaferAI", href: "https://jasminexli.com/", way: "shell", value: "loving" },
   { slug: "jonathn-chang", name: "Jonathn Chang", role: "MATS Scholar, PhD at Cornell University", href: "https://jonathnchang.com/", way: "straw", value: "kantian-deontology" },
