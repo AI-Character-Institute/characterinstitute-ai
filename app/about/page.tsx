@@ -4,7 +4,7 @@ import { Carousel, type Slide } from "@/components/carousel";
 import { Ext } from "@/components/ext";
 import { Portrait } from "@/components/portrait";
 import { TheoryOfChange } from "@/components/theory-of-change";
-import { AFFILIATES, CONTACT_EMAIL, ORG, TEAM } from "@/lib/content";
+import { AFFILIATES, CONTACT_EMAIL, ORG, TEAM, linkLabel } from "@/lib/content";
 import { hasPhoto } from "@/lib/photos";
 
 export const metadata: Metadata = {
@@ -141,7 +141,7 @@ export default function About() {
               {a.role && <p className="person-bio">{a.role}</p>}
               {a.href && (
                 <p className="person-links">
-                  <Ext href={a.href}>Website</Ext>
+                  <Ext href={a.href}>{linkLabel(a.href)}</Ext>
                 </p>
               )}
             </li>

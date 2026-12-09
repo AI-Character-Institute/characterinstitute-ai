@@ -6265,3 +6265,66 @@ body:has(main.home) {
   text-decoration-color: var(--accent);
   text-underline-offset: 0.2em;
 }
+
+/* Prior work as a publication list, the way a research homepage lists papers: a serif title,
+   the authors, the venue, one line on what it found, and its links. Rules between, no cards. */
+.pubs {
+  list-style: none;
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  max-width: 52rem;
+}
+
+.pub {
+  padding: var(--s-5) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pub-title {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.pub-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pub-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.pub-by {
+  margin-top: var(--s-2);
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
+
+.pub-by a {
+  color: var(--ink);
+}
+
+.pub-venue {
+  margin-top: var(--s-1);
+  font-size: var(--text-small);
+  font-style: italic;
+  color: var(--accent-deep);
+}
+
+.pub-summary {
+  margin-top: var(--s-3);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  max-width: 44rem;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+  font-size: var(--text-small);
+}

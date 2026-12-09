@@ -183,7 +183,7 @@ export const WORK: WorkItem[] = [
   {
     title: "EigenBench",
     href: SOURCES.eigenbench,
-    by: ["Lionel Levine's lab", "Cornell"],
+    by: ["Jonathn Chang", "Lionel Levine's lab", "Cornell"],
     venue: ["ICLR 2026", "Oral"],
     summary:
       "Scores how faithfully each model follows a constitution by having models judge one another, with no ground-truth labels.",
@@ -196,7 +196,7 @@ export const WORK: WorkItem[] = [
   {
     title: "Side effects of character training",
     href: SOURCES.sideEffects,
-    by: ["Lionel Levine's lab", "Cornell"],
+    by: ["Bhagyesh Kumar", "Jonathn Chang", "Lionel Levine's lab", "Cornell"],
     venue: ["ICML 2026", "Pluralistic Alignment Workshop"],
     summary:
       "Shows that training a model's character on one constitution changes how it follows others.",
@@ -261,6 +261,9 @@ export const WORK: WorkItem[] = [
   },
 ];
 
+/** How a personal link is named: a LinkedIn profile by its site, anything else as a website. */
+export const linkLabel = (href: string) => (/linkedin\.com/.test(href) ? "LinkedIn" : "Website");
+
 export type Affiliate = { slug: string; name: string; role?: string; href?: string; way: ColorwayName };
 
 /**
@@ -269,11 +272,11 @@ export type Affiliate = { slug: string; name: string; role?: string; href?: stri
  */
 export const AFFILIATES: Affiliate[] = [
   { slug: "anand-shanker", name: "Anand Shanker", role: "SPAR Fellow, undergraduate at Purdue University", way: "blush" },
-  { slug: "ananya-sutradhar", name: "Ananya Sutradhar", role: "MATS Fellow, former Anthropic Fellow", way: "blush" },
+  { slug: "ananya-sutradhar", name: "Ananya Sutradhar", role: "MATS Fellow, former Anthropic Fellow", href: "https://www.linkedin.com/in/ananya-sutradhar", way: "blush" },
   { slug: "bhagyesh-kumar", name: "Bhagyesh Kumar", role: "Student researcher @LAISR Lab, Cornell & SPAR fellow", href: "https://invi-bhagyesh.github.io/", way: "celadon" },
-  { slug: "jash-vira", name: "Jash Vira", role: "Master's at Cornell University", href: "https://jashvira.com", way: "sky" },
-  { slug: "jasmine-li", name: "Jasmine Li", role: "Research Affiliate at SaferAI", way: "shell" },
-  { slug: "jonathn-chang", name: "Jonathn Chang", role: "MATS Scholar, PhD at Cornell University", way: "straw" },
-  { slug: "juan-cadile", name: "Juan Cadile", role: "PhD at the University of Rochester", way: "sky" },
+  { slug: "jash-vira", name: "Jash Vira", role: "Master's at Cornell University", href: "https://jashvira.com/", way: "sky" },
+  { slug: "jasmine-li", name: "Jasmine Li", role: "Research Affiliate at SaferAI", href: "https://jasminexli.com/", way: "shell" },
+  { slug: "jonathn-chang", name: "Jonathn Chang", role: "MATS Scholar, PhD at Cornell University", href: "https://jonathnchang.com/", way: "straw" },
+  { slug: "juan-cadile", name: "Juan Cadile", role: "PhD at the University of Rochester", href: "https://juancadile.com/", way: "sky" },
   { slug: "suvadip-sana", name: "Suvadip Sana", role: "PhD at Cornell University", way: "shell" },
 ];

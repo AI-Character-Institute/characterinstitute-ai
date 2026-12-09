@@ -1,24 +1,15 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
-import { DotArt, type DotArtName } from "@/components/dot-art";
+import Link from "next/link";
 import { Ext } from "@/components/ext";
-import { SOURCES, WORK } from "@/lib/content";
+import { AFFILIATES, SOURCES, TEAM, WORK } from "@/lib/content";
+
+/** Team members among a publication's authors, by name, so their names open their pages. */
+const MEMBER: Record<string, string> = Object.fromEntries([...TEAM, ...AFFILIATES].map((p) => [p.name, p.slug]));
 
 export const metadata: Metadata = {
   title: "Research",
   description: "The research behind the AI Character Institute's measurements, and the prior work it builds on.",
 };
-
-/** Each publication gets a printed panel: a pigment ground and a dot diagram of its idea. */
-const PANELS: [DotArtName, string][] = [
-  ["rings", "--p-sky"],
-  ["fan", "--p-celadon"],
-  ["crowd", "--p-straw"],
-  ["threats", "--p-shell"],
-  ["scatter", "--p-blush"],
-  ["wave", "--p-sky"],
-  ["bars", "--p-celadon"],
-];
 
 /** The work the scores rest on, each with its ValueArena illustration. */
 const FEATURED = [
@@ -73,31 +64,32 @@ export default function Research() {
 
         <section id="prior-work" aria-labelledby="h-prior-work">
           <h2 id="h-prior-work">Prior work</h2>
-          <ul className="cards" data-count={2}>
-            {WORK.map((w, i) => (
-              <li key={w.title} className="card" style={{ "--tone": `var(${PANELS[i % PANELS.length][1]})` } as CSSProperties}>
-                <span className="art-panel" aria-hidden="true">
-                  <DotArt name={PANELS[i % PANELS.length][0]} />
-                </span>
-                <h3>
+          <ol className="pubs">
+            {WORK.map((w) => (
+              <li key={w.title} className="pub">
+                <h3 className="pub-title">
                   <Ext href={w.href}>{w.title}</Ext>
                 </h3>
-                <p className="tags">
-                  {w.by.map((t) => (
-                    <span key={t} className="tag">
-                      {t}
-                    </span>
-                  ))}
-                  {w.venue?.map((t) => (
-                    <span key={t} className="tag is-venue">
-                      {t}
+                <p className="pub-by">
+                  {w.by.map((t, i) => (
+                    <span key={t}>
+                      {i > 0 && ", "}
+                      {MEMBER[t] ? <Link href={`/team/${MEMBER[t]}/`}>{t}</Link> : t}
                     </span>
                   ))}
                 </p>
-                <p>{w.summary}</p>
+                {w.venue && <p className="pub-venue">{w.venue.join(", ")}</p>}
+                <p className="pub-summary">{w.summary}</p>
+                <p className="pub-links">
+                  {w.links.map((l) => (
+                    <Ext key={l.label} href={l.href}>
+                      {l.label}
+                    </Ext>
+                  ))}
+                </p>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
       </div>
     </main>

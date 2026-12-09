@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Ext } from "@/components/ext";
 import { Portrait } from "@/components/portrait";
-import { AFFILIATES, TEAM } from "@/lib/content";
+import { AFFILIATES, TEAM, linkLabel } from "@/lib/content";
 import { hasPhoto } from "@/lib/photos";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -20,7 +20,7 @@ const MEMBERS = [
       role: "Affiliate",
       line: a.role,
       bio: undefined,
-      links: a.href ? [{ label: "Website", href: a.href }] : [],
+      links: a.href ? [{ label: linkLabel(a.href), href: a.href }] : [],
     })),
 ];
 
