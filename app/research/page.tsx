@@ -1,26 +1,37 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Ext } from "@/components/ext";
-import { PriorWeb, type WebPerson } from "@/components/prior-web";
+import { ScrollRow } from "@/components/scroll-row";
 import { COLORWAYS } from "@/lib/glyphs";
-import { hasPhoto } from "@/lib/photos";
 import { AFFILIATES, SOURCES, TEAM, WORK } from "@/lib/content";
 
 /** Team members among a publication's authors, by name, so their names open their pages. */
 const MEMBER: Record<string, string> = Object.fromEntries([...TEAM, ...AFFILIATES].map((p) => [p.name, p.slug]));
 MEMBER["Lionel Levine's lab"] = "lionel-levine";
 
-/** The same people as nodes of the web: their page, their tint and their portrait. */
-const WEB_PEOPLE: Record<string, WebPerson> = Object.fromEntries(
+/** Team members among the authors, with the tint behind their small portrait. */
+const WEB_PEOPLE: Record<string, { slug: string; ground: string }> = Object.fromEntries(
   Object.entries(MEMBER).map(([name, slug]) => {
     const p = [...TEAM, ...AFFILIATES].find((x) => x.slug === slug)!;
-    return [name, { name, slug, ground: COLORWAYS[p.way].ground, photo: hasPhoto(slug) }];
+    return [name, { slug, ground: COLORWAYS[p.way].ground }];
   }),
 );
 
 export const metadata: Metadata = {
   title: "Research",
   description: "The research behind the AI Character Institute's measurements, and the prior work it builds on.",
+};
+
+/** Each piece of prior work has a toon picture on a tint of its own, set like the tiles of the case. */
+const TINTS = ["--p-sky", "--p-celadon", "--p-straw", "--p-shell", "--p-blush"];
+const WORK_ART: Record<string, string> = {
+  EigenBench: "model-conversation-values",
+  "Side effects of character training": "character-side-effects",
+  "AI Values demo": "ai-values-demo",
+  "Agentic misalignment evaluation": "agentic-misalignment",
+  "Pluralistic preference alignment via sortition-weighted RLHF": "sortition-rlhf",
+  "AI Deception: Risks, Dynamics, and Controls": "ai-deception",
+  "Concept distillation": "concept-distillation",
 };
 
 /** The work the scores rest on, each with its ValueArena illustration. */
@@ -76,24 +87,28 @@ export default function Research() {
 
         <section id="prior-work" aria-labelledby="h-prior-work">
           <h2 id="h-prior-work">Prior work</h2>
-          <PriorWeb work={WORK} people={WEB_PEOPLE} />
-          <ol className="pubs">
-            {WORK.map((w) => (
-              <li key={w.title} className="pub">
-                <h3 className="pub-title">
+          <ScrollRow label="Prior work" className="shelf">
+            {WORK.map((w, i) => (
+              <li key={w.title} className="shelf-item">
+                <a className="shelf-tile" href={w.href} rel="noopener" style={{ "--ground": `var(${TINTS[i % TINTS.length]})` } as CSSProperties} tabIndex={-1} aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/art/research/${WORK_ART[w.title]}.webp`} alt="" width={512} height={512} loading="lazy" decoding="async" />
+                </a>
+                {w.venue && <p className="shelf-venue">{w.venue.join(", ")}</p>}
+                <h3 className="shelf-title">
                   <Ext href={w.href}>{w.title}</Ext>
                 </h3>
-                <p className="pub-by">
-                  {w.by.map((t, i) => (
-                    <span key={t}>
-                      {i > 0 && ", "}
-                      {MEMBER[t] ? <Link href={`/team/${MEMBER[t]}/`}>{t}</Link> : t}
-                    </span>
+                <p className="shelf-summary">{w.summary}</p>
+                <p className="shelf-by">
+                  {w.by.filter((t) => WEB_PEOPLE[t]).map((t) => (
+                    <a key={t} href={`/team/${WEB_PEOPLE[t].slug}/`} className="shelf-face" style={{ "--ground": WEB_PEOPLE[t].ground } as CSSProperties} title={t}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/team/${WEB_PEOPLE[t].slug}.webp`} alt={t} width={40} height={40} loading="lazy" decoding="async" />
+                    </a>
                   ))}
+                  <span className="shelf-names">{w.by.join(", ")}</span>
                 </p>
-                {w.venue && <p className="pub-venue">{w.venue.join(", ")}</p>}
-                <p className="pub-summary">{w.summary}</p>
-                <p className="pub-links">
+                <p className="shelf-links">
                   {w.links.map((l) => (
                     <Ext key={l.label} href={l.href}>
                       {l.label}
@@ -102,7 +117,7 @@ export default function Research() {
                 </p>
               </li>
             ))}
-          </ol>
+          </ScrollRow>
         </section>
       </div>
     </main>

@@ -6199,7 +6199,7 @@ body:has(main.home) {
 .member-banner {
   position: relative;
   overflow: hidden;
-  height: clamp(10rem, 22vw, 16rem);
+  height: clamp(9rem, 18vw, 13rem);
   margin-top: -72px;
   background-color: var(--ground);
   background-image: radial-gradient(color-mix(in oklab, var(--ink) 22%, transparent) 1.1px, transparent 1.5px);
@@ -6211,7 +6211,7 @@ body:has(main.home) {
   position: absolute;
   right: max(var(--gutter), calc((100% - var(--page)) / 2));
   bottom: -6%;
-  height: calc(100% - 64px);
+  height: calc(100% - 72px);
   width: auto;
   pointer-events: none;
 }
@@ -6235,6 +6235,8 @@ body:has(main.home) {
 }
 
 .member-side {
+  position: relative;
+  z-index: 1;
   display: grid;
   justify-items: start;
   align-content: start;
@@ -6251,7 +6253,7 @@ body:has(main.home) {
 }
 
 .member-photo {
-  width: min(100%, 18rem);
+  width: min(100%, 15rem);
   padding: 0.5rem;
   background: var(--sheet);
   border: 1px solid var(--rule);
@@ -6266,21 +6268,21 @@ body:has(main.home) {
 }
 
 .member-name {
-  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
-  line-height: 1.02;
+  font-size: clamp(2.125rem, 4.4vw, 3.25rem);
+  line-height: 1.05;
 }
 
 .member-role {
   margin-top: var(--s-2);
-  font: 400 clamp(1.5rem, 2.6vw, 2.125rem) / 1.2 var(--font-serif);
+  font: 400 clamp(1.25rem, 2vw, 1.625rem) / 1.2 var(--font-serif);
   color: var(--accent);
 }
 
 .member-bio {
-  margin-top: var(--s-6);
-  max-width: 40rem;
-  font-size: var(--text-lead);
-  line-height: 1.5;
+  margin-top: var(--s-5);
+  max-width: 38rem;
+  font-size: var(--text-body);
+  line-height: 1.6;
   color: var(--ink-2);
 }
 
@@ -6313,16 +6315,16 @@ body:has(main.home) {
 
 @media (min-width: 48rem) {
   .member-grid {
-    grid-template-columns: 18rem minmax(0, 1fr);
-    gap: var(--s-9);
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--s-8);
   }
 
   .member-side {
-    margin-top: clamp(-8rem, -14vw, -5rem);
+    margin-top: clamp(-6.5rem, -11vw, -4.5rem);
   }
 
   .member-text {
-    padding-top: var(--s-7);
+    padding-top: var(--s-6);
   }
 }
 
@@ -6339,259 +6341,141 @@ body:has(main.home) {
   text-underline-offset: 0.2em;
 }
 
-/* Prior work as a publication list, the way a research homepage lists papers: a serif title,
-   the authors, the venue, one line on what it found, and its links. Rules between, no cards. */
-.pubs {
-  list-style: none;
+/* Prior work as a shelf of pictures that scrolls sideways: each piece on its own tint, like the
+   tiles of the case, then its venue, title, one line, the team members who made it and its links.
+   No card around it. */
+.shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--s-5)) / 1.4);
+  gap: var(--s-6) var(--s-5);
   margin: var(--s-5) 0 0;
-  padding: 0;
-  border-top: 1px solid var(--rule);
-  max-width: 52rem;
+  padding: 0 0 var(--s-2);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-.pub {
-  padding: var(--s-5) 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.pub-title {
-  font-size: 1.375rem;
-  line-height: 1.25;
-}
-
-.pub-title a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.pub-title a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 0.2em;
-}
-
-.pub-by {
-  margin-top: var(--s-2);
-  font-size: var(--text-small);
-  color: var(--ink-2);
-}
-
-.pub-by a {
-  color: var(--ink);
-}
-
-.pub-venue {
-  margin-top: var(--s-1);
-  font-size: var(--text-small);
-  font-style: italic;
-  color: var(--accent-deep);
-}
-
-.pub-summary {
-  margin-top: var(--s-3);
-  font-size: var(--text-small);
-  line-height: 1.6;
-  max-width: 44rem;
-}
-
-.pub-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-4);
-  margin-top: var(--s-3);
-  font-size: var(--text-small);
-}
-
-/* Prior work as a spider web: publications at the ends of the spokes, the team nearer the
-   centre, a thread from each author to their work. Silk in rule, ties in ink, the chosen work
-   in accent with its keyline out of register. The list below stands in on narrow screens. */
-.prior-web {
+.shelf::-webkit-scrollbar {
   display: none;
 }
 
-@media (min-width: 56rem) {
-  .prior-web {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 17rem;
-    gap: var(--s-6);
-    align-items: center;
-    margin-top: var(--s-5);
-  }
+.shelf-item {
+  scroll-snap-align: start;
+}
 
-  .prior-web + .pubs {
-    display: none;
+@media (min-width: 40rem) {
+  .shelf {
+    grid-auto-columns: calc((100% - 2 * var(--s-5)) / 2.4);
   }
 }
 
-.web {
-  width: 100%;
-  height: auto;
-  overflow: visible;
+@media (min-width: 64rem) {
+  .shelf {
+    grid-auto-columns: calc((100% - 3 * var(--s-5)) / 3.35);
+  }
 }
 
-.web-silk line,
-.web-silk path {
-  fill: none;
-  stroke: var(--rule);
-  stroke-width: 1;
+.shelf-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--ground);
+  border-radius: var(--radius-inner);
 }
 
-.web-ties path {
-  fill: none;
-  stroke: var(--ink-3);
-  stroke-width: 1.25;
-  opacity: 0.35;
-  transition: opacity 0.2s, stroke 0.2s;
+.shelf-tile img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  transition: transform var(--t-slow) var(--ease);
 }
 
-.web-ties path.is-lit {
-  stroke: var(--accent);
-  stroke-width: 2;
-  opacity: 1;
+.shelf-item:hover .shelf-tile img {
+  transform: scale(1.04) translateY(-2%);
 }
 
-.web-core {
-  fill: var(--ink);
-}
-
-.web-core-key {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.25;
-}
-
-.web-work {
-  cursor: pointer;
-  outline: none;
-}
-
-.web-hit {
-  fill: transparent;
-}
-
-.web-dot {
-  fill: var(--ink);
-  transition: fill 0.2s;
-}
-
-.web-work.is-lit .web-dot,
-.web-work.is-sel .web-dot {
-  fill: var(--accent);
-}
-
-.web-dot-key {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.25;
-}
-
-.web-label {
-  font: 400 25px/1 var(--font-serif);
-  fill: var(--ink-2);
-  transition: fill 0.2s;
-}
-
-.web-work.is-lit .web-label,
-.web-work.is-sel .web-label {
-  fill: var(--ink);
-}
-
-.web-work:focus-visible .web-hit {
-  stroke: var(--accent);
-  stroke-width: 2;
-}
-
-.web-person {
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.web-face {
-  filter: grayscale(1);
-  mix-blend-mode: multiply;
-}
-
-.web-ring {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.25;
-  opacity: 0.5;
-  transition: opacity 0.2s;
-}
-
-.web-person.is-lit .web-ring {
-  opacity: 1;
-}
-
-.web-name {
-  font: 400 19px var(--font-sans);
-  fill: var(--ink-3);
-}
-
-.web-person.is-lit .web-name,
-.web-person:hover .web-name {
-  fill: var(--ink);
-}
-
-.web-person:focus-visible circle:first-of-type {
-  stroke: var(--accent);
-  stroke-width: 2;
-}
-
-.web-panel {
-  padding-left: var(--s-5);
-  border-left: 1px solid var(--rule);
-}
-
-.web-venue {
-  font-size: var(--text-small);
+.shelf-venue {
+  margin-top: var(--s-4);
+  font-size: var(--text-caption);
   font-style: italic;
   color: var(--accent-deep);
 }
 
-.web-title {
-  margin-top: var(--s-2);
-  font-size: 1.5rem;
+.shelf-title {
+  margin-top: var(--s-1);
+  font-size: 1.375rem;
   line-height: 1.2;
 }
 
-.web-title a {
+.shelf-venue + .shelf-title {
+  margin-top: var(--s-1);
+}
+
+.shelf-item > .shelf-tile + .shelf-title {
+  margin-top: var(--s-4);
+}
+
+.shelf-title a {
   color: inherit;
   text-decoration: none;
 }
 
-.web-title a:hover {
+.shelf-title a:hover {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 0.2em;
 }
 
-.web-by {
-  margin-top: var(--s-3);
+.shelf-summary {
+  margin-top: var(--s-2);
   font-size: var(--text-small);
+  line-height: 1.55;
   color: var(--ink-2);
 }
 
-.web-by a {
-  color: var(--ink);
-}
-
-.web-summary {
+.shelf-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
   margin-top: var(--s-3);
-  font-size: var(--text-small);
-  line-height: 1.6;
 }
 
-.web-links {
+.shelf-face {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ground);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.shelf-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.12);
+  mix-blend-mode: multiply;
+}
+
+.shelf-face:hover {
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+
+.shelf-names {
+  margin-left: 0.25rem;
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+}
+
+.shelf-links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-4);
   margin-top: var(--s-3);
   font-size: var(--text-small);
-}
-
-.web-hint {
-  margin-top: var(--s-6);
-  font-size: var(--text-caption);
-  color: var(--ink-3);
 }
