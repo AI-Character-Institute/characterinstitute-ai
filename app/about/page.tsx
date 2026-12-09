@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Carousel, type Slide } from "@/components/carousel";
 import { Ext } from "@/components/ext";
 import { Portrait } from "@/components/portrait";
@@ -115,8 +116,10 @@ export default function About() {
         <ul className="people is-five">
           {TEAM.map((person) => (
             <li key={person.slug}>
-              <Portrait person={person} />
-              <h3 className="person-name">{person.name}</h3>
+              <Link href={`/team/${person.slug}/`} className="person-card">
+                <Portrait person={person} />
+                <h3 className="person-name">{person.name}</h3>
+              </Link>
               <p className="person-role">{person.role}</p>
               <p className="person-bio">{person.bio}</p>
               <p className="person-links">
@@ -130,8 +133,10 @@ export default function About() {
           ))}
           {AFFILIATES.map((a) => (
             <li key={a.slug}>
-              <Portrait person={a} photo={hasPhoto(a.slug)} />
-              <h3 className="person-name">{a.name}</h3>
+              <Link href={`/team/${a.slug}/`} className="person-card">
+                <Portrait person={a} photo={hasPhoto(a.slug)} />
+                <h3 className="person-name">{a.name}</h3>
+              </Link>
               <p className="person-role">Affiliate</p>
               {a.role && <p className="person-bio">{a.role}</p>}
               {a.href && (

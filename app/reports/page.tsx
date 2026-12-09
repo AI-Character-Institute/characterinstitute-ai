@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LabLogo } from "@/components/lab-logo";
+import { LabTile } from "@/components/lab-logo";
 import { EQUAL_SHARE, HISTORY, LABS, type LabReport } from "@/lib/results";
 
 export const metadata: Metadata = {
@@ -52,7 +52,7 @@ export default function Reports() {
               <li key={report.slug}>
                 <Link href={`/reports/${report.slug}/`} className="lab-row">
                   <span className="lab-name">
-                    <LabLogo lab={report.lab} size={36} />
+                    <LabTile lab={report.lab} size={52} />
                     <span>{report.label}</span>
                   </span>
                   <span className="lab-count">{report.modelCount}</span>

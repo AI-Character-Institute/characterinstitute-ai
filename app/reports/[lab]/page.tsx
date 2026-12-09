@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Profile } from "@/components/charts/profile";
 import { Timeline } from "@/components/charts/timeline";
 import { Figure } from "@/components/figure";
-import { LabLogo } from "@/components/lab-logo";
+import { LabTile } from "@/components/lab-logo";
 import { EQUAL_SHARE, HISTORY, LABS, countWord, fmt, formatDate, panelDomain, signed } from "@/lib/results";
 import { inline, value, isRisk } from "@/lib/values";
 import { RiskMark } from "@/components/risk-mark";
@@ -40,7 +40,7 @@ export default async function LabPage({ params }: Params) {
           <Link href="/reports/">Lab reports</Link>
         </p>
         <h1 className="lab-title">
-          <LabLogo lab={report.lab} size={44} />
+          <LabTile lab={report.lab} size={64} />
           <span>{report.label}</span>
         </h1>
         <p className="lead">

@@ -163,27 +163,20 @@ export default function Home() {
         <ScrollRow label="Team" className="people is-compact is-rows" style={{ "--cols": Math.ceil((FOUNDERS.length + BY_NAME.length) / 2) } as CSSProperties}>
           {FOUNDERS.map((person) => (
             <li key={person.slug}>
-              <Ext href={person.href} className="person-link">
+              <Link href={`/team/${person.slug}/`} className="person-link">
                 <Portrait person={person} />
                 <span className="person-name">{person.name}</span>
-              </Ext>
+              </Link>
               <span className="person-role">{person.role}</span>
               <span className="person-role person-aff">{person.affiliation}</span>
             </li>
           ))}
           {BY_NAME.map((a) => (
             <li key={a.slug}>
-              {a.href ? (
-                <Ext href={a.href} className="person-link">
-                  <Portrait person={a} photo={hasPhoto(a.slug)} />
-                  <span className="person-name">{a.name}</span>
-                </Ext>
-              ) : (
-                <div className="person-link">
-                  <Portrait person={a} photo={hasPhoto(a.slug)} />
-                  <span className="person-name">{a.name}</span>
-                </div>
-              )}
+              <Link href={`/team/${a.slug}/`} className="person-link">
+                <Portrait person={a} photo={hasPhoto(a.slug)} />
+                <span className="person-name">{a.name}</span>
+              </Link>
               <span className="person-role person-aff">{a.role ?? "Affiliate"}</span>
             </li>
           ))}

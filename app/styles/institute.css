@@ -6165,3 +6165,103 @@ body:has(main.home) {
     display: none;
   }
 }
+
+/* Lab reports: each lab's mark printed like a tile, on its own pigment square. */
+.lab-tile {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-inner);
+  background: var(--ground);
+}
+
+.lab-tile .lab-logo {
+  background: none;
+  box-shadow: none;
+}
+
+.lab-tile .lab-logo.is-initial {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.lab-row:hover .lab-tile {
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.lab-row:hover .lab-tile .lab-logo {
+  box-shadow: none;
+}
+
+/* A team member's own page: the portrait beside their name, role and links. */
+.member {
+  padding-block: var(--s-8) var(--s-9, 6rem);
+}
+
+.member-body {
+  display: grid;
+  gap: var(--s-6);
+  margin-top: var(--s-6);
+  max-width: 62rem;
+}
+
+.member-body .portrait {
+  width: 100%;
+  max-width: 20rem;
+}
+
+.member-name {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.member-role {
+  margin-top: var(--s-4);
+  font-size: var(--text-body, 1rem);
+}
+
+.member-line {
+  margin-top: var(--s-1);
+  color: var(--ink-3);
+}
+
+.member-bio {
+  margin-top: var(--s-5);
+  max-width: 36rem;
+  line-height: 1.6;
+}
+
+.member .person-links {
+  margin-top: var(--s-5);
+}
+
+.member-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-top: var(--s-8);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-small);
+}
+
+@media (min-width: 48rem) {
+  .member-body {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+}
+
+/* Each card on the team rows opens that person's page. */
+.person-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.person-card:hover .person-name {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
