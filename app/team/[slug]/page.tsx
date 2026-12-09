@@ -79,7 +79,7 @@ export default async function Member({ params }: Params) {
       </div>
       {work.length > 0 && (
         <section className="wrap member-work" aria-labelledby="h-work">
-          <h2 id="h-work">Work</h2>
+          <h2 id="h-work">Prior work</h2>
           <WorkList work={work} />
         </section>
       )}

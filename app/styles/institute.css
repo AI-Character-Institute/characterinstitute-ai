@@ -6311,17 +6311,16 @@ body:has(main.home) {
   font-size: var(--text-h3);
 }
 
-/* On a wide screen the heading sits under the portrait and the list under the bio. */
+/* On a wide screen the heading and the list both line up with the bio, heading above. */
 @media (min-width: 48rem) {
   .member-work {
     display: grid;
     grid-template-columns: 15rem minmax(0, 1fr);
-    gap: var(--s-8);
-    align-items: start;
+    column-gap: var(--s-8);
   }
 
-  .member-work .shelf {
-    margin-top: 0;
+  .member-work > * {
+    grid-column: 2;
   }
 }
 
